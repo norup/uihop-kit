@@ -1,0 +1,96 @@
+{
+  "name": "avatar-group",
+  "type": "registry:ui",
+  "title": "Avatar group",
+  "description": "Overlapping people with initials, a dashed ring for invited ones and a count for the rest.",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "avatar-group.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Avatar, AvatarGroup } from \"@/components/ui/avatar-group\"\n\nconst people = [\n  { name: \"Ines Halden\" },\n  { name: \"Tom Okafor\" },\n  { name: \"lena.fischer@example.com\", invited: true },\n]\n\nexport function Crew() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <AvatarGroup people={people} max={4} aria-label=\"Crew\" />\n      <Avatar name=\"Priya Nair\" size=\"lg\" />\n    </div>\n  )\n}\n",
+    "props": [
+      {
+        "name": "AvatarGroup: people",
+        "type": "{ name, src?, invited?, id? }[]",
+        "description": "Required. In the order they are shown."
+      },
+      {
+        "name": "AvatarGroup: max",
+        "type": "number",
+        "default": "4",
+        "description": "People shown before the count. When only one more is left, that person is shown."
+      },
+      {
+        "name": "AvatarGroup: total",
+        "type": "number",
+        "default": "people.length",
+        "description": "Size of the whole group, when people holds only a part."
+      },
+      {
+        "name": "AvatarGroup: size, Avatar: size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "default": "\"md\"",
+        "description": "24, 32 or 40px."
+      },
+      {
+        "name": "Avatar: name",
+        "type": "string",
+        "description": "Required. Gives the initials, the tone and the accessible name."
+      },
+      {
+        "name": "Avatar: src",
+        "type": "string",
+        "description": "Image address. Initials show until it loads, or if it fails."
+      },
+      {
+        "name": "Avatar: invited",
+        "type": "boolean",
+        "default": "false",
+        "description": "Dashed ring, and \", invited\" in the accessible name."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "Showing who is on something in a small space."
+    ],
+    "whenNotToUse": [
+      "When people must read or choose the names. Use a list or a table."
+    ],
+    "notes": [
+      "A name always gets the same tone. Two people can share one, so never use the tone as an identifier.",
+      "The gap between circles has the page background. On another surface, add className=\"[&>li]:ring-card\".",
+      "Next to a visible name, pass aria-hidden to Avatar so that the name is not read twice."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "avatar",
+      "people",
+      "team",
+      "members",
+      "initials"
+    ],
+    "states": [
+      "image",
+      "initials",
+      "invited",
+      "overflow count"
+    ],
+    "checks": [
+      "Break an image address and confirm that the initials appear.",
+      "Read the count with a screen reader and confirm that it lists the hidden names."
+    ]
+  }
+}

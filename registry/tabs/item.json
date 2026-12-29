@@ -1,0 +1,114 @@
+{
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Tabs with an indicator that slides to the selected one. The row scrolls sideways on narrow screens.",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "tabs.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Tabs, TabsList, TabsPanel, TabsTab } from \"@/components/ui/tabs\"\n\nexport function BoatTabs() {\n  return (\n    <Tabs defaultValue=\"work\">\n      <TabsList aria-label=\"Kestrel\">\n        <TabsTab value=\"work\">Work</TabsTab>\n        <TabsTab value=\"invoices\">Invoices</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"work\">Three open jobs</TabsPanel>\n      <TabsPanel value=\"invoices\">Two invoices</TabsPanel>\n    </Tabs>\n  )\n}\n",
+    "props": [
+      {
+        "name": "Tabs: defaultValue",
+        "type": "string",
+        "description": "The tab that is selected first."
+      },
+      {
+        "name": "Tabs: value, onValueChange",
+        "type": "string, (value) => void",
+        "description": "Control the selection yourself, for example from the address."
+      },
+      {
+        "name": "TabsList: aria-label",
+        "type": "string",
+        "description": "Names the row of tabs."
+      },
+      {
+        "name": "TabsList: activateOnFocus",
+        "type": "boolean",
+        "default": "true",
+        "description": "Arrow keys select at once. Set false when a panel is slow to load."
+      },
+      {
+        "name": "TabsTab: value",
+        "type": "string",
+        "description": "Required. Matches one panel."
+      },
+      {
+        "name": "TabsTab: disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Turns the tab off."
+      },
+      {
+        "name": "TabsPanel: value",
+        "type": "string",
+        "description": "Required. Matches one tab."
+      },
+      {
+        "name": "TabsPanel: keepMounted",
+        "type": "boolean",
+        "default": "false",
+        "description": "Keeps a hidden panel in the page, so that typed text stays."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow left, Arrow right",
+        "action": "Selects the previous or next tab."
+      },
+      {
+        "keys": "Home, End",
+        "action": "Selects the first or last tab."
+      },
+      {
+        "keys": "Tab",
+        "action": "Moves from the tabs into the panel."
+      }
+    ],
+    "whenToUse": [
+      "A few views of the same object, one at a time."
+    ],
+    "whenNotToUse": [
+      "Steps that must be done in order.",
+      "Content people need to compare side by side.",
+      "Going to other pages. Use links."
+    ],
+    "notes": [
+      "Hidden panels are removed from the page unless keepMounted is set.",
+      "Inside a grid or flex parent, that parent's child needs min-w-0, or the row widens the page and does not scroll."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Navigation",
+    "keywords": [
+      "navigation",
+      "sections",
+      "panels",
+      "segmented"
+    ],
+    "states": [
+      "selected",
+      "hover",
+      "focus",
+      "disabled",
+      "overflowing"
+    ],
+    "checks": [
+      "Move with the arrow keys and confirm that the panel changes.",
+      "Narrow the page until the row scrolls and confirm that the edge fades and the selected tab stays in view."
+    ]
+  }
+}

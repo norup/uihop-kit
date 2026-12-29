@@ -1,0 +1,87 @@
+{
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "Longer text, with an option to grow while typing.",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "textarea.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "text",
+      "form",
+      "message",
+      "note",
+      "comment",
+      "auto grow"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "invalid",
+      "read only",
+      "disabled",
+      "growing"
+    ],
+    "checks": [
+      "Set autoGrow, type more lines than rows, and confirm that the box grows and then scrolls."
+    ]
+  },
+  "docs": {
+    "usage": "import { Field } from \"@/components/ui/field\"\nimport { Textarea } from \"@/components/ui/textarea\"\n\nexport function NoteField() {\n  return (\n    <Field label=\"Note for the yard\" hint=\"Only your team sees this.\">\n      <Textarea name=\"note\" rows={2} autoGrow />\n    </Field>\n  )\n}",
+    "props": [
+      {
+        "name": "rows",
+        "type": "number",
+        "default": "3",
+        "description": "Visible lines when empty."
+      },
+      {
+        "name": "autoGrow",
+        "type": "boolean",
+        "default": "false",
+        "description": "Grows with the text up to 20rem, then scrolls. Uses the CSS property field-sizing. Browsers without it keep the height from rows."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"textarea\">",
+        "description": "Every native textarea prop, including ref."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Enter",
+        "action": "Adds a line."
+      },
+      {
+        "keys": "Tab",
+        "action": "Moves to the next control."
+      }
+    ],
+    "whenToUse": [
+      "Notes, messages and descriptions."
+    ],
+    "whenNotToUse": [
+      "One line of text. Use Input.",
+      "Text with formatting."
+    ],
+    "notes": [
+      "Put it in a Field, or give it an aria-label.",
+      "With autoGrow the person cannot resize the box by hand.",
+      "If there is a limit, show how much is left and let the person go over it, then explain. Do not cut pasted text with maxLength."
+    ]
+  }
+}

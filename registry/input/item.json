@@ -1,0 +1,82 @@
+{
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input",
+  "description": "A text input with room for an icon, a currency or a unit.",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "input.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "text",
+      "form",
+      "search",
+      "email",
+      "number",
+      "prefix",
+      "suffix"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "invalid",
+      "read only",
+      "disabled"
+    ],
+    "checks": [
+      "Click the start or end text and confirm that the input gets the focus.",
+      "Submit a form and confirm that the value is sent under its name."
+    ]
+  },
+  "docs": {
+    "usage": "import { Field } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\n\nexport function RateField() {\n  return (\n    <Field label=\"Hourly rate in euros\">\n      <Input name=\"rate\" inputMode=\"decimal\" defaultValue=\"68\" start=\"€\" end=\"per hour\" />\n    </Field>\n  )\n}",
+    "props": [
+      {
+        "name": "start",
+        "type": "ReactNode",
+        "description": "Shown inside the box before the text."
+      },
+      {
+        "name": "end",
+        "type": "ReactNode",
+        "description": "Shown inside the box after the text. Can be a small button."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Goes to the box around the input."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"input\">",
+        "description": "Every native input prop, including ref. They go to the input."
+      }
+    ],
+    "whenToUse": [
+      "Short text: a name, an email, an amount, a search."
+    ],
+    "whenNotToUse": [
+      "Text longer than one line. Use Textarea.",
+      "A choice from a known list. Use Select or RadioCards."
+    ],
+    "notes": [
+      "Put it in a Field, or give it an aria-label.",
+      "Text in start and end is not part of the accessible name. Put the unit in the label too.",
+      "For money and quantities use inputMode=\"decimal\" instead of type=\"number\".",
+      "Set autoComplete for personal details."
+    ]
+  }
+}

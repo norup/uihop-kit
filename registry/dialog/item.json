@@ -1,0 +1,123 @@
+{
+  "name": "dialog",
+  "type": "registry:ui",
+  "title": "Dialog",
+  "description": "A dialog with a fixed header and footer around a scrolling body. On phones it becomes a bottom sheet.",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "dialog.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Button } from \"@/components/ui/button\"\nimport { Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger } from \"@/components/ui/dialog\"\n\nexport function RemoveBoat({ onRemove }: { onRemove: () => void }) {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"secondary\">Remove boat</Button>} />\n      <DialogContent size=\"sm\" title=\"Remove Kestrel?\" description=\"Her work orders are removed too.\">\n        <DialogFooter>\n          <DialogClose render={<Button variant=\"secondary\">Keep her</Button>} />\n          <DialogClose render={<Button variant=\"destructive\" onClick={onRemove}>Remove</Button>} />\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  )\n}\n",
+    "props": [
+      {
+        "name": "Dialog: open, onOpenChange",
+        "type": "boolean, (open) => void",
+        "description": "Control the dialog yourself, for example to close it after a request succeeds."
+      },
+      {
+        "name": "DialogTrigger: render",
+        "type": "ReactElement",
+        "description": "Your button. It opens the dialog and gets focus back."
+      },
+      {
+        "name": "DialogContent: title",
+        "type": "ReactNode",
+        "description": "Required. Shown at the top and read as the name of the dialog."
+      },
+      {
+        "name": "DialogContent: description",
+        "type": "ReactNode",
+        "description": "One or two sentences under the title, linked for screen readers."
+      },
+      {
+        "name": "DialogContent: size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "default": "\"md\"",
+        "description": "Largest width from 640px up. Below that the sheet is full width."
+      },
+      {
+        "name": "DialogContent: initialFocus, finalFocus",
+        "type": "RefObject | boolean | function",
+        "description": "Where focus goes on opening and on closing. The defaults are the first control in the content and the element that opened the dialog."
+      },
+      {
+        "name": "DialogContent: closeLabel",
+        "type": "string",
+        "default": "\"Close\"",
+        "description": "Accessible name of the corner button."
+      },
+      {
+        "name": "DialogBody",
+        "type": "div props",
+        "description": "The part that scrolls."
+      },
+      {
+        "name": "DialogFooter",
+        "type": "div props",
+        "description": "Actions, always visible. Put the main action last."
+      },
+      {
+        "name": "DialogClose: render",
+        "type": "ReactElement",
+        "description": "A button that closes the dialog."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Escape",
+        "action": "Closes the dialog and returns focus."
+      },
+      {
+        "keys": "Tab, Shift+Tab",
+        "action": "Moves through the controls inside and stays inside."
+      }
+    ],
+    "whenToUse": [
+      "A short task that must be finished or cancelled before going on.",
+      "Confirming something that cannot be undone."
+    ],
+    "whenNotToUse": [
+      "Long or multi-step work. Use a page.",
+      "A message that needs no answer. Use a toast."
+    ],
+    "notes": [
+      "For a form, wrap DialogBody and DialogFooter in one <form className=\"contents\"> so that the body still scrolls.",
+      "If the element that opened the dialog is removed, pass finalFocus and send focus to something that still exists.",
+      "To open it from a menu item, control `open` and place Dialog outside the menu.",
+      "The example also uses the button item."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Overlays",
+    "keywords": [
+      "modal",
+      "sheet",
+      "confirm",
+      "popup",
+      "form"
+    ],
+    "states": [
+      "open",
+      "closed",
+      "long content",
+      "phone sheet"
+    ],
+    "checks": [
+      "Open it with the keyboard, press Escape and confirm that focus returns to the button.",
+      "Fill the body with long content and confirm that the header and footer stay visible.",
+      "Open it at 375px wide and confirm that it sits at the bottom of the screen."
+    ]
+  }
+}

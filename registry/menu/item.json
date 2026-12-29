@@ -1,0 +1,133 @@
+{
+  "name": "menu",
+  "type": "registry:ui",
+  "title": "Menu",
+  "description": "A list of actions behind a button, with icons, a destructive style and disabled items that say why.",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "menu.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Ellipsis, Pencil, Trash2 } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from \"@/components/ui/menu\"\n\nexport function BoatMenu({ onEdit, onDelete }: { onEdit: () => void; onDelete: () => void }) {\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant=\"ghost\" size=\"sm\" aria-label=\"Actions for Kestrel\"><Ellipsis className=\"size-4\" /></Button>} />\n      <MenuContent>\n        <MenuItem icon={<Pencil />} onClick={onEdit}>Edit</MenuItem>\n        <MenuItem disabledReason=\"Invoice 2041 is not paid yet.\">Hand over to owner</MenuItem>\n        <MenuSeparator />\n        <MenuItem icon={<Trash2 />} destructive onClick={onDelete}>Delete</MenuItem>\n      </MenuContent>\n    </Menu>\n  )\n}\n",
+    "props": [
+      {
+        "name": "MenuTrigger: render",
+        "type": "ReactElement",
+        "description": "Your button. An icon button needs an aria-label."
+      },
+      {
+        "name": "MenuContent: side, align, sideOffset",
+        "type": "string, string, number",
+        "default": "\"bottom\", \"end\", 6",
+        "description": "Position next to the button. It moves by itself when there is no room."
+      },
+      {
+        "name": "MenuItem: icon",
+        "type": "ReactNode",
+        "description": "A 16px icon before the text."
+      },
+      {
+        "name": "MenuItem: destructive",
+        "type": "boolean",
+        "default": "false",
+        "description": "Red text, for actions that remove something."
+      },
+      {
+        "name": "MenuItem: disabledReason",
+        "type": "string",
+        "description": "Turns the item off and shows this text under it."
+      },
+      {
+        "name": "MenuItem: onClick",
+        "type": "(event) => void",
+        "description": "Runs the action. The menu closes unless closeOnClick is false."
+      },
+      {
+        "name": "MenuItem: label",
+        "type": "string",
+        "description": "Text used for finding the item by typing, when it differs from the visible text."
+      },
+      {
+        "name": "MenuLinkItem: href, render",
+        "type": "string, ReactElement",
+        "description": "An item that goes to a page. Pass your router link with render."
+      },
+      {
+        "name": "MenuGroup: label",
+        "type": "ReactNode",
+        "description": "Required. A heading for related items."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Enter, Space, Arrow down",
+        "action": "Opens the menu from its button."
+      },
+      {
+        "keys": "Arrow up, Arrow down",
+        "action": "Moves between items, including disabled ones."
+      },
+      {
+        "keys": "Home, End",
+        "action": "Goes to the first or last item."
+      },
+      {
+        "keys": "A letter",
+        "action": "Goes to the next item that starts with it."
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Runs the item."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the menu and returns focus to the button."
+      }
+    ],
+    "whenToUse": [
+      "Less frequent actions for one row or object.",
+      "Putting a destructive action one step away."
+    ],
+    "whenNotToUse": [
+      "Choosing a value in a form. Use a select.",
+      "One or two actions that fit on the screen as buttons."
+    ],
+    "notes": [
+      "Prefer disabledReason over disabled, so that people learn what to do.",
+      "Name the object in the trigger label: \"Actions for Kestrel\", not \"More\".",
+      "The example also uses the button item and lucide-react icons."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Overlays",
+    "keywords": [
+      "dropdown",
+      "actions",
+      "context",
+      "more",
+      "overflow"
+    ],
+    "states": [
+      "open",
+      "closed",
+      "highlighted",
+      "disabled with reason",
+      "destructive"
+    ],
+    "checks": [
+      "Open it with Enter and move with the arrow keys.",
+      "Type the first letter of an item and confirm that it is highlighted.",
+      "Move to a disabled item and confirm that its reason is read."
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "name": "field",
+  "type": "registry:ui",
+  "title": "Field",
+  "description": "Connects a label, a hint and an error to one control.",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "field.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "form",
+      "label",
+      "validation",
+      "error",
+      "hint"
+    ],
+    "states": [
+      "default",
+      "with hint",
+      "error",
+      "disabled"
+    ],
+    "checks": [
+      "Click the label and confirm that the control gets the focus.",
+      "Show an error and confirm that the control has aria-invalid and that aria-describedby points to the message."
+    ]
+  },
+  "docs": {
+    "usage": "\"use client\"\n\nimport { useState } from \"react\"\nimport { Field } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\n\nexport function EmailField() {\n  const [error, setError] = useState(\"\")\n  const check = (email: string) => (/^\\S+@\\S+\\.\\S+$/.test(email) ? \"\" : \"Enter an email like ines@example.com.\")\n\n  return (\n    <Field label=\"Email\" hint=\"We send the invoice here.\" error={error}>\n      <Input\n        name=\"email\"\n        type=\"email\"\n        onBlur={(event) => setError(check(event.currentTarget.value))}\n        onChange={(event) => error && setError(check(event.currentTarget.value))}\n      />\n    </Field>\n  )\n}",
+    "props": [
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "description": "Required. The name of the control."
+      },
+      {
+        "name": "hint",
+        "type": "ReactNode",
+        "description": "Help that is useful before typing."
+      },
+      {
+        "name": "error",
+        "type": "ReactNode",
+        "description": "What is wrong and what to do next. Takes the place of the hint and marks the control as invalid."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Disables the control inside."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "One Input, Textarea or Select."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"div\">",
+        "description": "Native props for the wrapper."
+      }
+    ],
+    "whenToUse": [
+      "Every input, textarea and select that needs a visible label."
+    ],
+    "whenNotToUse": [
+      "Checkbox, Switch and RadioCards. They have their own label."
+    ],
+    "notes": [
+      "Do not add id, htmlFor, aria-invalid or aria-describedby. Field sets them.",
+      "Field does not validate. Keep the error in your state, check when the person leaves the field, and check again while they fix it.",
+      "Put one control in each Field.",
+      "Add noValidate to the form if you show your own errors, or the browser shows its own message too.",
+      "Always check the values on the server as well."
+    ]
+  }
+}

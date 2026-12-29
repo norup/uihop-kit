@@ -1,0 +1,64 @@
+{
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "A short status in words. Each tone has its own shape as well as its colour.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "badge.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Badge } from \"@/components/ui/badge\"\n\nexport function InvoiceStatus({ paid }: { paid: boolean }) {\n  return paid ? <Badge tone=\"positive\">Paid</Badge> : <Badge tone=\"warning\">Due tomorrow</Badge>\n}\n",
+    "props": [
+      {
+        "name": "tone",
+        "type": "\"neutral\" | \"positive\" | \"warning\" | \"negative\"",
+        "default": "\"neutral\"",
+        "description": "Ring, check, triangle or octagon."
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "description": "Replaces the shape. Pass null for none. Give your own icon aria-hidden."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "The state of one thing in a list or a heading."
+    ],
+    "whenNotToUse": [
+      "Something to press. Use a button.",
+      "A sentence."
+    ],
+    "notes": [
+      "The words carry the meaning. The shape is hidden from screen readers.",
+      "There is no green on purpose: default shadcn themes have no success colour.",
+      "Use negative only when something went wrong, so that red keeps its meaning."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "status",
+      "label",
+      "tag",
+      "state"
+    ],
+    "states": [
+      "neutral",
+      "positive",
+      "warning",
+      "negative"
+    ],
+    "checks": [
+      "Look at the page in greyscale and confirm that the four tones differ."
+    ]
+  }
+}

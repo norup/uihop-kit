@@ -1,0 +1,110 @@
+{
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "Checkbox",
+  "description": "A native checkbox with a label, a description and a dash for partly selected lists.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "checkbox.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "form",
+      "tick",
+      "select all",
+      "indeterminate",
+      "consent"
+    ],
+    "states": [
+      "off",
+      "on",
+      "indeterminate",
+      "focus",
+      "invalid",
+      "disabled"
+    ],
+    "checks": [
+      "Tick some rows of a list and confirm that the parent shows a dash.",
+      "Click the label and confirm that the box changes.",
+      "Submit a form and confirm that only a ticked box is sent."
+    ]
+  },
+  "docs": {
+    "usage": "\"use client\"\n\nimport { useState } from \"react\"\nimport { Checkbox } from \"@/components/ui/checkbox\"\n\nconst boats = [\"Sleipner\", \"Marlin\", \"Tove\"]\n\nexport function BoatList() {\n  const [chosen, setChosen] = useState<string[]>([\"Marlin\"])\n\n  return (\n    <div className=\"grid gap-3\">\n      <Checkbox\n        label=\"All boats\"\n        checked={chosen.length === boats.length}\n        indeterminate={chosen.length > 0 && chosen.length < boats.length}\n        onCheckedChange={(on) => setChosen(on ? boats : [])}\n      />\n      {boats.map((boat) => (\n        <Checkbox\n          key={boat}\n          className=\"ml-7\"\n          label={boat}\n          checked={chosen.includes(boat)}\n          onCheckedChange={(on) => setChosen((now) => (on ? [...now, boat] : now.filter((name) => name !== boat)))}\n        />\n      ))}\n    </div>\n  )\n}",
+    "props": [
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "description": "Text beside the box. Without it, pass aria-label."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "A second line. Shown only together with a label."
+      },
+      {
+        "name": "indeterminate",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a dash. Use it for a parent when only some of its rows are ticked."
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "description": "The state when you control it."
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "default": "false",
+        "description": "The first state when you do not control it."
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked: boolean) => void",
+        "description": "Called with the new state."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Goes to the wrapper."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"input\">",
+        "description": "Other native input props except ref, type and size: name, value, required, disabled."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Space",
+        "action": "Ticks or clears the box."
+      }
+    ],
+    "whenToUse": [
+      "Choosing any number of items.",
+      "Agreeing to something before a form is sent."
+    ],
+    "whenNotToUse": [
+      "A setting that applies at once. Use Switch.",
+      "Choosing exactly one item. Use RadioCards or Select."
+    ],
+    "notes": [
+      "In a table row leave out label and pass aria-label with the name of the row.",
+      "Do not wrap it in a Field. It has its own label.",
+      "As in HTML, a form gets nothing for a box that is not ticked. A ticked box without a value sends on.",
+      "The dash is only visual state. It is not sent with a form, and it appears after the page is interactive."
+    ]
+  }
+}

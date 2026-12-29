@@ -1,0 +1,137 @@
+{
+  "name": "select",
+  "type": "registry:ui",
+  "title": "Select",
+  "description": "One choice from a list, with descriptions and full keyboard support.",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "select.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "dropdown",
+      "form",
+      "choice",
+      "picker",
+      "listbox"
+    ],
+    "states": [
+      "empty",
+      "chosen",
+      "open",
+      "option disabled",
+      "invalid",
+      "disabled"
+    ],
+    "checks": [
+      "Open it with the keyboard, type the first letters of an option and press Enter.",
+      "Submit a form and confirm that the value is sent under its name.",
+      "Reset the form and confirm that the first value returns."
+    ]
+  },
+  "docs": {
+    "usage": "import { Field } from \"@/components/ui/field\"\nimport { Select } from \"@/components/ui/select\"\n\nconst halls = [\n  { value: \"a\", label: \"Hall A\", description: \"Heated, up to 9 m\" },\n  { value: \"b\", label: \"Hall B\", description: \"Unheated, up to 14 m\" },\n]\n\nexport function HallField() {\n  return (\n    <Field label=\"Winter storage\">\n      <Select name=\"hall\" options={halls} placeholder=\"Choose a hall\" />\n    </Field>\n  )\n}",
+    "props": [
+      {
+        "name": "options",
+        "type": "{ value: string; label: string; description?: string; disabled?: boolean }[]",
+        "description": "Required. The description is shown in the list only."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Sends the value with a form."
+      },
+      {
+        "name": "value",
+        "type": "string | null",
+        "description": "The chosen value when you control it. null means nothing is chosen."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "The first value when you do not control it."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "description": "Called when the person chooses."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "\"Choose\"",
+        "description": "Shown while nothing is chosen."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "The browser stops the form while nothing is chosen."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Turns the control off."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"button\">",
+        "description": "Other native props go to the button that opens the list."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Enter, Space, Arrow down, Arrow up",
+        "action": "Opens the list."
+      },
+      {
+        "keys": "Arrow down, Arrow up",
+        "action": "Moves through the options."
+      },
+      {
+        "keys": "Home, End",
+        "action": "Goes to the first or last option."
+      },
+      {
+        "keys": "Letters",
+        "action": "Goes to the option that starts with them."
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Chooses the option."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the list without a change."
+      }
+    ],
+    "whenToUse": [
+      "One choice from about 4 to 20 known options."
+    ],
+    "whenNotToUse": [
+      "Two to five options that need an explanation. Use RadioCards.",
+      "Long lists that need a search.",
+      "Actions such as Rename or Delete. Use a menu."
+    ],
+    "notes": [
+      "Use onValueChange, not onChange.",
+      "Put it in a Field, or give it an aria-label.",
+      "There is no empty option. If nothing is a valid answer, add an option such as { value: \"none\", label: \"No hall\" }.",
+      "The list is rendered in a portal at the end of the page, so it does not show above a native <dialog> opened with showModal()."
+    ]
+  }
+}

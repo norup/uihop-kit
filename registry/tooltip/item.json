@@ -1,0 +1,107 @@
+{
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "A short extra note for a control, shown on hover and on keyboard focus.",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "tooltip.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Printer } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Tooltip } from \"@/components/ui/tooltip\"\n\nexport function PrintButton() {\n  return (\n    <Tooltip content=\"One A5 page for the shed\">\n      <Button variant=\"ghost\" size=\"sm\" aria-label=\"Print work card\">\n        <Printer className=\"size-4\" />\n      </Button>\n    </Tooltip>\n  )\n}\n",
+    "props": [
+      {
+        "name": "content",
+        "type": "ReactNode",
+        "description": "Required. Extra information in a few words."
+      },
+      {
+        "name": "children",
+        "type": "ReactElement",
+        "description": "Required. One element that can take focus and accepts a ref."
+      },
+      {
+        "name": "side",
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+        "default": "\"top\"",
+        "description": "Preferred side. It flips when there is no room."
+      },
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "default": "\"center\"",
+        "description": "Alignment along that side."
+      },
+      {
+        "name": "delay",
+        "type": "number",
+        "default": "400",
+        "description": "Wait before opening on hover, in milliseconds."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Turns the note off."
+      },
+      {
+        "name": "TooltipProvider",
+        "type": "component",
+        "description": "Optional, around a toolbar. After one note was open, the next opens without a wait."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Opens the note when its control gets focus."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the note."
+      }
+    ],
+    "whenToUse": [
+      "A little more detail about a control that already has a name.",
+      "Explaining a short term next to a value."
+    ],
+    "whenNotToUse": [
+      "Anything a person must know. Touch screens do not show it.",
+      "Buttons or links inside the note.",
+      "A control with the disabled attribute, because it cannot take focus."
+    ],
+    "notes": [
+      "The note is linked with aria-describedby. It does not replace the aria-label of an icon button.",
+      "Do not repeat the visible label in the note.",
+      "The example also uses the button item and a lucide-react icon."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Overlays",
+    "keywords": [
+      "hint",
+      "hover",
+      "help",
+      "description"
+    ],
+    "states": [
+      "closed",
+      "open on hover",
+      "open on focus"
+    ],
+    "checks": [
+      "Tab to the control and confirm that the note opens at once.",
+      "Press Escape and confirm that it closes.",
+      "Read the page without the note and confirm that nothing important is missing."
+    ]
+  }
+}

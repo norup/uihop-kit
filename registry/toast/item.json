@@ -1,0 +1,116 @@
+{
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "Toast",
+  "description": "Short messages in the corner, with an optional action. Errors stay until they are dismissed.",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "toast.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { Button } from \"@/components/ui/button\"\nimport { toast } from \"@/components/ui/toast\"\n\n// Once, around the app: <ToastProvider>{children}</ToastProvider>\nexport function ArchiveButton({ archive, restore }: { archive: () => Promise<void>; restore: () => void }) {\n  async function run() {\n    try {\n      await archive()\n      toast({ title: \"Kestrel is archived\", tone: \"positive\", action: { label: \"Undo\", onClick: restore } })\n    } catch {\n      toast({ title: \"Kestrel was not archived\", description: \"Check the connection and try again.\", tone: \"error\" })\n    }\n  }\n  return <Button onClick={run}>Archive</Button>\n}\n",
+    "props": [
+      {
+        "name": "ToastProvider: limit",
+        "type": "number",
+        "default": "3",
+        "description": "Messages visible at once. Older ones wait and come back."
+      },
+      {
+        "name": "ToastProvider: dismissLabel",
+        "type": "string",
+        "default": "\"Dismiss\"",
+        "description": "Accessible name of the corner button."
+      },
+      {
+        "name": "toast: title",
+        "type": "string",
+        "description": "Required. What happened."
+      },
+      {
+        "name": "toast: description",
+        "type": "ReactNode",
+        "description": "What to do next, or a detail."
+      },
+      {
+        "name": "toast: tone",
+        "type": "\"neutral\" | \"positive\" | \"error\"",
+        "default": "\"neutral\"",
+        "description": "Positive and error add an icon. An error has no time limit."
+      },
+      {
+        "name": "toast: action",
+        "type": "{ label: string; onClick: () => void }",
+        "description": "One button. The message closes when it is used."
+      },
+      {
+        "name": "toast: duration",
+        "type": "number",
+        "default": "5000, 10000 with an action, 0 for errors",
+        "description": "Milliseconds on screen, 0 for no limit."
+      },
+      {
+        "name": "dismissToast",
+        "type": "(id: string) => void",
+        "description": "Closes a message by the id that toast returned."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "F6",
+        "action": "Moves focus to the messages, and back again."
+      },
+      {
+        "keys": "Tab",
+        "action": "Moves between the messages, their actions and their close buttons."
+      }
+    ],
+    "whenToUse": [
+      "Confirming something that finished, with a way to undo it.",
+      "An error that happened away from where the person is looking."
+    ],
+    "whenNotToUse": [
+      "A mistake in a form field. Show it at the field.",
+      "A decision that blocks the work. Use a dialog."
+    ],
+    "notes": [
+      "Render ToastProvider once, near the root. Without it, toast() shows nothing.",
+      "Call toast from events or after requests, never while rendering or on the server.",
+      "Time stops while the pointer or focus is on a message.",
+      "If the pressed button disappears, move focus first, for example to a heading.",
+      "The example also uses the button item."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Overlays",
+    "keywords": [
+      "notification",
+      "snackbar",
+      "undo",
+      "message",
+      "alert"
+    ],
+    "states": [
+      "neutral",
+      "positive",
+      "error",
+      "with action"
+    ],
+    "checks": [
+      "Trigger an error and confirm that it is still there after ten seconds.",
+      "Press F6 and reach the action with Tab.",
+      "Use the action and confirm that the message closes."
+    ]
+  }
+}

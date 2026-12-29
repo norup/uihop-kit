@@ -1,0 +1,116 @@
+{
+  "name": "table",
+  "type": "registry:ui",
+  "title": "Table",
+  "description": "Plain table parts with 52px rows and sortable headers. In a narrow space it scrolls or becomes a labelled list.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "table.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { useState } from \"react\"\n\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableSortHead, type TableSort } from \"@/components/ui/table\"\n\nexport function Boats({ boats }: { boats: { id: string; name: string; berth: string }[] }) {\n  const [sort, setSort] = useState<TableSort>({ column: \"name\", direction: \"ascending\" })\n  const rows = [...boats].sort((a, b) => a.name.localeCompare(b.name, \"en\") * (sort.direction === \"ascending\" ? 1 : -1))\n  return (\n    <Table narrow=\"list\" aria-label=\"Boats\">\n      <TableHeader>\n        <TableRow>\n          <TableSortHead column=\"name\" sort={sort} onSortChange={setSort}>Boat</TableSortHead>\n          <TableHead>Berth</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        {rows.map((boat) => (\n          <TableRow key={boat.id}>\n            <TableCell rowHeader>{boat.name}</TableCell>\n            <TableCell label=\"Berth\">{boat.berth}</TableCell>\n          </TableRow>\n        ))}\n      </TableBody>\n    </Table>\n  )\n}\n",
+    "props": [
+      {
+        "name": "Table: narrow",
+        "type": "\"scroll\" | \"list\"",
+        "default": "\"scroll\"",
+        "description": "What happens in a narrow space. The list starts when the table has less than 576px."
+      },
+      {
+        "name": "Table: aria-label",
+        "type": "string",
+        "description": "Names the table, and the scrolling area around it."
+      },
+      {
+        "name": "TableSortHead: column",
+        "type": "string",
+        "description": "Required. The key of this column in sort."
+      },
+      {
+        "name": "TableSortHead: sort",
+        "type": "{ column, direction } | null",
+        "description": "Required. The current sort."
+      },
+      {
+        "name": "TableSortHead: onSortChange",
+        "type": "(sort: TableSort) => void",
+        "description": "Required. Receives the next sort. Sorting the rows is up to you."
+      },
+      {
+        "name": "TableHead, TableSortHead, TableCell: align",
+        "type": "\"start\" | \"end\"",
+        "default": "\"start\"",
+        "description": "Use end for numbers and actions."
+      },
+      {
+        "name": "TableCell: label",
+        "type": "string",
+        "description": "Column name shown beside the value in the narrow list."
+      },
+      {
+        "name": "TableCell: rowHeader",
+        "type": "boolean",
+        "default": "false",
+        "description": "Marks the cell that names the row."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to sort buttons, controls in rows and, with narrow=\"scroll\", the scrolling area."
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Sorts by the focused header."
+      },
+      {
+        "keys": "Arrow left, Arrow right",
+        "action": "Scrolls the focused area with narrow=\"scroll\"."
+      }
+    ],
+    "whenToUse": [
+      "Several things with the same few facts, to scan or compare."
+    ],
+    "whenNotToUse": [
+      "Two or three facts about one thing. Use a description list.",
+      "Editing many cells like a spreadsheet."
+    ],
+    "notes": [
+      "With narrow=\"list\", give every cell a label except the first one and a last cell with actions, which moves to the top corner.",
+      "Use narrow=\"scroll\" when people compare numbers across rows.",
+      "The table has no frame of its own. Wrap it in a bordered box with overflow-hidden when you need one.",
+      "Show an empty and a loading state yourself, outside or in a full-width cell."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "data",
+      "list",
+      "rows",
+      "sort",
+      "grid"
+    ],
+    "states": [
+      "default",
+      "sorted",
+      "row hover",
+      "narrow list",
+      "narrow scroll"
+    ],
+    "checks": [
+      "Press a sortable header twice and confirm that aria-sort changes.",
+      "Narrow the table and confirm that every value is still there."
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "name": "button",
+  "type": "registry:ui",
+  "title": "Button",
+  "description": "Four styles, text and icon sizes, and a pending state that keeps its width.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "button.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.2.0",
+    "kind": "component",
+    "group": "Actions",
+    "keywords": [
+      "action",
+      "submit",
+      "loading",
+      "cta",
+      "icon"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "pressed",
+      "focus",
+      "disabled",
+      "pending"
+    ],
+    "checks": [
+      "Tab to the button and confirm that the focus ring is visible.",
+      "Set pending and confirm that clicks and form submits are ignored and the width stays the same.",
+      "Confirm that every icon-only button has an aria-label."
+    ]
+  },
+  "docs": {
+    "usage": "\"use client\"\n\nimport { useState } from \"react\"\nimport { Button } from \"@/components/ui/button\"\n\nexport function SaveButton({ save }: { save: () => Promise<void> }) {\n  const [pending, setPending] = useState(false)\n\n  async function handleClick() {\n    setPending(true)\n    try {\n      await save()\n    } finally {\n      setPending(false)\n    }\n  }\n\n  return <Button pending={pending} onClick={handleClick}>Save changes</Button>\n}",
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"primary\" | \"secondary\" | \"ghost\" | \"destructive\"",
+        "default": "\"primary\"",
+        "description": "Primary is for the one main action on a screen."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"icon\" | \"icon-sm\"",
+        "default": "\"md\"",
+        "description": "The icon sizes are square: 40px and 32px."
+      },
+      {
+        "name": "pending",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a spinner and ignores clicks. Keeps the width and the focus."
+      },
+      {
+        "name": "type",
+        "type": "\"button\" | \"submit\" | \"reset\"",
+        "default": "\"button\"",
+        "description": "Set submit for the main button of a form."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"button\">",
+        "description": "Every native button prop, including ref."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Enter",
+        "action": "Presses the button."
+      },
+      {
+        "keys": "Space",
+        "action": "Presses the button."
+      }
+    ],
+    "whenToUse": [
+      "Something happens on this page: save, send, delete, open a dialog."
+    ],
+    "whenNotToUse": [
+      "Going to another page. Use a link with buttonStyles().",
+      "Choosing one of several views. Use tabs."
+    ],
+    "notes": [
+      "The default type is button. Add type=\"submit\" inside a form.",
+      "Put an icon in children: <Button><Plus aria-hidden />Add boat</Button>. Icons are sized to 16px.",
+      "An icon-only button needs an aria-label.",
+      "For a link, use <Link className={buttonStyles({ variant: \"secondary\" })}>.",
+      "Use one primary button per view.",
+      "Use pending instead of disabled while a request runs, so that the focus is not lost."
+    ]
+  }
+}

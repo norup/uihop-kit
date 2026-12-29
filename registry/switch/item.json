@@ -1,0 +1,96 @@
+{
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "Turns a setting on or off at once.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "switch.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "toggle",
+      "setting",
+      "on",
+      "off",
+      "preference"
+    ],
+    "states": [
+      "off",
+      "on",
+      "focus",
+      "disabled"
+    ],
+    "checks": [
+      "Press Space and confirm that the setting changes.",
+      "Confirm that a failed save puts the switch back and says why."
+    ]
+  },
+  "docs": {
+    "usage": "\"use client\"\n\nimport { useState } from \"react\"\nimport { Switch } from \"@/components/ui/switch\"\n\nexport function ReminderSetting({ save }: { save: (on: boolean) => Promise<void> }) {\n  const [on, setOn] = useState(true)\n  const [error, setError] = useState(\"\")\n\n  async function change(next: boolean) {\n    setOn(next)\n    setError(\"\")\n    try {\n      await save(next)\n    } catch {\n      setOn(!next)\n      setError(\"Not saved. Check your connection and try again.\")\n    }\n  }\n\n  return (\n    <>\n      <Switch label=\"Launch reminders\" description=\"Email the owner two days before.\" checked={on} onCheckedChange={change} />\n      <p role=\"status\" className=\"text-sm text-destructive\">{error}</p>\n    </>\n  )\n}",
+    "props": [
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "description": "Text on the left. Without it, pass aria-label."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "What happens when it is on. Shown only together with a label."
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "description": "The state when you control it."
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "default": "false",
+        "description": "The first state when you do not control it."
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked: boolean) => void",
+        "description": "Called with the new state."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Goes to the wrapper."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"input\">",
+        "description": "Other native input props except type, size and role, including ref."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Space",
+        "action": "Turns the setting on or off."
+      }
+    ],
+    "whenToUse": [
+      "A setting that applies as soon as it changes."
+    ],
+    "whenNotToUse": [
+      "A choice that is saved later with a button. Use Checkbox.",
+      "Dangerous changes that need a confirmation."
+    ],
+    "notes": [
+      "Save in onCheckedChange. If saving fails, put the old state back and say so.",
+      "Write the label so that it is true when the switch is on. Do not change the label with the state.",
+      "Do not wrap it in a Field. It has its own label."
+    ]
+  }
+}
