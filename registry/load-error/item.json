@@ -1,0 +1,34 @@
+{
+  "name": "load-error",
+  "type": "registry:ui",
+  "title": "Load error",
+  "description": "Stands where content would be when it did not load. Retries on request, and by itself when the connection returns.",
+  "registryDependencies": ["utils", "@webkit/button"],
+  "files": [{ "path": "load-error.tsx", "type": "registry:ui" }],
+  "docs": {
+    "usage": "\"use client\"\nimport { LoadError } from \"@/components/ui/load-error\"\n\nexport function OrdersError({ reload }: { reload: () => Promise<void> }) {\n  return (\n    <LoadError\n      title=\"Your orders did not load\"\n      description=\"You seem to be offline. Check your connection and try again.\"\n      onRetry={reload}\n    />\n  )\n}\n",
+    "props": [
+      { "name": "title", "type": "string", "description": "What did not load." },
+      { "name": "description", "type": "ReactNode", "description": "Why, and what the person can do." },
+      { "name": "onRetry", "type": "() => Promise<unknown> | void", "description": "Loads again. Return the promise, so the button waits for it. Handle its errors yourself." },
+      { "name": "retryLabel", "type": "string", "default": "\"Try again\"", "description": "The button text." },
+      { "name": "className", "type": "string", "description": "Added to the outer element." }
+    ],
+    "keyboard": [{ "keys": "Enter or Space", "action": "Tries again." }],
+    "whenToUse": ["A page or a large panel has nothing to show because loading failed."],
+    "whenNotToUse": ["An action failed and the content is still there. Use a toast.", "There is simply no data yet. Explain the first step instead."],
+    "notes": [
+      "Keep the page title above it, so people know where they are.",
+      "Do not show a skeleton during the retry. Keep this component until the data arrives.",
+      "It listens to the browser's online event. Do not add a second retry timer."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Feedback",
+    "keywords": ["error", "offline", "retry", "failed", "network", "empty"],
+    "states": ["failed", "retrying", "failed again"],
+    "checks": ["Turn off the network in the browser tools, load the page, turn it on again and confirm that the content appears by itself.", "Press Try again while offline and confirm that the message says it still did not load."]
+  }
+}
