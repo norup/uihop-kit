@@ -1,0 +1,37 @@
+{
+  "name": "code-input",
+  "type": "registry:ui",
+  "title": "Code input",
+  "description": "A one-time code typed on keys that stay down. Paste and phone autofill work, because there is one real input.",
+  "registryDependencies": ["utils"],
+  "files": [{ "path": "code-input.tsx", "type": "registry:ui" }],
+  "docs": {
+    "usage": "\"use client\"\nimport { CodeInput } from \"@/components/ui/code-input\"\n\nexport function ConfirmCode({ check }: { check: (code: string) => void }) {\n  return <CodeInput name=\"code\" autoFocus onComplete={check} />\n}\n",
+    "props": [
+      { "name": "length", "type": "number", "default": "6", "description": "How many digits." },
+      { "name": "value", "type": "string", "description": "Digits only. Leave it out to let the component keep the value." },
+      { "name": "onValueChange", "type": "(code: string) => void", "description": "Called after every change." },
+      { "name": "onComplete", "type": "(code: string) => void", "description": "Called each time the last digit is filled in." },
+      { "name": "aria-invalid", "type": "boolean", "description": "Shows that the code was refused." }
+    ],
+    "keyboard": [
+      { "keys": "0 to 9", "action": "Fills the next key." },
+      { "keys": "Backspace", "action": "Clears the last digit." }
+    ],
+    "whenToUse": ["A short numeric code from an email, a message or an authenticator app."],
+    "whenNotToUse": ["Codes with letters. Use an input.", "Passwords."],
+    "notes": [
+      "Clear the value after a wrong code, so the person can type again at once.",
+      "Do not split it into one input for each digit. That breaks paste, autofill and screen readers.",
+      "Limit attempts on the server. Six digits can be guessed."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": ["otp", "code", "verification", "two-step", "pin", "email", "login"],
+    "states": ["empty", "typing", "complete", "invalid", "disabled"],
+    "checks": ["Paste a code with spaces and confirm that all digits arrive.", "Open the page on a phone and confirm that the numeric keyboard appears."]
+  }
+}

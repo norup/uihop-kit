@@ -1,0 +1,52 @@
+{
+  "name": "sign-in",
+  "type": "registry:block",
+  "title": "Sign in",
+  "description": "One form for new and returning people. They enter an email address, then a six-digit code. No password.",
+  "registryDependencies": ["utils", "@webkit/button", "@webkit/code-input", "@webkit/field", "@webkit/input"],
+  "files": [
+    { "path": "sign-in.tsx", "type": "registry:component", "target": "components/sign-in/sign-in.tsx" },
+    { "path": "demo-sign-in-api.ts", "type": "registry:component", "target": "components/sign-in/demo-sign-in-api.ts" }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { useState } from \"react\"\n\nimport { createDemoSignInApi } from \"@/components/sign-in/demo-sign-in-api\"\nimport { SignIn } from \"@/components/sign-in/sign-in\"\n\nexport default function SignInPage() {\n  const [api] = useState(() => createDemoSignInApi())\n  return (\n    <main className=\"grid min-h-dvh place-items-center p-6\">\n      <SignIn api={api} onDone={() => window.location.assign(\"/\")} />\n    </main>\n  )\n}\n",
+    "props": [
+      { "name": "api", "type": "SignInApi", "description": "Your server calls: sendCode and verifyCode. Throw an Error with a message people can read." },
+      { "name": "onDone", "type": "() => void", "description": "Called when the session has started." },
+      { "name": "title", "type": "string", "default": "\"Sign in\"", "description": "The page heading." },
+      { "name": "description", "type": "ReactNode", "description": "One sentence under the heading." },
+      { "name": "providers", "type": "{ label: string; href: string; icon?: ReactNode }[]", "default": "[]", "description": "Links to other ways to sign in." },
+      { "name": "error", "type": "string", "description": "An error to show when the page opens, for example after a cancelled GitHub sign-in." },
+      { "name": "footer", "type": "ReactNode", "description": "Terms and privacy links." },
+      { "name": "className", "type": "string", "description": "Added to the outer element." }
+    ],
+    "keyboard": [
+      { "keys": "Enter", "action": "Sends the code, or checks it." },
+      { "keys": "Tab", "action": "Moves through the field, buttons and links." }
+    ],
+    "whenToUse": ["People sign in from time to time and always have their email.", "You do not want to store passwords."],
+    "whenNotToUse": ["People sign in many times a day on shared computers.", "Company sign-in is required."],
+    "notes": [
+      "Replace demo-sign-in-api.ts. It accepts 123456 and is not safe for real accounts.",
+      "Create the code on the server, let it work once, and make it expire.",
+      "Limit how often a code can be sent and tried, for each address and each visitor.",
+      "Give the same answer for new and known addresses, so nobody can find out who has an account.",
+      "Keep the session in an HttpOnly cookie. Do not put it in localStorage.",
+      "Allow only paths on your own site when you send people to a next page."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "screen",
+    "group": "Account",
+    "keywords": ["login", "sign up", "signup", "register", "auth", "otp", "magic link", "passwordless", "email code"],
+    "states": ["empty", "invalid email", "sending", "sending failed", "asked too often", "enter code", "checking", "wrong code", "send again", "signed in"],
+    "checks": [
+      "Replace demo-sign-in-api.ts with calls to your server.",
+      "Try a wrong code and confirm that you can type again at once.",
+      "Use the same code twice and confirm that the second time fails.",
+      "Sign in with a new and a known address and confirm that the answers look the same.",
+      "Confirm that page scripts cannot read the session cookie."
+    ]
+  }
+}
