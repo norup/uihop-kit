@@ -123,6 +123,18 @@ export function CalendarPopup({ open, onOpenChange, title, trigger, first, class
   )
 }
 
+export type CalendarButtonProps = Omit<ComponentProps<"button">, "children"> & { label: string }
+
+/** Opens the calendar from inside a compact field. */
+export function CalendarButton({ label, className, ...props }: CalendarButtonProps) {
+  return (
+    <button type="button" {...props} className={cn("-me-2 grid h-full w-10 shrink-0 place-items-center rounded-[calc(var(--radius-lg)-1px)] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none aria-expanded:text-foreground pointer-coarse:w-11", className)}>
+      <CalendarDays aria-hidden className="size-4 stroke-[1.75]" />
+      <span className="sr-only">{label}</span>
+    </button>
+  )
+}
+
 export type DateTextProps = Omit<ComponentProps<"input">, "value" | "defaultValue" | "onChange" | "type" | "size" | "min" | "max" | "ref"> & DateRules & {
   /** Decides 03/04 for everyone. By default it asks when people who use this language write both. */
   order?: DateOrder
@@ -141,12 +153,14 @@ type DateBoxProps = DateTextProps & {
   /** Another number writes the value again and drops a text that could not be used. */
   version?: number
   /** The key before the text. It gets the day that was understood, and if it can be used. */
-  leaf: (day: Day | null, sure: boolean) => ReactNode
+  leaf?: (day: Day | null, sure: boolean) => ReactNode
+  /** As high as Input and Select, with the key inside the box. */
+  compact?: boolean
   onOpenCalendar?: () => void
 }
 
 /** The typing half: reads a date, shows how it was read, and asks when it is unclear. */
-export function DateBox({ value, onValueChange, version = 0, leaf, onOpenCalendar, locale = "en", min, max, unavailable, today: fixed, order, words, messages, className, disabled, readOnly, name, onFocus, onBlur, onKeyDown, ...props }: DateBoxProps) {
+export function DateBox({ value, onValueChange, version = 0, leaf, compact = false, onOpenCalendar, locale = "en", min, max, unavailable, today: fixed, order, words, messages, className, disabled, readOnly, name, onFocus, onBlur, onKeyDown, ...props }: DateBoxProps) {
   const t = { ...dateMessages, ...messages }
   const messageId = useId()
   const input = useRef<HTMLInputElement>(null)
@@ -201,8 +215,8 @@ export function DateBox({ value, onValueChange, version = 0, leaf, onOpenCalenda
 
   return (
     <div className={cn("w-full min-w-0", disabled && "opacity-60", className)}>
-      <div className="flex gap-2 pb-[5px]">
-        {leaf(shown, day !== null)}
+      <div className={cn("flex", !compact && "gap-2 pb-[5px]")}>
+        {!compact && leaf?.(shown, day !== null)}
         <div
           onMouseDown={(event) => {
             if (event.target === input.current) return
@@ -210,10 +224,12 @@ export function DateBox({ value, onValueChange, version = 0, leaf, onOpenCalenda
             input.current?.focus()
           }}
           className={cn(
-            "@container flex h-14 min-w-0 flex-1 cursor-text items-center overflow-hidden rounded-lg border border-input bg-background text-foreground hover:border-foreground/60 has-[input:focus]:border-ring has-[input:focus]:ring-1 has-[input:focus]:ring-ring has-[input[readonly]]:bg-muted",
+            "@container flex min-w-0 flex-1 cursor-text items-center overflow-hidden rounded-lg border border-input bg-background text-foreground hover:border-foreground/60 has-[input:focus]:border-ring has-[input:focus]:ring-1 has-[input:focus]:ring-ring has-[input[readonly]]:bg-muted",
+            compact ? "h-10 pointer-coarse:h-11" : "h-14",
             !asking && "has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]:focus]:ring-destructive"
           )}
         >
+          {compact && leaf?.(shown, day !== null)}
           <Field.Control
             {...(props as Field.Control.Props)}
             ref={input}
@@ -247,11 +263,11 @@ export function DateBox({ value, onValueChange, version = 0, leaf, onOpenCalenda
               if (problem && (event.key === "Enter" || event.key === "Tab")) flushSync(() => setAsked(true))
               if (event.key === "Enter" && day) setText(write(day))
             }}
-            className="h-full w-full min-w-0 flex-1 bg-transparent ps-3.5 pe-2 text-lg font-medium tracking-[-0.01em] tabular-nums outline-none placeholder:font-normal placeholder:text-muted-foreground"
+            className={cn("h-full w-full min-w-0 flex-1 bg-transparent tabular-nums outline-none placeholder:font-normal placeholder:text-muted-foreground", compact ? "ps-3 pe-2 text-base sm:text-sm" : "ps-3.5 pe-2 text-lg font-medium tracking-[-0.01em]")}
           />
           {/* How it was read. Once the text itself says so, only the weekday is left. */}
           {shown && (
-            <span aria-hidden className="hidden max-w-1/2 shrink-0 truncate pe-3.5 text-sm text-muted-foreground @min-[11rem]:block">
+            <span aria-hidden className="hidden max-w-1/2 shrink-0 truncate pe-3 text-sm text-muted-foreground @min-[11rem]:block">
               {writeDay(shown, locale, plain ? { weekday: "short" } : { weekday: "short", day: "numeric", month: "short", year: "numeric" })}
             </span>
           )}

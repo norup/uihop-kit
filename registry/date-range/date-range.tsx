@@ -1,10 +1,10 @@
 "use client"
 
 import { useId, useRef, useState, type ComponentProps, type ReactNode } from "react"
-import { CircleAlert } from "lucide-react"
+import { CalendarDays, CircleAlert } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { CalendarGrid, CalendarPopup, DateBox, dateMessages, knownDay, LeafKey, useWide, writeDay, type DateDetails, type DateOrder, type DateRules, type DateWords, type Day } from "@/components/ui/date-picker"
+import { CalendarGrid, CalendarPopup, DateBox, dateMessages, knownDay, LeafKey, useToday, useWide, writeDay, type DateDetails, type DateOrder, type DateRules, type DateWords, type Day } from "@/components/ui/date-picker"
 import { checkRange, countDays, inOrder, pickDay, type DateRangeValue, type RangeDraft } from "./range-rules"
 import { cn } from "@/lib/utils"
 
@@ -25,6 +25,10 @@ const english = {
   shorten: (end: string) => `End on ${end}`,
   taken: (day: string, reason: string) => `This goes over ${day}: ${reason}`,
   presets: "Ready-made ranges",
+  /** The compact control in words. */
+  any: "Any time",
+  between: (start: string, end: string, length: string) => `${start} to ${end}, ${length}`,
+  since: (start: string) => `From ${start}`,
 }
 export type DateRangeMessages = typeof english
 
@@ -51,6 +55,8 @@ export type DateRangeProps = Omit<ComponentProps<"fieldset">, "onChange" | "defa
   endName?: string
   required?: boolean
   readOnly?: boolean
+  /** `compact` is one control as high as Input and Select, for a row of filters. It says the range in words. */
+  size?: "default" | "compact"
   firstDay?: number
   order?: DateOrder
   words?: Partial<DateWords>
@@ -64,9 +70,11 @@ const clear = { start: false, end: false }
 const same = (a: RangeDraft, b: RangeDraft) => a.start === b.start && a.end === b.end
 
 /** Two days joined by the time between them. Type both, press them in one calendar, or take a ready-made range. */
-export function DateRange({ label, hint, error, value, defaultValue = null, onValueChange, presets = [], maxDays, openEnd = false, startName, endName, required, disabled, readOnly, locale = "en", min, max, unavailable, today, firstDay, order, words, messages, className, ...props }: DateRangeProps) {
+export function DateRange({ label, hint, error, value, defaultValue = null, onValueChange, presets = [], maxDays, openEnd = false, startName, endName, required, disabled, readOnly, size = "default", locale = "en", min, max, unavailable, today, firstDay, order, words, messages, className, ...props }: DateRangeProps) {
   const t = { ...english, ...messages }
   const id = useId()
+  const compact = size === "compact"
+  const now = useToday(today)
   // Two months and the ready-made ranges need this much room.
   const roomy = useWide(presets.length ? 54 : 44)
   const first = useRef<HTMLButtonElement>(null)
@@ -81,6 +89,9 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
   const [pointed, setPointed] = useState<Day | null>(null)
   const [typing, setTyping] = useState(false)
   const [touched, setTouched] = useState(false)
+  // Only the start was pressed. "No end" has its own button, so closing now is not a choice.
+  const [half, setHalf] = useState(false)
+  const [seen, setSeen] = useState<Day | null>(null)
 
   const rules = { maxDays, openEnd, unavailable }
   const good = (range: RangeDraft, bad: typeof unread) => (range.start && !bad.start && !bad.end && !checkRange(range, rules) ? range : blank)
@@ -110,10 +121,14 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
     if (next) {
       setPicking(side === "end" && !draft.start ? "start" : side)
       setPointed(null)
+      setSeen(null)
+      setHalf(false)
       return setOpen(side)
     }
     setOpen(null)
     setTouched(true)
+    // A filter only changes when its calendar closes, and never to something unfinished.
+    if (compact) return send(half || checkRange(draft, rules) || unread.start || unread.end ? sent : draft)
     // Closing the calendar half way brings the last complete range back.
     if (sent.start && checkRange(draft, rules)) send(sent)
     else send(draft, unread)
@@ -128,6 +143,7 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
     if (picking === "end" && next.end) return finish(next)
     setDraft(next)
     setPointed(null)
+    setHalf(!next.end)
     setPicking("end")
   }
 
@@ -142,7 +158,7 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
   const problem = checkRange(draft, rules)
   const readable = !unread.start && !unread.end
   const complete = !!draft.start && !problem && readable
-  const show = !typing && !open && !!problem && readable && (touched || problem.kind === "order" || problem.kind === "long" || problem.kind === "taken")
+  const show = !typing && (compact ? !!open : !open) && !!problem && readable && ((touched && !compact) || problem.kind === "order" || problem.kind === "long" || problem.kind === "taken")
   const text = !problem ? ""
     : problem.kind === "start" ? t.chooseStart
     : problem.kind === "end" ? t.chooseEnd
@@ -151,14 +167,69 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
     : t.taken(writeDay(problem.day, locale, { day: "numeric", month: "long" }), problem.reason)
   const length = complete ? (draft.end && draft.start ? t.days(countDays(draft.start, draft.end)) : t.noEnd) : ""
 
+  const trouble = (error || show) && (
+    <div id={`${id}-message`} className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 text-sm leading-5 text-destructive", compact && open ? "mb-3" : "mt-2")}>
+      <p className="flex min-w-0 gap-1.5"><CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0 stroke-[1.75]" /><span className="min-w-0">{show ? text : error}</span></p>
+      {show && problem && "fix" in problem && problem.fix.end && (
+        <Button variant="secondary" size="sm" onClick={() => (compact ? finish(problem.fix) : send(problem.fix))}>{problem.kind === "order" ? t.swap : t.shorten(writeDay(problem.fix.end, locale))}</Button>
+      )}
+    </div>
+  )
+
   const preview = picking === "end" && draft.start && !draft.end && pointed && !unavailable?.(pointed) && !why(pointed) ? inOrder(draft.start, pointed) : draft
-  const calendar = (
+  const side = (which: "start" | "end") => (
+    <DateBox
+      {...{ locale, min, max, today, order, words, readOnly }}
+      messages={t}
+      unavailable={unavailable}
+      disabled={disabled}
+      required={required && (which === "start" || !openEnd)}
+      aria-label={t[which]}
+      placeholder={which === "end" && openEnd ? t.noEnd : t[which]}
+      aria-describedby={hint || error ? `${id}-message` : undefined}
+      value={draft[which]}
+      version={version}
+      onValueChange={(day, details) => {
+        const next = { ...draft, [which]: day }, bad = { ...unread, [which]: !day && !details.empty }
+        if (!compact) return send(next, bad)
+        setDraft(next)
+        setHalf(false)
+        setUnread(bad)
+        if (day) setSeen(day)
+      }}
+      onFocus={() => { setTyping(true); if (compact) setPicking(which) }}
+      onBlur={() => { setTyping(false); if (which === "end") setTouched(true) }}
+      onOpenCalendar={() => (compact ? first.current?.focus() : toggle(which, true))}
+      onKeyDown={(event) => {
+        if (!compact || event.key !== "Enter") return
+        if (!problem && readable) {
+          event.preventDefault()
+          finish(draft)
+        } else setTyping(false)
+      }}
+      compact={compact}
+      className="opacity-100"
+      leaf={compact ? undefined : (shown, sure) => (
+        <CalendarPopup
+          open={open === which}
+          onOpenChange={(next) => toggle(which, next)}
+          title={t.calendar}
+          first={first}
+          trigger={<LeafKey day={shown} sure={sure} locale={locale} disabled={disabled || readOnly} label={`${t[which]}, ${t.open}`} />}
+        >
+          {calendar()}
+        </CalendarPopup>
+      )}
+    />
+  )
+
+  const calendar = () => (
     <div className="flex flex-col gap-4 sm:flex-row sm:gap-5">
       {presets.length > 0 && (
         <div role="group" aria-label={t.presets} className="grid grid-cols-2 content-start gap-x-2 gap-y-2.5 sm:w-36 sm:grid-cols-1">
-          {presets.map((preset) => {
-            const chosen = same(preset, draft)
-            const off = (!!min && preset.start < min) || (!!max && (preset.end ?? preset.start) > max) || !!checkRange(preset, rules)
+          {[...(compact && !required ? [{ label: t.any, ...blank }] : []), ...presets].map((preset) => {
+            const chosen = same(preset, draft) && readable
+            const off = !!preset.start && ((!!min && preset.start < min) || (!!max && (preset.end ?? preset.start) > max) || !!checkRange(preset, rules))
             return (
               <button
                 key={preset.label}
@@ -181,7 +252,11 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
         </div>
       )}
       <div className="min-w-0">
+        {compact && <div className="mb-3 grid grid-cols-2 items-start gap-2">{side("start")}{side("end")}</div>}
+        {compact && trouble}
         <CalendarGrid
+          key={seen}
+          show={seen}
           {...{ locale, min, max, today, firstDay, first }}
           messages={t}
           months={roomy ? 2 : 1}
@@ -195,46 +270,42 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
         <div className="mt-2 flex min-h-10 flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
           <p role="status" className="text-sm font-medium">{preview.start && preview.end ? t.days(countDays(preview.start, preview.end)) : picking === "end" ? t.chooseEnd : t.chooseStart}</p>
           {openEnd && draft.start && <Button variant="secondary" size="sm" onClick={() => finish({ start: draft.start, end: null })}>{t.noEnd}</Button>}
+          {compact && !required && !presets.length && draft.start && <Button variant="secondary" size="sm" onClick={() => finish(blank)}>{t.any}</Button>}
         </div>
       </div>
     </div>
   )
 
-  const side = (which: "start" | "end") => (
-    <DateBox
-      {...{ locale, min, max, today, order, words, readOnly }}
-      messages={t}
-      unavailable={unavailable}
-      disabled={disabled}
-      required={required && (which === "start" || !openEnd)}
-      aria-label={t[which]}
-      placeholder={which === "end" && openEnd ? t.noEnd : t[which]}
-      aria-describedby={hint || error ? `${id}-message` : undefined}
-      value={draft[which]}
-      version={version}
-      onValueChange={(day, details) => send({ ...draft, [which]: day }, { ...unread, [which]: !day && !details.empty })}
-      onFocus={() => setTyping(true)}
-      onBlur={() => { setTyping(false); if (which === "end") setTouched(true) }}
-      onOpenCalendar={() => toggle(which, true)}
-      className="opacity-100"
-      leaf={(shown, sure) => (
-        <CalendarPopup
-          open={open === which}
-          onOpenChange={(next) => toggle(which, next)}
-          title={t.calendar}
-          first={first}
-          trigger={<LeafKey day={shown} sure={sure} locale={locale} disabled={disabled || readOnly} label={`${t[which]}, ${t.open}`} />}
-        >
-          {calendar}
-        </CalendarPopup>
-      )}
-    />
-  )
-
+  // The control keeps the range that counts while another one is being chosen.
+  const near = (day: Day) => writeDay(day, locale, { day: "numeric", month: "short", year: [sent.start, sent.end ?? sent.start].every((one) => one?.slice(0, 4) === now.slice(0, 4)) ? undefined : "numeric" })
+  const said = !sent.start ? t.any
+    : presets.find((preset) => same(preset, sent))?.label ?? (!sent.end ? t.since(near(sent.start)) : sent.end === sent.start ? near(sent.start) : t.between(near(sent.start), near(sent.end), t.days(countDays(sent.start, sent.end))))
   const rail = cn("rounded-full transition-colors duration-150 motion-reduce:transition-none", complete ? "bg-primary" : "bg-border")
   return (
     <fieldset {...props} disabled={disabled} aria-invalid={error || show ? true : undefined} className={cn("@container min-w-0", disabled && "opacity-60", className)}>
-      <legend className="mb-2 text-sm leading-5 font-medium text-foreground">{label}</legend>
+      <legend id={`${id}-label`} className="mb-2 text-sm leading-5 font-medium text-foreground">{label}</legend>
+      {compact ? (
+        <CalendarPopup
+          open={!!open}
+          onOpenChange={(next) => toggle("start", next)}
+          title={t.calendar}
+          first={first}
+          trigger={
+            <button
+              type="button"
+              disabled={disabled || readOnly}
+              aria-labelledby={`${id}-label ${id}-value`}
+              aria-describedby={hint || error ? `${id}-message` : undefined}
+              className="flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 text-start text-base text-foreground transition-colors duration-100 outline-none select-none hover:border-foreground/60 focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring aria-expanded:border-ring aria-expanded:ring-1 aria-expanded:ring-ring sm:text-sm pointer-coarse:h-11"
+            >
+              <span id={`${id}-value`} className="min-w-0 truncate tabular-nums">{said}</span>
+              <CalendarDays aria-hidden className="size-4 shrink-0 stroke-[1.75] text-muted-foreground" />
+            </button>
+          }
+        >
+          {calendar()}
+        </CalendarPopup>
+      ) : (
       <div className="grid @min-[37rem]:grid-cols-[minmax(0,1fr)_7rem_minmax(0,1fr)]">
         {side("start")}
         {/* The rail between the two pages is as real as the pages: it says how long the time is. */}
@@ -246,19 +317,13 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
         </div>
         {side("end")}
       </div>
+      )}
       <div aria-live="polite">
-        {(error || show) && (
-          <div id={`${id}-message`} className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm leading-5 text-destructive">
-            <p className="flex min-w-0 gap-1.5"><CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0 stroke-[1.75]" /><span className="min-w-0">{show ? text : error}</span></p>
-            {show && problem && "fix" in problem && problem.fix.end && (
-              <Button variant="secondary" size="sm" onClick={() => send(problem.fix)}>{problem.kind === "order" ? t.swap : t.shorten(writeDay(problem.fix.end, locale))}</Button>
-            )}
-          </div>
-        )}
+        {(!compact || !open) && trouble}
       </div>
       {hint && !error && !show && <p id={`${id}-message`} className="mt-2 text-sm leading-5 text-muted-foreground">{hint}</p>}
-      {startName && <input type="hidden" name={startName} value={(complete && draft.start) || ""} />}
-      {endName && <input type="hidden" name={endName} value={(complete && draft.end) || ""} />}
+      {startName && <input type="hidden" name={startName} value={(compact ? sent.start : complete && draft.start) || ""} />}
+      {endName && <input type="hidden" name={endName} value={(compact ? sent.end : complete && draft.end) || ""} />}
     </fieldset>
   )
 }

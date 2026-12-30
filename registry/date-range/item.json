@@ -46,14 +46,16 @@
       "end before start",
       "over a taken day",
       "phone sheet",
-      "disabled"
+      "disabled",
+      "compact"
     ],
     "checks": [
       "Press the end before the start in the calendar and confirm that they change places.",
       "Type an end before the start and confirm that a button offers to change them round.",
       "Choose more than maxDays by typing and confirm that it offers the longest allowed end.",
       "Open it on a phone and confirm that one month is shown.",
-      "Close the calendar after choosing only a start and confirm that the earlier range is back."
+      "Close the calendar after choosing only a start and confirm that the earlier range is back.",
+      "With size=\"compact\", type half a date, click outside, and confirm that the earlier range is still there."
     ]
   },
   "docs": {
@@ -83,6 +85,12 @@
         "name": "onValueChange",
         "type": "(value, details: { empty: boolean }) => void",
         "description": "Called with a range that follows every rule, or null. Not called while a range is half chosen in the calendar. details.empty is true when both fields are empty, so you can tell that from a date that is not finished."
+      },
+      {
+        "name": "size",
+        "type": "\"default\" | \"compact\"",
+        "default": "\"default\"",
+        "description": "compact is one 40px control that says the range in words, such as Last 7 days. Typing, presets and months are inside. onValueChange is then called only when it closes, with a complete range or null for any time."
       },
       {
         "name": "presets",

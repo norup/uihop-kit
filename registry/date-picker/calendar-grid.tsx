@@ -17,6 +17,8 @@ export type CalendarGridProps = DateRules & {
   onPoint?: (day: Day | null) => void
   /** Why a free day cannot be chosen just now, such as "The most is 28 days". These days are fainter, not crossed out. */
   unreachable?: DateRules["unavailable"]
+  /** The day to begin at, when it is not the start. Change the key to use another one later. */
+  show?: Day | null
   /** 0 is Sunday. By default the habit of the locale. */
   firstDay?: number
   /** How many months stand side by side. */
@@ -31,14 +33,14 @@ const arrow = "[&_svg]:rtl:-scale-x-100"
 const pressed = "border-[color-mix(in_oklab,var(--primary)_72%,black)] bg-primary font-semibold text-primary-foreground shadow-[0_2px_0_color-mix(in_oklab,var(--primary)_72%,black)]"
 
 /** Months of days. Arrows move by day and week, Home and End by week, Page Up and Page Down by month, with Shift by year. */
-export function CalendarGrid({ locale = "en", min, max, unavailable, unreachable, today: fixed, start = null, end = null, onPick, onPoint, firstDay = firstWeekday(locale), months = 1, first, messages, className }: CalendarGridProps) {
+export function CalendarGrid({ locale = "en", min, max, unavailable, unreachable, today: fixed, start = null, end = null, show: showFirst, onPick, onPoint, firstDay = firstWeekday(locale), months = 1, first, messages, className }: CalendarGridProps) {
   const t = { ...dateMessages, ...messages }
   const id = useId()
   const own = useRef<HTMLButtonElement>(null)
   const active = first ?? own
   const today = useToday(fixed) || (start ?? "2000-01-01")
   const clamp = (day: Day) => (min && day < min ? min : max && day > max ? max : day)
-  const [at, setAt] = useState(() => clamp(start ?? end ?? today))
+  const [at, setAt] = useState(() => clamp(showFirst ?? start ?? end ?? today))
   const [month, setMonth] = useState(() => {
     const month = startOfMonth(at)
     // Two months end with this one when nothing can be chosen after it.

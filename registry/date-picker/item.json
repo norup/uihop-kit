@@ -56,7 +56,8 @@
       "choosing a month",
       "phone sheet",
       "read only",
-      "disabled"
+      "disabled",
+      "compact"
     ],
     "checks": [
       "Type 3 jan, 03.01.27 and tomorrow. Confirm that the calendar page and the grey date show how each was read.",
@@ -83,6 +84,12 @@
         "name": "onValueChange",
         "type": "(day: string | null, details: { empty: boolean }) => void",
         "description": "Called with a day that can be used, or null while it is empty, unclear, unreadable, out of range or unavailable. It is also called while typing. details.empty is true when the field is empty, so you can tell that from a date that is not finished."
+      },
+      {
+        "name": "size",
+        "type": "\"default\" | \"compact\"",
+        "default": "\"default\"",
+        "description": "compact is 40px high like Input and Select, with the calendar button inside the box. For rows of filters."
       },
       {
         "name": "name",

@@ -3,12 +3,12 @@
 import { useRef, useState } from "react"
 
 import { CalendarGrid } from "./calendar-grid"
-import { CalendarPopup, DateBox, dateMessages, knownDay, LeafKey, type DateDetails, type DateTextProps } from "./date-box"
+import { CalendarButton, CalendarPopup, DateBox, dateMessages, knownDay, LeafKey, type DateDetails, type DateTextProps } from "./date-box"
 import type { Day } from "./date-reading"
 
 // DateRange is built from the same parts.
 export { CalendarGrid, type CalendarGridProps } from "./calendar-grid"
-export { CalendarPopup, DateBox, dateMessages, fullDate, knownDay, LeafKey, useToday, useWide, type DateDetails, type DateMessages, type DateRules, type DateTextProps } from "./date-box"
+export { CalendarButton, CalendarPopup, DateBox, dateMessages, fullDate, knownDay, LeafKey, useToday, useWide, type DateDetails, type DateMessages, type DateRules, type DateTextProps } from "./date-box"
 export { addDays, addMonths, currentDay, daysBetween, endOfMonth, firstWeekday, readDate, startOfMonth, writeDay, type DateOrder, type DateWords, type Day } from "./date-reading"
 
 export type DatePickerProps = DateTextProps & {
@@ -19,10 +19,12 @@ export type DatePickerProps = DateTextProps & {
   onValueChange?: (day: Day | null, details: DateDetails) => void
   /** 0 is Sunday. By default the habit of the locale. */
   firstDay?: number
+  /** `compact` is as high as Input and Select, for a row of filters. */
+  size?: "default" | "compact"
 }
 
 /** Type a date in your own way, or press the calendar page to pick one. The page shows the day that was understood. */
-export function DatePicker({ value, defaultValue = null, onValueChange, firstDay, ...props }: DatePickerProps) {
+export function DatePicker({ value, defaultValue = null, onValueChange, firstDay, size = "default", ...props }: DatePickerProps) {
   const { locale = "en", min, max, unavailable, today, disabled, readOnly } = props
   const messages = { ...dateMessages, ...props.messages }
   const [own, setOwn] = useState(defaultValue)
@@ -39,6 +41,7 @@ export function DatePicker({ value, defaultValue = null, onValueChange, firstDay
     <DateBox
       {...props}
       value={day}
+      compact={size === "compact"}
       onValueChange={change}
       onOpenCalendar={() => setOpen(true)}
       leaf={(shown, sure) => (
@@ -47,7 +50,7 @@ export function DatePicker({ value, defaultValue = null, onValueChange, firstDay
           onOpenChange={setOpen}
           title={messages.calendar}
           first={first}
-          trigger={<LeafKey day={shown} sure={sure} locale={locale} disabled={disabled || readOnly} label={messages.open} />}
+          trigger={size === "compact" ? <CalendarButton disabled={disabled || readOnly} label={messages.open} /> : <LeafKey day={shown} sure={sure} locale={locale} disabled={disabled || readOnly} label={messages.open} />}
         >
           <CalendarGrid {...{ locale, min, max, unavailable, today, firstDay, messages, first }} start={day} end={day} onPick={(next) => { change(next); setOpen(false) }} />
         </CalendarPopup>
