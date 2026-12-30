@@ -397,7 +397,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
             />
           )}
           {filters}
-          <div className="ms-auto flex gap-2">
+          <div className="ms-auto flex flex-wrap justify-end gap-2">
             {sortables.length > 0 && (
               <Menu>
                 <MenuTrigger render={<Button variant="secondary" size={tools ? "md" : "sm"} className="@xl/data:hidden"><ArrowUpDown aria-hidden />{t.sort}</Button>} />
