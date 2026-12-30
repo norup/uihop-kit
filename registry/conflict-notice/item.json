@@ -1,0 +1,45 @@
+{
+  "name": "conflict-notice",
+  "type": "registry:ui",
+  "title": "Conflict notice",
+  "description": "Someone else saved a change first. Compares both versions word by word and lets the person choose for each field, or keep both texts.",
+  "dependencies": ["lucide-react@1.96.0"],
+  "registryDependencies": ["utils", "@webkit/button"],
+  "files": [
+    { "path": "conflict-notice.tsx", "type": "registry:ui" },
+    { "path": "compare-words.ts", "type": "registry:lib" }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { ConflictNotice, type ConflictField } from \"@/components/ui/conflict-notice\"\n\nexport function BookingConflict({ fields, save }: { fields: ConflictField[]; save: (values: Record<string, string>) => Promise<void> }) {\n  return <ConflictNotice person=\"Aya\" when=\"4 minutes ago\" fields={fields} onSave={save} />\n}\n",
+    "props": [
+      { "name": "person", "type": "string", "description": "Who saved the other version." },
+      { "name": "when", "type": "ReactNode", "description": "When they saved it, such as \"4 minutes ago\"." },
+      { "name": "fields", "type": "{ id, label, mine, theirs, canKeepBoth? }[]", "description": "Only the fields where both versions differ, as text people can read. canKeepBoth is for long text: theirs, then the sentences that only mine has." },
+      { "name": "onSave", "type": "(values, choices) => Promise<unknown> | void", "description": "Gets the resulting text and the choice for each field id. Throw an Error with a readable message when it did not work." },
+      { "name": "messages", "type": "Partial<{ title, description, mine, theirs, both, allMine, allTheirs, empty, again, copy, copied, notCopied, save, left, failed }>", "description": "Replaces any text, for example to translate it." },
+      { "name": "className", "type": "string", "description": "Added to the outer element." }
+    ],
+    "keyboard": [
+      { "keys": "Arrow keys", "action": "Choose a version of the field." },
+      { "keys": "Tab", "action": "Goes to the next field." },
+      { "keys": "Enter or Space", "action": "Saves. If a choice is missing, focus goes to that field." }
+    ],
+    "whenToUse": ["A save was refused because someone else saved the same record first."],
+    "whenNotToUse": ["The changes touch different fields. Join them without a question and say so.", "Two people type in one text at the same time. That needs live editing."],
+    "notes": [
+      "Find the conflict on the server: send the version number that the person started from, and refuse the save when a newer one exists.",
+      "Send the new version number with the result. If someone saved again, refuse again and pass the new fields. Choices for fields that did not change stay.",
+      "Keep the form and its text on the page until onSave has succeeded.",
+      "values has readable text. For a select or a date, use choices to pick the real value.",
+      "Nothing is chosen at the start on purpose. Do not preselect a side."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Feedback",
+    "keywords": ["conflict", "merge", "version", "compare", "diff", "collaboration", "overwrite"],
+    "states": ["nothing chosen", "some chosen", "ready", "saving", "not saved", "changed again"],
+    "checks": ["Open one record in two windows, save different text in both and confirm that the second one shows both texts.", "Choose the other version of a long text and confirm that your own text can be copied.", "Make the save fail and confirm that the choices stay."]
+  }
+}

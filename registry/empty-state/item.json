@@ -1,0 +1,44 @@
+{
+  "name": "empty-state",
+  "type": "registry:ui",
+  "title": "Empty state",
+  "description": "A list before its first item, with the first step in the place of that item. Also a search that found nothing, with the conditions to release.",
+  "dependencies": ["lucide-react@1.96.0"],
+  "registryDependencies": ["utils", "@webkit/button"],
+  "files": [{ "path": "empty-state.tsx", "type": "registry:ui" }],
+  "docs": {
+    "usage": "\"use client\"\nimport { EmptyState, NoResults, type NoResultsCondition } from \"@/components/ui/empty-state\"\n\nexport function BoatsEmpty({ conditions, onRemove, onClear }: { conditions: NoResultsCondition[]; onRemove: (id: string) => void; onClear: () => void }) {\n  if (conditions.length > 0) return <NoResults conditions={conditions} onRemove={onRemove} onClear={onClear} />\n  return (\n    <EmptyState\n      title=\"No boats in the yard yet\"\n      description=\"Add one to plan its place and its jobs.\"\n      action={{ label: \"Add the first boat\", href: \"/boats/new\" }}\n      secondAction={{ label: \"Import a list\", href: \"/boats/import\" }}\n    />\n  )\n}\n",
+    "props": [
+      { "name": "EmptyState title", "type": "ReactNode", "description": "What is not here yet." },
+      { "name": "EmptyState description", "type": "ReactNode", "description": "What will be here, or who can add it." },
+      { "name": "EmptyState action", "type": "{ label, href?, onClick? }", "description": "The first step. Without it both places stay empty, for people who cannot add anything." },
+      { "name": "EmptyState secondAction", "type": "{ label, href?, onClick? }", "description": "Another way to begin, such as an import." },
+      { "name": "NoResults conditions", "type": "{ id, label, found? }[]", "description": "The search text and every filter. found is the number of results when only this condition is removed." },
+      { "name": "NoResults onRemove", "type": "(id: string) => void", "description": "Removes one condition from your search." },
+      { "name": "NoResults onClear", "type": "() => void", "description": "Removes all of them." },
+      { "name": "NoResults children", "type": "ReactNode", "description": "Another way out, such as a button that adds what was searched for." },
+      { "name": "NoResults messages", "type": "Partial<{ title, hint, without, remove, clear }>", "description": "Replaces any text, for example to translate it." },
+      { "name": "className", "type": "string", "description": "Added to the outer element of both." }
+    ],
+    "keyboard": [
+      { "keys": "Tab", "action": "Moves through the actions, or through the conditions." },
+      { "keys": "Enter or Space", "action": "Starts the action, or releases the condition. If there is still nothing, focus moves to the next condition." }
+    ],
+    "whenToUse": ["A list or a page has no items yet.", "A search or filter found nothing."],
+    "whenNotToUse": ["Loading failed. Use load-error.", "The person may not see the items. Use permission-notice."],
+    "notes": [
+      "Show it only after loading has finished. An empty list during loading is not an empty state.",
+      "Count found with the same rules as the search. Leave it out when counting is slow. Never guess it.",
+      "When a released condition brings results back, NoResults leaves the page. Move focus to the search field or to the list heading.",
+      "The action is a plain link when it has href. For client navigation, use onClick with your router."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Feedback",
+    "keywords": ["empty", "no results", "first", "onboarding", "search", "filter", "zero", "blank"],
+    "states": ["nothing yet", "nothing yet and cannot add", "no results", "no results for one search"],
+    "checks": ["Search for something that does not exist with two filters on. Release one filter and confirm that the list changes and focus is not lost.", "Open the empty list as a person who cannot add items and confirm that there is no button."]
+  }
+}

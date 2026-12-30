@@ -1,0 +1,124 @@
+{
+  "name": "stepper",
+  "type": "registry:ui",
+  "title": "Stepper",
+  "description": "Shows where a person is in a task with several steps, what needs a fix and the way back. Becomes one compact line where there is little room.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "stepper.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { useState } from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { Stepper, type Step } from \"@/components/ui/stepper\"\n\nconst order = [\"boat\", \"owner\", \"photos\", \"berth\"]\nconst names: Record<string, string> = { boat: \"Boat\", owner: \"Owner\", photos: \"Photos\", berth: \"Berth\" }\n\nexport function NewBooking({ hasPhone }: { hasPhone: boolean }) {\n  const [current, setCurrent] = useState(\"boat\")\n  const [reached, setReached] = useState(0)\n  const steps: Step[] = order.map((id, index) => ({\n    id,\n    label: names[id],\n    optional: id === \"photos\",\n    status: index > reached ? \"todo\" : index === reached ? \"open\" : id === \"owner\" && !hasPhone ? \"error\" : \"done\",\n    problem: id === \"owner\" ? \"Phone is missing\" : undefined,\n  }))\n  const at = order.indexOf(current)\n  return (\n    <>\n      <Stepper steps={steps} current={current} onStepChange={setCurrent} />\n      <Button disabled={at === order.length - 1} onClick={() => { setCurrent(order[at + 1]); setReached(Math.max(reached, at + 1)) }}>Continue</Button>\n    </>\n  )\n}\n",
+    "props": [
+      {
+        "name": "steps",
+        "type": "Step[]",
+        "description": "Required. In order. Each has an id and a label."
+      },
+      {
+        "name": "current",
+        "type": "string",
+        "description": "Required. The id of the step on the screen."
+      },
+      {
+        "name": "onStepChange",
+        "type": "(id) => void",
+        "description": "Called when a step that is not \"todo\" is pressed. Without it, and without href, the steps cannot be pressed."
+      },
+      {
+        "name": "Step: status",
+        "type": "\"todo\" | \"open\" | \"done\" | \"error\" | \"skipped\"",
+        "default": "\"todo\"",
+        "description": "A step that is still \"todo\" cannot be pressed. Use \"open\" for the step the person had reached before going back."
+      },
+      {
+        "name": "Step: problem",
+        "type": "string",
+        "description": "What is wrong in a few words. Shown when the status is \"error\"."
+      },
+      {
+        "name": "Step: optional",
+        "type": "boolean",
+        "description": "Says so until the step is done or skipped."
+      },
+      {
+        "name": "Step: href",
+        "type": "string",
+        "description": "The address of the step, if each step is a page."
+      },
+      {
+        "name": "renderLink",
+        "type": "(props) => ReactElement",
+        "default": "a plain link",
+        "description": "Your router link: (props) => <Link {...props} />."
+      },
+      {
+        "name": "messages",
+        "type": "object",
+        "description": "Replaces any built-in text, for example to translate it."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab, Shift+Tab",
+        "action": "Moves through the steps that can be pressed."
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Goes to the step. In the compact form it opens and closes the list of steps. A step with an address opens with Enter."
+      }
+    ],
+    "whenToUse": [
+      "A task of three to seven steps that are done in order.",
+      "A task where people go back to check or change something."
+    ],
+    "whenNotToUse": [
+      "Pages that can be read in any order. Use tabs.",
+      "One short form. Show it all at once."
+    ],
+    "notes": [
+      "The stepper only shows progress. Your screen keeps the answers when the person goes back, and decides when a step is done.",
+      "Put it above the heading of the step and move focus to that heading after a change.",
+      "It looks at the width of its own container, not of the screen.",
+      "Keep labels to one or two words. Put the full question in the heading.",
+      "Do not add an error to a step the person has not opened yet.",
+      "The example also uses the button item."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Navigation",
+    "keywords": [
+      "steps",
+      "wizard",
+      "progress",
+      "onboarding",
+      "multi-step form"
+    ],
+    "states": [
+      "to do",
+      "open",
+      "current",
+      "done",
+      "error",
+      "optional",
+      "skipped",
+      "compact",
+      "compact list open"
+    ],
+    "checks": [
+      "Finish two steps, go back with the keyboard and confirm that both stay finished and that the step you left can be pressed.",
+      "Give an earlier step the status error and confirm that its problem is readable in the wide and the compact form.",
+      "Put it in a 300px wide container and confirm that the list opens and a finished step can be chosen."
+    ]
+  }
+}

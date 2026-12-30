@@ -1,0 +1,148 @@
+{
+  "name": "sidebar",
+  "type": "registry:ui",
+  "title": "Sidebar",
+  "description": "Main navigation: a column that collapses to icons, a menu on phones, counts, nested pages and several workspaces.",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@webkit/menu",
+    "@webkit/tooltip"
+  ],
+  "files": [
+    {
+      "path": "sidebar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport Link from \"next/link\"\nimport { usePathname, useRouter } from \"next/navigation\"\nimport { CalendarDays, ClipboardList, MessageSquare } from \"lucide-react\"\nimport type { ReactNode } from \"react\"\nimport { Sidebar } from \"@/components/ui/sidebar\"\n\nexport function AppShell({ children, unread, collapsed }: { children: ReactNode; unread: number; collapsed: boolean }) {\n  const path = usePathname()\n  const router = useRouter()\n  return (\n    <div className=\"md:flex\">\n      <Sidebar\n        path={path}\n        renderLink={(props) => <Link {...props} />}\n        sections={[\n          { items: [\n            { label: \"Today\", href: \"/\", icon: <CalendarDays /> },\n            { label: \"Messages\", href: \"/messages\", icon: <MessageSquare />, count: unread, waiting: true },\n          ] },\n          { label: \"Yard\", items: [\n            { label: \"Work orders\", icon: <ClipboardList />, items: [{ label: \"Open\", href: \"/orders/open\" }, { label: \"Done\", href: \"/orders/done\" }] },\n          ] },\n        ]}\n        workspaces={[{ id: \"halden\", name: \"Halden Yard\" }, { id: \"skagen\", name: \"Skagen Boats\", detail: \"Viewer\" }]}\n        workspace=\"halden\"\n        onWorkspaceChange={(id) => router.push(`/open/${id}`)}\n        defaultCollapsed={collapsed}\n        onCollapsedChange={(next) => { document.cookie = `sidebar=${next ? \"icons\" : \"open\"}; path=/; max-age=31536000; samesite=lax` }}\n        contentId=\"content\"\n      />\n      <main id=\"content\" tabIndex={-1} className=\"min-w-0 flex-1 outline-none\">{children}</main>\n    </div>\n  )\n}\n",
+    "props": [
+      {
+        "name": "sections",
+        "type": "{ label?, items }[]",
+        "description": "Required. An item is a page `{ label, href, icon?, count?, waiting? }` or a group `{ label, icon?, items }` with one more level of pages."
+      },
+      {
+        "name": "path",
+        "type": "string",
+        "description": "Required. The path of this page. The longest matching href is marked as current, so /boats/12 marks /boats."
+      },
+      {
+        "name": "renderLink",
+        "type": "(props) => ReactElement",
+        "default": "a plain link",
+        "description": "Your router link. Pass every prop on."
+      },
+      {
+        "name": "workspaces, workspace",
+        "type": "{ id, name, detail? }[], string",
+        "description": "Required. One workspace shows its name. Several become a menu."
+      },
+      {
+        "name": "onWorkspaceChange",
+        "type": "(id) => unknown",
+        "description": "Return a promise to show a slow change. If it rejects, the sidebar says which workspace did not open."
+      },
+      {
+        "name": "workspaceMenu",
+        "type": "ReactNode",
+        "description": "MenuItem or MenuLinkItem at the end of the workspace menu."
+      },
+      {
+        "name": "SidebarLink: count, waiting",
+        "type": "number, boolean",
+        "description": "`waiting` means that the count asks for something. It gets a badge, and a dot where the number has no room."
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode | (collapsed) => ReactNode",
+        "description": "Always visible at the bottom."
+      },
+      {
+        "name": "collapsed, defaultCollapsed, onCollapsedChange",
+        "type": "boolean, boolean, (collapsed) => void",
+        "description": "Icons only, from 768px up. Remember it in a cookie and read it on the server, so the page does not jump."
+      },
+      {
+        "name": "contentId",
+        "type": "string",
+        "description": "The id of your main element. Adds a \"Skip to content\" link."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "How counts are written."
+      },
+      {
+        "name": "messages",
+        "type": "object",
+        "description": "Replaces any built-in text, for example to translate it."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab, Shift+Tab",
+        "action": "Moves through the pages. The first stop is the link that skips them, if contentId is set."
+      },
+      {
+        "keys": "Enter, Space on a group",
+        "action": "Opens or closes it. Collapsed, it opens a menu with its pages."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the phone menu or an open menu and returns focus."
+      }
+    ],
+    "whenToUse": [
+      "An app with about four to fifteen main pages.",
+      "People who work in several workspaces."
+    ],
+    "whenNotToUse": [
+      "Two or three pages. Use tabs or links in the header.",
+      "A marketing site."
+    ],
+    "notes": [
+      "The sidebar is a client component. Load counts on the server and pass them in.",
+      "Leave out pages that the person may not open, and check it again on the server.",
+      "In a row layout use a parent with `md:flex`, not `flex`, because on phones it is a bar above the page.",
+      "The bar on phones sticks to the top at 56px. Give anchors enough scroll margin.",
+      "The aside is as tall as the screen. Inside a smaller frame pass className=\"h-full\".",
+      "Every href must be different. Groups have one level only.",
+      "The example also uses the menu and tooltip items, which are installed with it."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Navigation",
+    "keywords": [
+      "navigation",
+      "nav",
+      "app shell",
+      "workspace switcher",
+      "collapse",
+      "mobile menu"
+    ],
+    "states": [
+      "open",
+      "collapsed",
+      "current page",
+      "current page inside a closed group",
+      "opening a workspace",
+      "workspace did not open",
+      "phone bar",
+      "phone menu"
+    ],
+    "checks": [
+      "Open a page inside a group, close the group and confirm that the group is still marked.",
+      "Collapse it and confirm with the keyboard that every page can be reached and named.",
+      "At 375px wide, open the menu, choose a page and confirm that the menu closes and the bar shows the new page.",
+      "Make onWorkspaceChange reject and confirm that the old workspace stays and the message names the other one."
+    ]
+  }
+}

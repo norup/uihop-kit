@@ -1,0 +1,163 @@
+{
+  "name": "command-menu",
+  "type": "registry:ui",
+  "title": "Command menu",
+  "description": "Find and do anything from the keyboard: groups, recent commands, search results from your server and commands that ask for a target.",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@webkit/button"
+  ],
+  "files": [
+    {
+      "path": "command-menu.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "command-search.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { useMemo, useState } from \"react\"\nimport { useRouter } from \"next/navigation\"\nimport { CommandMenu, CommandMenuTrigger, type CommandGroup } from \"@/components/ui/command-menu\"\n\ntype Boat = { id: string; name: string; berth: string }\n\nexport function YardCommands({ boats, searchBoats, moveBoat }: {\n  boats: Boat[]\n  searchBoats: (query: string, signal: AbortSignal) => Promise<Boat[]>\n  moveBoat: (boat: string, berth: string) => Promise<void>\n}) {\n  const router = useRouter()\n  const [open, setOpen] = useState(false)\n  const groups = useMemo<CommandGroup[]>(() => [\n    { label: \"Do\", commands: [\n      { id: \"move\", label: \"Move a boat\", next: { placeholder: \"Which boat?\", groups: [{ commands: boats.map((boat) => ({\n        id: boat.id, label: boat.name, detail: `Berth ${boat.berth}`,\n        next: { placeholder: \"New berth\", groups: [{ commands: [\"A09\", \"C03\"].map((berth) => ({ id: berth, label: berth, onSelect: () => moveBoat(boat.id, berth) })) }] },\n      })) }] } },\n      { id: \"invoice\", label: \"Send invoice\", disabledReason: \"The customer has no email address yet.\" },\n    ] },\n    { label: \"Go to\", commands: [{ id: \"calendar\", label: \"Calendar\", keywords: [\"dates\"], onSelect: () => router.push(\"/calendar\") }] },\n  ], [boats, moveBoat, router])\n  return (\n    <>\n      <CommandMenuTrigger onClick={() => setOpen(true)} />\n      <CommandMenu\n        open={open}\n        onOpenChange={setOpen}\n        groups={groups}\n        onSearch={async (query, signal) => [{ label: \"Boats\", commands: (await searchBoats(query, signal)).map((boat) => ({ id: `open-${boat.id}`, label: boat.name, detail: `Berth ${boat.berth}`, onSelect: () => router.push(`/boats/${boat.id}`) })) }]}\n      />\n    </>\n  )\n}\n",
+    "props": [
+      {
+        "name": "CommandMenu: open, onOpenChange",
+        "type": "boolean, (open) => void",
+        "description": "Required. The menu also calls onOpenChange for its hotkey."
+      },
+      {
+        "name": "CommandMenu: groups",
+        "type": "{ label?, commands }[]",
+        "description": "Commands you know now. The menu filters and orders them. Keep the array stable with useMemo when it is long."
+      },
+      {
+        "name": "CommandMenu: onSearch",
+        "type": "(query, signal) => Promise<CommandGroup[]>",
+        "description": "Finds more, for example on your server. Called 150ms after the last letter. Return only matches. Throw to show that the search failed."
+      },
+      {
+        "name": "CommandMenu: recent",
+        "type": "Command[]",
+        "description": "Shown first while nothing is typed. The menu does not remember anything by itself."
+      },
+      {
+        "name": "CommandMenu: whenEmpty",
+        "type": "(query) => Command[]",
+        "description": "What to offer when nothing matches, such as adding what was typed."
+      },
+      {
+        "name": "CommandMenu: onLateError",
+        "type": "(error, command) => void",
+        "description": "Called when a command fails after the menu was closed. Show a toast."
+      },
+      {
+        "name": "CommandMenu: hotkey",
+        "type": "string | false",
+        "default": "\"k\"",
+        "description": "The letter used with Command or Ctrl."
+      },
+      {
+        "name": "CommandMenu: placeholder",
+        "type": "string",
+        "default": "\"Find or do anything\"",
+        "description": "Text in the empty search field."
+      },
+      {
+        "name": "CommandMenu: messages",
+        "type": "object",
+        "description": "Replaces any built-in text, for example to translate it."
+      },
+      {
+        "name": "Command",
+        "type": "{ id, label, detail?, icon?, keywords?, keys?, disabledReason?, onSelect?, next? }",
+        "description": "`onSelect` runs it. If it returns a promise, the menu waits, shows an error next to the command and allows another try. `next` asks for a target first."
+      },
+      {
+        "name": "Command: next",
+        "type": "{ placeholder?, groups?, onSearch? }",
+        "description": "The second level. Here onSearch is also called with an empty query, so targets can load at once."
+      },
+      {
+        "name": "CommandMenuTrigger",
+        "type": "button props, hotkey",
+        "description": "A button that looks like a search field and shows the hotkey."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Command+K, Ctrl+K",
+        "action": "Opens and closes the menu."
+      },
+      {
+        "keys": "Up, Down",
+        "action": "Moves through the commands, including disabled ones, so their reason can be read."
+      },
+      {
+        "keys": "Enter",
+        "action": "Runs the command or asks for its target. After a failure it tries again."
+      },
+      {
+        "keys": "Backspace in an empty field",
+        "action": "Lets go of the last chosen command and brings back what was typed before."
+      },
+      {
+        "keys": "Escape",
+        "action": "Goes back one level, then closes and returns focus."
+      }
+    ],
+    "whenToUse": [
+      "An app with many pages, records and actions that people use every day.",
+      "A quick way to do something with a record that is not on the screen."
+    ],
+    "whenNotToUse": [
+      "The only way to reach an action. Many people never open it.",
+      "Choosing a value in a form. Use a combobox."
+    ],
+    "notes": [
+      "Every id must be different across groups and search results. A repeated id is shown once.",
+      "Leave out commands that the person may never use. Use disabledReason for those they cannot use now.",
+      "Check permission again on the server. Hiding a command does not protect it.",
+      "`keys` only shows a shortcut. Your app must listen for it.",
+      "Command.icon is a React element, so create commands in a client component.",
+      "Ask before something that cannot be undone: close the menu and open an alert dialog from onSelect.",
+      "The menu shows at most 50 commands in a group and says how many there are."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Overlays",
+    "keywords": [
+      "command palette",
+      "cmdk",
+      "search",
+      "shortcuts",
+      "quick actions",
+      "launcher"
+    ],
+    "states": [
+      "open",
+      "recent",
+      "searching",
+      "slow search",
+      "search failed",
+      "nothing found",
+      "disabled command",
+      "choosing a target",
+      "running",
+      "command failed",
+      "phone"
+    ],
+    "checks": [
+      "Press Command+K or Ctrl+K, run a command with Enter and confirm that focus returns.",
+      "Choose a command with a target, press Backspace in the empty field and confirm that the earlier search is back.",
+      "Make onSearch throw and confirm that local commands still work and Try again searches again.",
+      "Make onSelect reject and confirm that the message is shown and Enter runs it again.",
+      "Open it at 375px wide and confirm that it fills the screen above the keyboard."
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "offline-bar",
+  "type": "registry:ui",
+  "title": "Offline bar",
+  "description": "Says what still works without a connection, shows each change that waits, and lets them go one by one when the connection returns.",
+  "registryDependencies": ["utils", "@webkit/button"],
+  "files": [
+    { "path": "offline-bar.tsx", "type": "registry:ui" },
+    { "path": "use-online.ts", "type": "registry:hook" }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { OfflineBar } from \"@/components/ui/offline-bar\"\nimport { useOnline } from \"@/hooks/use-online\"\n\nexport function Connection({ waiting }: { waiting: number }) {\n  return (\n    <OfflineBar online={useOnline()} waiting={waiting}>\n      You can still write notes and close jobs. Invoices go out later.\n    </OfflineBar>\n  )\n}\n",
+    "props": [
+      { "name": "online", "type": "boolean", "description": "From useOnline(), or from your own connection check." },
+      { "name": "waiting", "type": "number", "default": "0", "description": "Changes that are stored on this device and not sent yet. Lower it by one after each confirmed send." },
+      { "name": "children", "type": "ReactNode", "description": "What still works, and what has to wait. Shown while offline." },
+      { "name": "failed", "type": "ReactNode", "description": "The connection is back but sending stopped. Say why. Clear it when sending starts again." },
+      { "name": "onRetry", "type": "() => Promise<unknown> | void", "description": "Sends the waiting changes again. Handle its errors yourself." },
+      { "name": "messages", "type": "Partial<{ offline, waiting, sending, sent, done, failed, retry }>", "description": "Replaces any text, for example to translate it." },
+      { "name": "className", "type": "string", "description": "Added to the visible bar, for example to make it sticky." },
+      { "name": "useOnline()", "type": "boolean", "description": "The browser's own online and offline events. No requests are made." }
+    ],
+    "keyboard": [{ "keys": "Enter or Space", "action": "Sends again, when the button has focus." }],
+    "whenToUse": ["People keep working while the connection is gone, and the app stores their changes."],
+    "whenNotToUse": ["The page needs a connection for everything. Use load-error in the place of the content.", "One field did not save. Use save-status."],
+    "notes": [
+      "It only shows the state. Your app must store the changes and send them.",
+      "Do not count a change in waiting before it is really stored on the device.",
+      "Say only what truly works offline in this app. Test each thing you name.",
+      "useOnline can be true on a network without internet. Set online to false yourself when your requests fail to connect.",
+      "It stays empty while online, so keep it mounted. It closes by itself 4 seconds after everything is sent."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Feedback",
+    "keywords": ["offline", "online", "connection", "network", "sync", "queue", "banner"],
+    "states": ["offline", "offline with waiting changes", "sending", "all sent", "not sent"],
+    "checks": ["Turn the network off in the browser tools, make two changes, turn it on and confirm that both keys go down and the bar closes.", "Make the server refuse a waiting change and confirm that the bar says how many were not sent."]
+  }
+}

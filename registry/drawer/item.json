@@ -1,0 +1,141 @@
+{
+  "name": "drawer",
+  "type": "registry:ui",
+  "title": "Drawer",
+  "description": "Details beside the page on wide screens and a bottom sheet on phones. Asks before it closes with unsaved changes.",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@webkit/button"
+  ],
+  "files": [
+    {
+      "path": "drawer.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { useRef, useState } from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { Drawer, DrawerBody, DrawerContent, DrawerFooter, type DrawerActions } from \"@/components/ui/drawer\"\nimport { Field } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\n\ntype Boat = { id: string; name: string; owner: string }\n\nexport function Boats({ boats, save }: { boats: Boat[]; save: (id: string, owner: string) => Promise<void> }) {\n  const drawer = useRef<DrawerActions>(null)\n  const [boat, setBoat] = useState<Boat | null>(null)\n  const [open, setOpen] = useState(false)\n  const [unsaved, setUnsaved] = useState(false)\n  const close = () => { setUnsaved(false); setOpen(false) }\n  return (\n    <>\n      {boats.map((next) => (\n        <button key={next.id} type=\"button\" onClick={() => drawer.current?.leave(() => { setUnsaved(false); setBoat(next); setOpen(true) })}>{next.name}</button>\n      ))}\n      <Drawer open={open} onOpenChange={(next) => (next ? setOpen(true) : close())} unsaved={unsaved} actions={drawer}>\n        <DrawerContent title={boat?.name ?? \"Boat\"}>\n          <form key={boat?.id} className=\"contents\" onChange={() => setUnsaved(true)} action={async (data) => { if (boat) await save(boat.id, String(data.get(\"owner\"))); close() }}>\n            <DrawerBody><Field label=\"Owner\"><Input name=\"owner\" defaultValue={boat?.owner} /></Field></DrawerBody>\n            <DrawerFooter><Button type=\"submit\">Save</Button></DrawerFooter>\n          </form>\n        </DrawerContent>\n      </Drawer>\n    </>\n  )\n}\n",
+    "props": [
+      {
+        "name": "Drawer: open, onOpenChange",
+        "type": "boolean, (open, details) => void",
+        "description": "Control the drawer yourself. onOpenChange is not called while the drawer asks about unsaved changes."
+      },
+      {
+        "name": "Drawer: unsaved",
+        "type": "boolean",
+        "default": "false",
+        "description": "Set it while there are changes to lose. Every way of closing then asks first, and so does the browser before a reload."
+      },
+      {
+        "name": "Drawer: actions",
+        "type": "Ref<{ close, leave }>",
+        "description": "`leave(then)` runs `then` at once, or after \"Discard changes\". Use it to show another record in the same drawer."
+      },
+      {
+        "name": "Drawer: modal",
+        "type": "boolean",
+        "description": "By default the page stays usable beside the drawer from 640px up, and is covered on phones."
+      },
+      {
+        "name": "Drawer: messages",
+        "type": "object",
+        "description": "Replaces the words of the close button and of the question."
+      },
+      {
+        "name": "DrawerTrigger, DrawerClose: render",
+        "type": "ReactElement",
+        "description": "Your button."
+      },
+      {
+        "name": "DrawerContent: title",
+        "type": "ReactNode",
+        "description": "Required. Shown at the top and read as the name of the drawer."
+      },
+      {
+        "name": "DrawerContent: description",
+        "type": "ReactNode",
+        "description": "A short fact under the title."
+      },
+      {
+        "name": "DrawerContent: size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "default": "\"md\"",
+        "description": "Width from 640px up."
+      },
+      {
+        "name": "DrawerContent: initialFocus, finalFocus",
+        "type": "RefObject | boolean | function",
+        "description": "Where focus goes on opening and on closing. The defaults are the drawer itself, so its name is read, and the element that opened it."
+      },
+      {
+        "name": "DrawerBody",
+        "type": "div props",
+        "description": "The part that scrolls."
+      },
+      {
+        "name": "DrawerFooter",
+        "type": "div props",
+        "description": "Actions, always visible, also above an on-screen keyboard. The question about unsaved changes takes its place."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Escape",
+        "action": "Closes the drawer and returns focus. With unsaved changes it asks, and a second Escape goes back to editing."
+      },
+      {
+        "keys": "Tab, Shift+Tab",
+        "action": "Moves through the drawer. From 640px up it can also leave to the page."
+      }
+    ],
+    "whenToUse": [
+      "Looking at or editing one record while the list stays in view.",
+      "Going through several records one after another."
+    ],
+    "whenNotToUse": [
+      "A short question or a confirmation. Use a dialog.",
+      "Long work with many sections. Use a page with its own address."
+    ],
+    "notes": [
+      "For a form, wrap DrawerBody and DrawerFooter in one <form className=\"contents\"> so that the body still scrolls.",
+      "Set `unsaved` back to false after a save and when the drawer closes. The drawer does not know what your form contains.",
+      "Closing by setting `open` to false yourself does not ask. Call actions.close() if it should.",
+      "When the drawer goes through several rows, pass finalFocus so that focus returns to the last one.",
+      "It covers the edge of the page and does not push it. Leave room there if the content must stay visible.",
+      "A link inside the app does not ask about unsaved changes. Guard it with leave().",
+      "The example also uses the button, field and input items."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Overlays",
+    "keywords": [
+      "sheet",
+      "side panel",
+      "details",
+      "bottom sheet",
+      "peek",
+      "unsaved changes"
+    ],
+    "states": [
+      "open",
+      "closed",
+      "long content",
+      "unsaved changes",
+      "phone sheet"
+    ],
+    "checks": [
+      "Type in a field, press Escape and confirm that the question appears and nothing is lost.",
+      "Choose Discard changes and confirm that the drawer closes and focus returns.",
+      "Fill the body with long content and confirm that the header and footer stay visible.",
+      "At 1100px wide, confirm that the page beside the drawer can still be used.",
+      "At 375px wide, swipe the sheet down and confirm that it closes."
+    ]
+  }
+}

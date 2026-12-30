@@ -1,0 +1,50 @@
+{
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "A few extra controls next to the button they belong to. Fits near every screen edge and does not lose a half-filled form.",
+  "dependencies": ["@base-ui/react@1.10.0"],
+  "registryDependencies": ["utils"],
+  "files": [{ "path": "popover.tsx", "type": "registry:ui" }],
+  "docs": {
+    "usage": "\"use client\"\nimport { useState } from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { Field } from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\nimport { Popover, PopoverClose, PopoverContent, PopoverFooter, PopoverTrigger } from \"@/components/ui/popover\"\n\nexport function BerthNote({ note, save }: { note: string; save: (note: string) => Promise<void> }) {\n  const [open, setOpen] = useState(false)\n  const [unsaved, setUnsaved] = useState(false)\n  return (\n    <Popover open={open} onOpenChange={(next) => { setOpen(next); setUnsaved(false) }} unsaved={unsaved}>\n      <PopoverTrigger render={<Button variant=\"secondary\">Note</Button>} />\n      <PopoverContent title=\"Note for the berth\">\n        <form onChange={() => setUnsaved(true)} action={async (data) => { await save(String(data.get(\"note\"))); setUnsaved(false); setOpen(false) }}>\n          <Field label=\"Note\"><Input name=\"note\" defaultValue={note} /></Field>\n          <PopoverFooter>\n            <PopoverClose render={<Button variant=\"ghost\" size=\"sm\">Cancel</Button>} />\n            <Button type=\"submit\" size=\"sm\">Save</Button>\n          </PopoverFooter>\n        </form>\n      </PopoverContent>\n    </Popover>\n  )\n}\n",
+    "props": [
+      { "name": "Popover: open, onOpenChange", "type": "boolean, (open, details) => void", "description": "Control it yourself, for example to close it after a save." },
+      { "name": "Popover: unsaved", "type": "boolean", "default": "false", "description": "While it is set, a click outside does not close the popover. Escape and PopoverClose do." },
+      { "name": "PopoverTrigger, PopoverClose: render", "type": "ReactElement", "description": "Your button." },
+      { "name": "PopoverContent: title", "type": "ReactNode", "description": "Required. The name of the popover." },
+      { "name": "PopoverContent: hideTitle", "type": "boolean", "default": "false", "description": "Hides the title when the button already says the same. Screen readers still read it." },
+      { "name": "PopoverContent: description", "type": "ReactNode", "description": "One sentence under the title." },
+      { "name": "PopoverContent: side, align, sideOffset", "type": "side, \"start\" | \"center\" | \"end\", number", "default": "\"bottom\", \"center\", 10", "description": "Where it opens if there is room. Near an edge it moves or turns." },
+      { "name": "PopoverContent: initialFocus, finalFocus", "type": "RefObject | boolean | function", "description": "Where focus goes on opening and on closing." },
+      { "name": "PopoverContent: closeLabel", "type": "string", "default": "\"Close\"", "description": "The last button inside. It is seen only when the keyboard reaches it." },
+      { "name": "PopoverContent: className", "type": "string", "description": "Changes the width, which is 20rem." },
+      { "name": "PopoverFooter", "type": "div props", "description": "Actions of a form." }
+    ],
+    "keyboard": [
+      { "keys": "Enter, Space on the button", "action": "Opens the popover and moves focus inside." },
+      { "keys": "Escape", "action": "Closes it and returns focus to the button." },
+      { "keys": "Tab, Shift+Tab", "action": "Moves through the controls, then on to the page." }
+    ],
+    "whenToUse": ["Two to five small controls that belong to one button, such as filters.", "Changing one value where it is shown."],
+    "whenNotToUse": ["A list of actions. Use a menu.", "A longer form or something that needs full attention. Use a dialog or a drawer.", "A short explanation. Use a tooltip or write it on the page."],
+    "notes": [
+      "Set `unsaved` back to false after a save and when the popover closes. The popover does not know what your form contains.",
+      "Keep it open while a request runs and after it fails, so that the typed value stays. Close it yourself after success.",
+      "The content is removed when it closes, so a form starts again with its default values.",
+      "Do not open a second popover from inside. Menus and selects inside are fine.",
+      "The example also uses the button, field and input items."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0", "kind": "component", "group": "Overlays",
+    "keywords": ["popup", "filter", "inline edit", "dropdown", "flyout"],
+    "states": ["open", "closed", "unsaved form", "near an edge", "low screen"],
+    "checks": [
+      "Open it with the keyboard, press Escape and confirm that focus returns to the button.",
+      "Type in the form, click outside and confirm that it stays open with the text.",
+      "Put the button in each corner of the screen and confirm that the whole panel is visible.",
+      "Make the window 300px high and confirm that the content scrolls inside."
+    ]
+  }
+}

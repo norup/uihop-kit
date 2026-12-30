@@ -1,0 +1,45 @@
+{
+  "name": "save-status",
+  "type": "registry:ui",
+  "title": "Save status",
+  "description": "Tells if the text is safe: a key that is up while something is not saved and down when it is. Comes with a hook that saves while people type.",
+  "dependencies": ["lucide-react@1.96.0"],
+  "registryDependencies": ["utils", "@webkit/button"],
+  "files": [
+    { "path": "save-status.tsx", "type": "registry:ui" },
+    { "path": "use-autosave.ts", "type": "registry:hook" },
+    { "path": "autosave.ts", "type": "registry:lib" }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { useState } from \"react\"\nimport { SaveStatus } from \"@/components/ui/save-status\"\nimport { useAutosave } from \"@/hooks/use-autosave\"\n\nexport function Notes({ start, save }: { start: string; save: (text: string) => Promise<void> }) {\n  const [text, setText] = useState(start)\n  const { status, error, savedAt, change, retry } = useAutosave(save)\n  return (\n    <>\n      <SaveStatus status={status} error={error} savedAt={savedAt} onRetry={retry} />\n      <textarea aria-label=\"Notes\" value={text} onChange={(event) => { setText(event.target.value); change(event.target.value) }} />\n    </>\n  )\n}\n",
+    "props": [
+      { "name": "status", "type": "\"idle\" | \"unsaved\" | \"saving\" | \"saved\" | \"failed\"", "description": "The real state. Set saved only after the server confirmed the newest value." },
+      { "name": "error", "type": "ReactNode", "description": "After a failure: why, and what happens to the text." },
+      { "name": "savedAt", "type": "Date", "description": "The last successful save. Shown after a failure, so people know how old the stored version is." },
+      { "name": "onRetry", "type": "() => Promise<unknown> | void", "description": "Shows the Try again button after a failure." },
+      { "name": "locale", "type": "string", "default": "\"en\"", "description": "For the time." },
+      { "name": "messages", "type": "Partial<{ unsaved, saving, saved, failed, retry, lastSaved }>", "description": "Replaces any text, for example to translate it." },
+      { "name": "className", "type": "string", "description": "Added to the outer element." },
+      { "name": "useAutosave(save, { delay })", "type": "{ status, error, savedAt, change, retry }", "default": "delay 800", "description": "Call change with the full new value on every edit. save gets the newest value and must throw when it was not stored." }
+    ],
+    "keyboard": [{ "keys": "Enter or Space", "action": "Tries again, when the button has focus. After a success focus stays on the status." }],
+    "whenToUse": ["A form or a text saves by itself.", "A form has a Save button and people may leave without pressing it."],
+    "whenNotToUse": ["One action failed, such as sending. Use a toast.", "The person has no connection for longer. Add offline-bar."],
+    "notes": [
+      "Never set status to saved before the server answered.",
+      "useAutosave runs one save at a time. An edit during a save is sent after it, and saved appears only when the newest edit is stored.",
+      "useAutosave asks before the tab closes while something is not saved, saves when the tab is hidden, and tries again when the connection returns. Do not add these again.",
+      "Use one useAutosave for each record. Give the component a key with the record id, so text never goes to another record.",
+      "Put it below the text, or anywhere it can grow. After a failure it needs a second line.",
+      "A save that is faster than 400 ms does not show Saving. Do not add your own delay."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Feedback",
+    "keywords": ["autosave", "saving", "saved", "draft", "unsaved", "retry", "status"],
+    "states": ["not saved yet", "saving", "saved", "not saved", "trying again"],
+    "checks": ["Slow the network down, type during a save and confirm that Saved appears only after the last words are stored.", "Turn the network off, type, turn it on again and confirm that the text is saved without a click.", "Type and close the tab at once. The browser must ask first."]
+  }
+}

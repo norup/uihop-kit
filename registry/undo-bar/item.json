@@ -1,0 +1,42 @@
+{
+  "name": "undo-bar",
+  "type": "registry:ui",
+  "title": "Undo bar",
+  "description": "Time to change your mind. The Undo key sinks as the time runs out and waits while someone is near it. Undoes several changes in a row.",
+  "dependencies": ["lucide-react@1.96.0"],
+  "registryDependencies": ["utils"],
+  "files": [{ "path": "undo-bar.tsx", "type": "registry:ui" }],
+  "docs": {
+    "usage": "\"use client\"\nimport { useState } from \"react\"\nimport { UndoBar } from \"@/components/ui/undo-bar\"\n\ntype Archived = { id: string; label: string }\n\nexport function ArchiveUndo({ archived, restore, clear }: { archived: Archived[]; restore: (id: string) => Promise<void>; clear: () => void }) {\n  return (\n    <UndoBar\n      className=\"fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-md\"\n      entries={archived}\n      onUndo={(entry) => restore(entry.id)}\n      onKeep={clear}\n    />\n  )\n}\n",
+    "props": [
+      { "name": "entries", "type": "{ id, label }[]", "description": "What can still be undone, oldest first. An empty list hides the bar. Each id must be new, also when the same thing is archived twice." },
+      { "name": "onUndo", "type": "(entry) => Promise<unknown> | void", "description": "Reverses one entry and removes it from entries. Throw an Error with a readable message when it did not work." },
+      { "name": "onKeep", "type": "(entries) => void", "description": "The time is over, or the bar was closed. Empty entries here. This is the moment for work that cannot be reversed." },
+      { "name": "seconds", "type": "number", "default": "10", "description": "The time after the newest entry. Another entry gives all of them the full time again." },
+      { "name": "shortcut", "type": "boolean", "default": "false", "description": "Ctrl+Z or Cmd+Z undoes too, except while typing in a field." },
+      { "name": "messages", "type": "Partial<{ undo, retry, undone, earlier, failed, close }>", "description": "Replaces any text, for example to translate it." },
+      { "name": "className", "type": "string", "description": "Added to the visible bar. Use it to fix the bar to the screen." }
+    ],
+    "keyboard": [
+      { "keys": "Enter or Space", "action": "Undoes the newest change. The focus stays, so the next press undoes the one before." },
+      { "keys": "Escape", "action": "Returns focus to where it was. The time goes on." },
+      { "keys": "Ctrl+Z or Cmd+Z", "action": "Undoes the newest change, when shortcut is on." }
+    ],
+    "whenToUse": ["An action is easy to reverse and people do it often, such as archiving, moving or removing from a list."],
+    "whenNotToUse": ["The action cannot be reversed, such as a payment. Ask before it with a dialog.", "Something only needs to be reported. Use a toast."],
+    "notes": [
+      "Remove the entry from entries in the same step as the undo, before the promise resolves.",
+      "The time stops during hover, focus, a hidden tab, a running undo and after a failed undo. Do not add your own timer.",
+      "If you delay the real deletion until onKeep, run it also when the page closes, or store it on the server at once and reverse it in onUndo. The second way is safer.",
+      "Render it once for a page and keep it mounted. Screen readers hear new entries from it."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Feedback",
+    "keywords": ["undo", "archive", "delete", "restore", "snackbar", "timer", "mistake"],
+    "states": ["one change", "several changes", "undoing", "undo failed", "undone"],
+    "checks": ["Archive three items, press Undo three times and confirm that they return in reverse order.", "Keep the pointer on the bar for longer than the time and confirm that it stays.", "Make the undo fail and confirm that the bar stays and offers another try."]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "permission-notice",
+  "type": "registry:ui",
+  "title": "Permission notice",
+  "description": "Why a page is closed for this person, who can open it, and a bell to ask each of them. A bell that was rung stays down.",
+  "dependencies": ["lucide-react@1.96.0"],
+  "registryDependencies": ["utils", "@webkit/field", "@webkit/textarea"],
+  "files": [{ "path": "permission-notice.tsx", "type": "registry:ui" }],
+  "docs": {
+    "usage": "\"use client\"\nimport { PermissionNotice, type PermissionHelper } from \"@/components/ui/permission-notice\"\n\nexport function InvoicesClosed({ owners, ask }: { owners: PermissionHelper[]; ask: (id: string, reason: string) => Promise<void> }) {\n  return (\n    <PermissionNotice\n      title=\"Invoices are for the office\"\n      description=\"You can see bookings and jobs. An owner can add invoices.\"\n      helpers={owners}\n      onAsk={(helper, reason) => ask(helper.id, reason)}\n    >\n      <a href=\"/bookings\" className=\"underline underline-offset-4\">Back to bookings</a>\n    </PermissionNotice>\n  )\n}\n",
+    "props": [
+      { "name": "title", "type": "ReactNode", "description": "What is closed. Do not write it as a mistake of the person." },
+      { "name": "description", "type": "ReactNode", "description": "Why, in one sentence." },
+      { "name": "helpers", "type": "{ id, name, detail?, asked? }[]", "default": "[]", "description": "The people who can open it. asked is when they were asked on an earlier visit, such as \"On Tuesday\"." },
+      { "name": "onAsk", "type": "(helper, reason) => Promise<unknown> | void", "description": "Sends the request. Throw an Error with a readable message when it did not work. Without it, the names are shown without bells." },
+      { "name": "withReason", "type": "boolean", "default": "true", "description": "Asks for a few words for the helper. The text stays after a failure." },
+      { "name": "children", "type": "ReactNode", "description": "Another way on, such as a link back." },
+      { "name": "messages", "type": "Partial<{ ask, asked, justNow, reason, failed }>", "description": "Replaces any text, for example to translate it." },
+      { "name": "className", "type": "string", "description": "Added to the outer element." }
+    ],
+    "keyboard": [
+      { "keys": "Tab", "action": "Moves to the reason, each bell and the way out." },
+      { "keys": "Enter or Space", "action": "Sends the request to this person, once." }
+    ],
+    "whenToUse": ["A person opens a page or feature that their role does not include."],
+    "whenNotToUse": ["The person will never need it. Do not show the way there.", "They are signed out. Ask them to sign in.", "The plan does not include it. Say what the plan includes."],
+    "notes": [
+      "The server must refuse the data. This component only explains the refusal.",
+      "If the person may not know that the page exists, show your normal not found page.",
+      "Send helpers only when this person may see their names. If not, pass one helper such as \"The owners\".",
+      "Store requests on the server and pass asked on the next visit. Remove asked when they may ask again.",
+      "Always give a way on in children."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Feedback",
+    "keywords": ["permission", "access", "forbidden", "403", "role", "request", "denied"],
+    "states": ["can ask", "sending", "asked", "already asked", "not sent", "nobody to ask"],
+    "checks": ["Open the page as a person without the role and confirm in the network panel that the data was not sent.", "Ask one person, reload and confirm that the bell is still down.", "Make the request fail and confirm that the reason is still in the field."]
+  }
+}
