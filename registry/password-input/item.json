@@ -1,0 +1,78 @@
+{
+  "name": "password-input",
+  "title": "Password input",
+  "description": "Reveal a password briefly and show a local strength estimate for new passwords.",
+  "type": "registry:ui",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@webkit/input"
+  ],
+  "files": [
+    {
+      "path": "password-input.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { PasswordInput } from \"@/components/ui/password-input\"\n\nexport function Password() {\n  return <><label htmlFor=\"password\">Password</label>\n    <PasswordInput id=\"password\" name=\"password\" autoComplete=\"current-password\" /></>\n}",
+    "props": [
+      {
+        "name": "autoComplete",
+        "type": "\"current-password\" | \"new-password\"",
+        "description": "Required hint for the password manager."
+      },
+      {
+        "name": "strength",
+        "type": "{ level: 1 | 2 | 3 | 4; label: string }",
+        "description": "Optional local estimate for a new password."
+      },
+      {
+        "name": "Input props",
+        "type": "InputProps",
+        "description": "Native input props including name, id, required, disabled and minLength."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Move between the field and visibility button. Leaving the control hides the password."
+      },
+      {
+        "keys": "Space",
+        "action": "Toggle visibility on the button."
+      }
+    ],
+    "whenToUse": [
+      "Password entry with autofill and paste."
+    ],
+    "whenNotToUse": [
+      "One-time codes. Use Code input."
+    ],
+    "notes": [
+      "Keep passwords out of logs, analytics and storage. The demo shows length only. Enforce the actual policy on the server."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "password",
+      "input",
+      "form"
+    ],
+    "states": [
+      "masked",
+      "shown",
+      "disabled",
+      "new password"
+    ],
+    "checks": [
+      "Paste a sample, reveal it, then move focus out.",
+      "Check the meter only appears for new passwords."
+    ]
+  }
+}

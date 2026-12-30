@@ -1,0 +1,34 @@
+{
+  "name": "color-input",
+  "type": "registry:ui",
+  "title": "Colour input",
+  "description": "Pick a swatch, use the device picker or paste a hex value. See which text colour reads best and its contrast ratio.",
+  "dependencies": ["lucide-react@1.96.0"],
+  "registryDependencies": ["utils"],
+  "files": [{ "path": "color-input.tsx", "type": "registry:ui" }],
+  "docs": {
+    "usage": "import { ColorInput } from \"@/components/ui/color-input\"\n\nexport function HullColour() {\n  return <ColorInput label=\"Hull colour\" name=\"hull\" defaultValue=\"#2347D9\" />\n}",
+    "props": [
+      { "name": "label", "type": "ReactNode", "description": "Visible name for the whole group." },
+      { "name": "name", "type": "string", "description": "Submits the valid colour as #RRGGBB." },
+      { "name": "value", "type": "string", "description": "Controlled draft, including unfinished input." },
+      { "name": "defaultValue", "type": "string", "default": "#FFC629", "description": "Initial colour when uncontrolled." },
+      { "name": "onValueChange", "type": "(text: string) => void", "description": "Receives every edit. Use colorInfo(text) for a validated colour, text ink and contrast ratio." },
+      { "name": "presets", "type": "{ label: string, value: string }[]", "description": "Named, distinct hex swatches. Pass an empty array for custom colours only." },
+      { "name": "disabled", "type": "boolean", "description": "Locks the whole group and leaves it out of form data." }
+    ],
+    "keyboard": [
+      { "keys": "Tab", "action": "Visit swatches, the device picker and the hex field." },
+      { "keys": "Enter or Space", "action": "Pick the focused swatch or open the device picker." }
+    ],
+    "whenToUse": ["Choosing one opaque brand, label or product colour."],
+    "whenNotToUse": ["Transparency, gradients or choosing two independent colours."],
+    "notes": ["Use its own label. The displayed ratio compares black or white text against the selected solid colour only.", "The controlled value can contain arbitrary text. Apply only colorInfo(value)?.hex to CSS. Validate again on the server."]
+  },
+  "meta": {
+    "version": "0.1.0", "kind": "component", "group": "Forms",
+    "keywords": ["colour", "color", "swatch", "brand", "contrast", "hex", "picker"],
+    "states": ["preset", "custom", "typing", "invalid", "disabled"],
+    "checks": ["Select Cobalt by keyboard and confirm the check moves and the text turns white.", "Paste #fc0 and leave the field. Expect #FFCC00 and black text.", "Submit an invalid value. Keep the text, explain the format and block submission.", "Check FormData for the expanded hex value and no value when disabled."]
+  }
+}

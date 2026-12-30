@@ -112,7 +112,8 @@
       "Two to five options where the person must compare before choosing: a plan, a role, a delivery method."
     ],
     "whenNotToUse": [
-      "More than five options, or options that explain themselves. Use Select.",
+      "More than five options. Use Select.",
+      "Short options that explain themselves. Use RadioGroup.",
       "Choosing several options. Use Checkbox."
     ],
     "notes": [

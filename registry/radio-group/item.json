@@ -1,0 +1,133 @@
+{
+  "name": "radio-group",
+  "type": "registry:ui",
+  "title": "Radio group",
+  "description": "One choice from a few short options. The chosen key stays down.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "radio-group.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "radio",
+      "form",
+      "choice",
+      "options",
+      "slot",
+      "time"
+    ],
+    "states": [
+      "empty",
+      "chosen",
+      "option disabled",
+      "error",
+      "disabled",
+      "list"
+    ],
+    "checks": [
+      "Tab to the group and change the choice with the arrow keys.",
+      "Submit a form and confirm that the value is sent under its name."
+    ]
+  },
+  "docs": {
+    "usage": "import { RadioGroup } from \"@/components/ui/radio-group\"\n\nexport function SlotChoice() {\n  return (\n    <RadioGroup\n      name=\"slot\"\n      label=\"When should we haul Sleipner out?\"\n      defaultValue=\"morning\"\n      options={[\n        { value: \"morning\", label: \"Morning\", detail: \"08:00\" },\n        { value: \"afternoon\", label: \"Afternoon\", detail: \"13:30\" },\n      ]}\n    />\n  )\n}",
+    "props": [
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "description": "Required. The question above the options."
+      },
+      {
+        "name": "options",
+        "type": "{ value: string; label: ReactNode; detail?: ReactNode; disabled?: boolean }[]",
+        "description": "Required. The detail is a short fact next to the label, such as a time."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Sends the value with a form."
+      },
+      {
+        "name": "value",
+        "type": "string | null",
+        "description": "The chosen value when you control it. null means nothing is chosen."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "The first value when you do not control it."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "description": "Called when the person chooses."
+      },
+      {
+        "name": "hint",
+        "type": "ReactNode",
+        "description": "Help below the label."
+      },
+      {
+        "name": "error",
+        "type": "ReactNode",
+        "description": "What to do next. Shown below the options in place of the hint."
+      },
+      {
+        "name": "layout",
+        "type": "\"keys\" | \"list\"",
+        "default": "\"keys\"",
+        "description": "Keys for two to four short labels. A list for longer ones."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "default": "false",
+        "description": "The browser stops the form while nothing is chosen."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"fieldset\">",
+        "description": "Native fieldset props, such as disabled."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to the chosen option, or to the first one."
+      },
+      {
+        "keys": "Arrow keys",
+        "action": "Moves to the next or previous option and chooses it."
+      },
+      {
+        "keys": "Space",
+        "action": "Chooses the option in focus."
+      }
+    ],
+    "whenToUse": [
+      "Two to five short options that explain themselves: a time of day, a side, a yes or no with a third choice."
+    ],
+    "whenNotToUse": [
+      "Options that need a title and an explanation. Use RadioCards.",
+      "More than five options. Use Select.",
+      "Choosing several options. Use Checkbox."
+    ],
+    "notes": [
+      "Do not wrap it in a Field. It has its own label, hint and error.",
+      "Always pass name inside a form.",
+      "When an option is disabled, say why in its detail, such as \"Booked\".",
+      "Do not put links or buttons inside an option."
+    ]
+  }
+}

@@ -124,6 +124,7 @@
     ],
     "whenNotToUse": [
       "Two to five options that need an explanation. Use RadioCards.",
+      "Two to five short options that explain themselves. Use RadioGroup.",
       "Long lists that need a search.",
       "Actions such as Rename or Delete. Use a menu."
     ],

@@ -1,0 +1,139 @@
+{
+  "name": "money-input",
+  "type": "registry:ui",
+  "title": "Money input",
+  "description": "An amount with its currency always in view. Reads both decimal styles, and asks when an amount is unclear.",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@webkit/button"
+  ],
+  "files": [
+    {
+      "path": "money-input.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "money",
+      "currency",
+      "amount",
+      "price",
+      "euro",
+      "paste",
+      "form"
+    ],
+    "states": [
+      "default",
+      "empty",
+      "typing",
+      "pasted",
+      "unclear",
+      "out of range",
+      "unreadable",
+      "read only",
+      "disabled"
+    ],
+    "checks": [
+      "Paste 1.240,50 and confirm that the value is 1240.5.",
+      "Paste 345.678 in an English locale, and confirm that it asks which amount is meant.",
+      "Type an amount below the minimum, and confirm that it stays with a message and the value is null.",
+      "Submit a form and confirm that the canonical number is sent under its name."
+    ]
+  },
+  "docs": {
+    "usage": "\"use client\"\n\nimport { useState } from \"react\"\nimport { Field } from \"@/components/ui/field\"\nimport { MoneyInput } from \"@/components/ui/money-input\"\n\nexport function DepositField() {\n  const [amount, setAmount] = useState<number | null>(310)\n  return (\n    <Field label=\"Deposit in euros\">\n      <MoneyInput name=\"deposit\" currency=\"EUR\" locale=\"en-IE\" value={amount} onValueChange={setAmount} />\n    </Field>\n  )\n}",
+    "props": [
+      {
+        "name": "currency",
+        "type": "string",
+        "description": "Required. ISO 4217 code, such as EUR."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "How the amount is written. Pass the customer's locale."
+      },
+      {
+        "name": "value",
+        "type": "number | null",
+        "description": "The amount in major units, such as 68.5 for €68.50. null means empty, or not usable yet."
+      },
+      {
+        "name": "defaultValue",
+        "type": "number | null",
+        "description": "The first amount when you do not control it."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number | null) => void",
+        "description": "Called with an amount inside the limits, or null when it is empty, unclear, out of range or unreadable."
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "description": "The lowest allowed amount. It also helps to settle unclear amounts."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "description": "The highest allowed amount."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Sends the canonical number with a form, using a dot as the decimal."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Goes to the outer element."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<Messages>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"input\">",
+        "description": "Native input props except value, type, size, min and max."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Digits, comma, dot",
+        "action": "Types the amount. One or two digits after a comma or dot are decimals."
+      },
+      {
+        "keys": "Tab",
+        "action": "Moves to the two choices when an amount is unclear."
+      }
+    ],
+    "whenToUse": [
+      "A price, a deposit, a refund, any amount that has a currency."
+    ],
+    "whenNotToUse": [
+      "A count or a length. Use NumberInput.",
+      "A currency the person must choose. Pair this with Select."
+    ],
+    "notes": [
+      "Put it in a Field, or give it an aria-label.",
+      "The value is in major units, not cents. Convert to the smallest unit on the server.",
+      "Always check the amount on the server. The browser is not a security boundary.",
+      "Pass locale. The default is en, so the server and the browser write the same amount.",
+      "Use onValueChange, not onChange.",
+      "parseMoney returns every possible reading: none when unreadable, two when unclear.",
+      "It explains its own limits. Do not repeat them in the Field.",
+      "null can mean empty or not usable yet. Do not save while it is null.",
+      "Set min when you know it. It settles many unclear amounts without a question."
+    ]
+  }
+}

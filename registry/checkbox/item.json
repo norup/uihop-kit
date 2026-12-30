@@ -98,7 +98,7 @@
     ],
     "whenNotToUse": [
       "A setting that applies at once. Use Switch.",
-      "Choosing exactly one item. Use RadioCards or Select."
+      "Choosing exactly one item. Use RadioGroup, RadioCards or Select."
     ],
     "notes": [
       "In a table row leave out label and pass aria-label with the name of the row.",

@@ -1,0 +1,107 @@
+{
+  "name": "combobox",
+  "title": "Combobox",
+  "description": "Search a list and choose one result. Closing the list keeps the previous choice.",
+  "type": "registry:ui",
+  "dependencies": [
+    "lucide-react@1.96.0",
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "combobox.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { useState } from \"react\"\nimport { Combobox, type Choice } from \"@/components/ui/combobox\"\n\nexport function Boat() {\n  const [boat, choose] = useState<Choice | null>(null)\n  return <Combobox label=\"Boat\" options={[{ value: \"1\", label: \"Sleipner\" }]} value={boat} onValueChange={choose} />\n}",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Visible control name."
+      },
+      {
+        "name": "options",
+        "type": "readonly Choice[]",
+        "description": "Each has a unique value, label and optional detail and disabled flag."
+      },
+      {
+        "name": "value",
+        "type": "Choice | null",
+        "description": "Current selection."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(item: Choice | null) => void",
+        "description": "Update the selected item."
+      },
+      {
+        "name": "onSearch",
+        "type": "(query: string) => void",
+        "description": "Supply filtered results when provided."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "description": "Show a search in progress and hide stale results."
+      },
+      {
+        "name": "empty, placeholder, name",
+        "type": "string",
+        "description": "Empty result, initial label and form field name."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "Prevent selection."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Enter",
+        "action": "Open the search or choose the highlighted result."
+      },
+      {
+        "keys": "Arrow keys",
+        "action": "Move through matches."
+      },
+      {
+        "keys": "Escape",
+        "action": "Close without changing the choice."
+      }
+    ],
+    "whenToUse": [
+      "One choice in a long list."
+    ],
+    "whenNotToUse": [
+      "Free-form entries. Use Tag input instead."
+    ],
+    "notes": [
+      "For remote results, debounce queries in the parent and ignore stale replies. Submit the value and verify it against allowed options."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "combobox",
+      "form"
+    ],
+    "states": [
+      "empty",
+      "selected",
+      "no matches",
+      "disabled",
+      "loading"
+    ],
+    "checks": [
+      "Search a name, select it, then search again and cancel.",
+      "Try an unavailable option and a query with no results."
+    ]
+  }
+}

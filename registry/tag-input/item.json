@@ -1,0 +1,34 @@
+{
+  "name": "tag-input", "title": "Tag input", "type": "registry:ui",
+  "description": "Turn a pasted list into editable tags. Correct one value without starting over.",
+  "dependencies": ["lucide-react@1.96.0"], "registryDependencies": ["utils"],
+  "files": [{ "path": "tag-input.tsx", "type": "registry:ui" }],
+  "docs": {
+    "usage": "import { TagInput } from \"@/components/ui/tag-input\"\n\nexport function Jobs() {\n  return <TagInput label=\"Jobs\" name=\"jobs\" defaultTags={[\"Hull paint\"]} hint=\"Press Enter to add a job.\" />\n}",
+    "props": [
+      { "name": "label", "type": "ReactNode", "description": "Visible name for the text field." },
+      { "name": "name", "type": "string", "description": "One entry per value. Read with FormData.getAll(name)." },
+      { "name": "defaultTags", "type": "string[]", "description": "Initial values when uncontrolled." },
+      { "name": "maxTags", "type": "number", "description": "Reject a paste or commit above this count. Check the complete draft again on submit." },
+      { "name": "value", "type": "TagDraft", "description": "Committed tags and the editable text as { tags, text }." },
+      { "name": "onValueChange", "type": "(draft: TagDraft) => void", "description": "Receives every edit, including unfinished text." },
+      { "name": "split", "type": "(text: string) => string[]", "description": "Split a paste or committed text. Defaults to commas, semicolons and new lines." },
+      { "name": "validate", "type": "(tag: string) => string | undefined", "description": "Explain invalid tags. The parent must check all submitted values." },
+      { "name": "disabled", "type": "boolean", "description": "Locks editing and excludes the field from submission." },
+      { "name": "hint, error", "type": "ReactNode", "description": "Help below the field. Errors take priority." }
+    ],
+    "keyboard": [
+      { "keys": "Enter, comma, semicolon", "action": "Commit the current value." },
+      { "keys": "Backspace", "action": "With an empty field, move the last tag back into the editor." },
+      { "keys": "Tab and Space", "action": "Choose an edit or removal button. Focus returns to the field." }
+    ],
+    "whenToUse": ["Several values that people can type or paste."],
+    "whenNotToUse": ["A fixed list where every choice is already known."],
+    "notes": ["Exact duplicates are combined. Use tagValues(draft) for the current list, including unfinished text. Validate and limit the list on your server.", "A validation message marks the problem. It does not prevent form submission by itself."]
+  },
+  "meta": {
+    "version": "0.1.0", "kind": "component", "group": "Forms", "keywords": ["chips", "tags", "multiple", "paste", "labels"],
+    "states": ["empty", "editing", "invalid", "duplicate", "disabled"],
+    "checks": ["Paste a list separated by commas and new lines. Exact duplicates appear once.", "Activate an invalid tag, correct it and press Enter.", "Check that Backspace edits the last tag and FormData includes the unfinished value."]
+  }
+}

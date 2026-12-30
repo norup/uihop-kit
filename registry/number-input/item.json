@@ -1,0 +1,137 @@
+{
+  "name": "number-input",
+  "type": "registry:ui",
+  "title": "Number input",
+  "description": "A quantity between two keys, with steps, limits and a unit. Typed numbers are never changed in silence.",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "number-input.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "number",
+      "quantity",
+      "stepper",
+      "unit",
+      "min",
+      "max",
+      "form"
+    ],
+    "states": [
+      "default",
+      "empty",
+      "at minimum",
+      "at maximum",
+      "out of range",
+      "between steps",
+      "unreadable",
+      "read only",
+      "disabled"
+    ],
+    "checks": [
+      "Hold the plus key until the maximum, and confirm that it stops and stays down.",
+      "Type a number above the maximum, and confirm that it stays with a message and the value is null.",
+      "Submit a form and confirm that the number is sent under its name."
+    ]
+  },
+  "docs": {
+    "usage": "import { Field } from \"@/components/ui/field\"\nimport { NumberInput } from \"@/components/ui/number-input\"\n\nexport function CoatsField() {\n  return (\n    <Field label=\"Antifouling coats\">\n      <NumberInput name=\"coats\" min={1} max={4} defaultValue={2} unit=\"coats\" />\n    </Field>\n  )\n}",
+    "props": [
+      {
+        "name": "value",
+        "type": "number | null",
+        "description": "The number when you control it. null means empty, or not usable yet."
+      },
+      {
+        "name": "defaultValue",
+        "type": "number | null",
+        "description": "The first number when you do not control it."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number | null) => void",
+        "description": "Called with a number inside the limits, or null when it is empty, out of range, between steps or unreadable."
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "description": "The lowest allowed number. The decrease button stops here."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "description": "The highest allowed number. The increase button stops here."
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "default": "1",
+        "description": "How much the keys change the number. A typed number between steps is explained, not accepted."
+      },
+      {
+        "name": "unit",
+        "type": "ReactNode",
+        "description": "Shown right after the number."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "description": "How the number is written.",
+        "default": "\"en\""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Goes to the outer element."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<Messages>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"input\">",
+        "description": "Native input props except value, type, size, min, max and step. They go to the input."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow up, Arrow down",
+        "action": "Adds or subtracts one step."
+      },
+      {
+        "keys": "Shift + arrow",
+        "action": "Adds or subtracts ten steps."
+      }
+    ],
+    "whenToUse": [
+      "A quantity with a known range: coats of paint, seats, length in metres."
+    ],
+    "whenNotToUse": [
+      "An amount of money. Use MoneyInput.",
+      "A number that is really a name, such as a berth or a phone. Use Input.",
+      "An approximate value that does not need an exact number."
+    ],
+    "notes": [
+      "Put it in a Field, or give it an aria-label.",
+      "It explains its own limits. Do not repeat them in the hint or error of the Field.",
+      "Use onValueChange, not onChange.",
+      "null can mean empty or not usable yet. Do not save while it is null.",
+      "Check the number on the server as well.",
+      "Pass locale and messages together when you translate."
+    ]
+  }
+}

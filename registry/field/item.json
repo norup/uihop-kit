@@ -77,7 +77,7 @@
       "Every input, textarea and select that needs a visible label."
     ],
     "whenNotToUse": [
-      "Checkbox, Switch and RadioCards. They have their own label."
+      "Checkbox, Switch, RadioCards and RadioGroup. They have their own label."
     ],
     "notes": [
       "Do not add id, htmlFor, aria-invalid or aria-describedby. Field sets them.",
