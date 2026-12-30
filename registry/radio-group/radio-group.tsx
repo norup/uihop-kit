@@ -77,7 +77,7 @@ export function RadioGroup({
           {hint}
         </p>
       )}
-      <div className={cn("mt-2", keys ? "grid grid-cols-[repeat(auto-fit,minmax(5.1rem,1fr))] gap-1.5 rounded-xl bg-muted p-1.5 pb-2.5" : "-mx-3 grid")}>
+      <div className={cn("mt-2", keys ? "grid grid-cols-[repeat(auto-fit,minmax(5.1rem,1fr))] gap-x-1.5 gap-y-3 rounded-xl bg-muted p-1.5 pb-2.5" : "-mx-3 grid")}>
         {options.map((option, index) => (
           <label key={option.value} className={cn("relative cursor-pointer text-sm leading-5 has-disabled:cursor-not-allowed", keys ? keyStyle : rowStyle)}>
             <input
