@@ -80,7 +80,7 @@
       {
         "name": "columns",
         "type": "DataColumn<T>[]",
-        "description": "Required. { id, label, cell, sortBy?, sortable?, align?, width?, hidden? }. The first column names the row and cannot be hidden."
+        "description": "Required. { id, label, cell, sortBy?, sortable?, align?, width?, hidden? }. The first column names the row and cannot be hidden. Columns without a chosen width share the space down to 128px, then the table scrolls."
       },
       {
         "name": "rows",
@@ -142,6 +142,11 @@
         "name": "onSelectionChange",
         "type": "(selection) => void",
         "description": "{ all: false, keys } or { all: true, except }."
+      },
+      {
+        "name": "defaultSelected",
+        "type": "string[]",
+        "description": "Keys that are ticked at the start."
       },
       {
         "name": "rowActions",

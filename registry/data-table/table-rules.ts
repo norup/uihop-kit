@@ -55,3 +55,23 @@ export function marksOf(indexes: readonly number[]): { from: number; to: number 
   }
   return marks
 }
+
+/**
+ * Fits columns into the space that is there. The widest give way first, and none gets narrower than `floor`.
+ * If that is not enough, the table scrolls sideways.
+ */
+export function shareWidth(widths: readonly number[], space: number, floor: number): number[] {
+  let over = widths.reduce((sum, width) => sum + width, 0) - space
+  if (over <= 0) return [...widths]
+  // Lowers one common height, like water, until the rest fits under it.
+  const tall = [...widths].sort((a, b) => b - a)
+  let level = tall[0] ?? 0
+  for (let count = 1; count <= tall.length && over > 0 && level > floor; count++) {
+    const next = Math.max(floor, tall[count] ?? 0)
+    if (next >= level) continue
+    const step = Math.min(level - next, over / count)
+    level -= step
+    over -= step * count
+  }
+  return widths.map((width) => Math.min(width, Math.max(level, floor)))
+}

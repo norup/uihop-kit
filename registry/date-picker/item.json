@@ -81,8 +81,8 @@
       },
       {
         "name": "onValueChange",
-        "type": "(day: string | null) => void",
-        "description": "Called with a day that can be used, or null while it is empty, unclear, unreadable, out of range or unavailable. It is also called while typing."
+        "type": "(day: string | null, details: { empty: boolean }) => void",
+        "description": "Called with a day that can be used, or null while it is empty, unclear, unreadable, out of range or unavailable. It is also called while typing. details.empty is true when the field is empty, so you can tell that from a date that is not finished."
       },
       {
         "name": "name",

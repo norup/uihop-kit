@@ -4,7 +4,7 @@ import { useId, useRef, useState, type ComponentProps, type ReactNode } from "re
 import { CircleAlert } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { CalendarGrid, CalendarPopup, DateBox, dateMessages, knownDay, LeafKey, useWide, writeDay, type DateOrder, type DateRules, type DateWords, type Day } from "@/components/ui/date-picker"
+import { CalendarGrid, CalendarPopup, DateBox, dateMessages, knownDay, LeafKey, useWide, writeDay, type DateDetails, type DateOrder, type DateRules, type DateWords, type Day } from "@/components/ui/date-picker"
 import { checkRange, countDays, inOrder, pickDay, type DateRangeValue, type RangeDraft } from "./range-rules"
 import { cn } from "@/lib/utils"
 
@@ -38,8 +38,8 @@ export type DateRangeProps = Omit<ComponentProps<"fieldset">, "onChange" | "defa
   /** The range when you control it. `null` means empty, or not usable yet. */
   value?: DateRangeValue | null
   defaultValue?: DateRangeValue | null
-  /** Sends only a complete range that follows every rule. Sends `null` instead. */
-  onValueChange?: (value: DateRangeValue | null) => void
+  /** Sends only a complete range that follows every rule. Sends `null` instead, and `empty` tells if both fields are empty. */
+  onValueChange?: (value: DateRangeValue | null, details: DateDetails) => void
   /** Ranges to choose with one press, such as "Last month". Calculate their days yourself. */
   presets?: readonly DateRangePreset[]
   /** The longest range. Both ends count. */
@@ -58,8 +58,9 @@ export type DateRangeProps = Omit<ComponentProps<"fieldset">, "onChange" | "defa
   messages?: Partial<DateRangeMessages>
 }
 
-const empty: RangeDraft = { start: null, end: null }
-const toDraft = (value: DateRangeValue | null | undefined): RangeDraft => (value ? { start: knownDay(value.start), end: knownDay(value.end) } : empty)
+const blank: RangeDraft = { start: null, end: null }
+const toDraft = (value: DateRangeValue | null | undefined): RangeDraft => (value ? { start: knownDay(value.start), end: knownDay(value.end) } : blank)
+const clear = { start: false, end: false }
 const same = (a: RangeDraft, b: RangeDraft) => a.start === b.start && a.end === b.end
 
 /** Two days joined by the time between them. Type both, press them in one calendar, or take a ready-made range. */
@@ -71,6 +72,10 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
   const first = useRef<HTMLButtonElement>(null)
   const [draft, setDraft] = useState(() => toDraft(value === undefined ? defaultValue : value))
   const [sent, setSent] = useState(draft)
+  const [empty, setEmpty] = useState(!draft.start && !draft.end)
+  // Fields with a text that is not a day. An end that cannot be read is not the same as no end.
+  const [unread, setUnread] = useState({ start: false, end: false })
+  const [version, setVersion] = useState(0)
   const [open, setOpen] = useState<"start" | "end" | null>(null)
   const [picking, setPicking] = useState<"start" | "end">("start")
   const [pointed, setPointed] = useState<Day | null>(null)
@@ -78,21 +83,28 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
   const [touched, setTouched] = useState(false)
 
   const rules = { maxDays, openEnd, unavailable }
-  const good = (range: RangeDraft) => (range.start && !checkRange(range, rules) ? range : empty)
+  const good = (range: RangeDraft, bad: typeof unread) => (range.start && !bad.start && !bad.end && !checkRange(range, rules) ? range : blank)
 
   // A new range from the parent replaces this one. Our own range coming back does not.
   const given = value === undefined ? sent : toDraft(value)
   if (!same(given, sent)) {
     setSent(given)
     setDraft(given)
+    setEmpty(!given.start && !given.end)
+    setUnread(clear)
+    setVersion(version + 1)
   }
 
-  function send(next: RangeDraft) {
+  function send(next: RangeDraft, bad = clear) {
     setDraft(next)
-    const { start, end } = good(next)
-    if (same({ start, end }, sent)) return
+    setUnread(bad)
+    if (bad === clear) setVersion(version + 1)
+    const { start, end } = good(next, bad)
+    const nothing = !next.start && !next.end && !bad.start && !bad.end
+    if (same({ start, end }, sent) && nothing === empty) return
     setSent({ start, end })
-    onValueChange?.(start ? { start, end } : null)
+    setEmpty(nothing)
+    onValueChange?.(start ? { start, end } : null, { empty: nothing })
   }
   function toggle(side: "start" | "end", next: boolean) {
     if (next) {
@@ -103,7 +115,8 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
     setOpen(null)
     setTouched(true)
     // Closing the calendar half way brings the last complete range back.
-    send(sent.start && checkRange(draft, rules) ? sent : draft)
+    if (sent.start && checkRange(draft, rules)) send(sent)
+    else send(draft, unread)
   }
   function finish(next: RangeDraft) {
     setOpen(null)
@@ -127,8 +140,9 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
   }
 
   const problem = checkRange(draft, rules)
-  const complete = !!draft.start && !problem
-  const show = !typing && !open && !!problem && (touched || problem.kind === "order" || problem.kind === "long" || problem.kind === "taken")
+  const readable = !unread.start && !unread.end
+  const complete = !!draft.start && !problem && readable
+  const show = !typing && !open && !!problem && readable && (touched || problem.kind === "order" || problem.kind === "long" || problem.kind === "taken")
   const text = !problem ? ""
     : problem.kind === "start" ? t.chooseStart
     : problem.kind === "end" ? t.chooseEnd
@@ -197,7 +211,8 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
       placeholder={which === "end" && openEnd ? t.noEnd : t[which]}
       aria-describedby={hint || error ? `${id}-message` : undefined}
       value={draft[which]}
-      onValueChange={(day) => send({ ...draft, [which]: day })}
+      version={version}
+      onValueChange={(day, details) => send({ ...draft, [which]: day }, { ...unread, [which]: !day && !details.empty })}
       onFocus={() => setTyping(true)}
       onBlur={() => { setTyping(false); if (which === "end") setTouched(true) }}
       onOpenCalendar={() => toggle(which, true)}

@@ -11,7 +11,7 @@ import { LoadError } from "@/components/ui/load-error"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { TableBody, TableCell, TableHead, TableHeader, TableRow, type TableSort } from "@/components/ui/table"
-import { filterRows, isSelected, marksOf, nothing, setRows, sortRows, windowOf, type DataSelection, type SortValue } from "./table-rules"
+import { filterRows, isSelected, marksOf, nothing, setRows, shareWidth, sortRows, windowOf, type DataSelection, type SortValue } from "./table-rules"
 import { cn } from "@/lib/utils"
 
 export type { DataSelection, TableSort }
@@ -126,6 +126,8 @@ export type DataTableProps<T> = {
   /** Offers "all that match" on every page. Set it only when your actions handle `all`. */
   selectAllMatching?: boolean
   onSelectionChange?: (selection: DataSelection) => void
+  /** Keys that are ticked at the start, such as rows from a link. */
+  defaultSelected?: readonly string[]
   /** A menu or a button at the end of a row. */
   rowActions?: (row: T) => ReactNode
 
@@ -152,11 +154,13 @@ const rowRem = 3.25
 const boxRem = 3
 const actionsRem = 3.75
 const minWidth = 72
+/** Free columns share what is there down to this width. Then the table scrolls. */
+const floor = 128
 const chunk = 40
 
 /** Rows to find, compare and change together. Draws only what is near the view, so thousands of rows stay quick. */
 export function DataTable<T>(props: DataTableProps<T>) {
-  const { label, columns, rows, rowKey, rowName, onSortChange, searchText, onQueryChange, filters, conditions = [], onRemoveCondition, page, pageSize = rows.length, onPageChange, actions = [], selectAllMatching = false, onSelectionChange, rowActions, loading = false, error, onRetry, empty, defaultLayout, onLayoutChange, height = "32rem", locale = "en", className } = props
+  const { label, columns, rows, rowKey, rowName, onSortChange, searchText, onQueryChange, filters, conditions = [], onRemoveCondition, page, pageSize = rows.length, onPageChange, actions = [], selectAllMatching = false, onSelectionChange, defaultSelected, rowActions, loading = false, error, onRetry, empty, defaultLayout, onLayoutChange, height = "32rem", locale = "en", className } = props
   const t = { ...english, ...props.messages }
   const id = useId()
   const number = new Intl.NumberFormat(locale)
@@ -178,7 +182,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
   }, [rows, local, sort?.column, sort?.direction, locale]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* Selection */
-  const [selection, setSelectionState] = useState<DataSelection>(nothing)
+  const [selection, setSelectionState] = useState<DataSelection>(() => (defaultSelected ? { all: false, keys: defaultSelected } : nothing))
   const [only, setOnly] = useState<ReadonlySet<string> | null>(null)
   const [running, setRunning] = useState<string | null>(null)
   const [outcome, setOutcome] = useState<{ action: DataAction; text: string; bad: boolean; reasons: ReadonlyMap<string, string> } | null>(null)
@@ -249,13 +253,19 @@ export function DataTable<T>(props: DataTableProps<T>) {
   }
 
   /* Columns */
+  const [size, setSize] = useState({ narrow: false, view: 512, row: rowRem * 16, space: Infinity })
   const [layout, setLayoutState] = useState<DataLayout>(() => defaultLayout ?? { hidden: columns.filter((column) => column.hidden).map((column) => column.id), widths: {} })
   function setLayout(next: DataLayout) {
     setLayoutState(next)
     onLayoutChange?.(next)
   }
   const visible = columns.filter((column, index) => index === 0 || !layout.hidden.includes(column.id))
-  const widthOf = (column: DataColumn<T>) => layout.widths[column.id] ?? column.width ?? (column === columns[0] ? 220 : 140)
+  const wish = (column: DataColumn<T>) => layout.widths[column.id] ?? column.width ?? (column === columns[0] ? 220 : 140)
+  // A width that somebody chose stays. The other columns share the rest.
+  const free = visible.filter((column) => layout.widths[column.id] === undefined)
+  const used = visible.reduce((sum, column) => sum + (layout.widths[column.id] ?? 0), 0) + ((selectable ? boxRem : 0) + (rowActions ? actionsRem : 0)) * 16
+  const shared = shareWidth(free.map(wish), size.space - used, floor)
+  const widthOf = (column: DataColumn<T>) => shared[free.indexOf(column)] ?? wish(column)
   const firstColumn = columns[0]
   // The first column takes the free space until somebody gives it a width.
   const firstIsFree = !firstColumn || layout.widths[firstColumn.id] === undefined
@@ -265,15 +275,14 @@ export function DataTable<T>(props: DataTableProps<T>) {
   const root = useRef<HTMLDivElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const end = useRef<HTMLDivElement>(null)
-  const [size, setSize] = useState({ narrow: false, view: 512, row: rowRem * 16 })
   const [scroll, setScroll] = useState(0)
   const [cards, setCards] = useState(chunk)
   useEffect(() => {
     const measure = () => {
       if (!root.current || !scroller.current) return
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
-      const next = { narrow: root.current.clientWidth < 36 * rem, view: scroller.current.clientHeight, row: rowRem * rem }
-      setSize((last) => (last.narrow === next.narrow && last.view === next.view && last.row === next.row ? last : next))
+      const next = { narrow: root.current.clientWidth < 36 * rem, view: scroller.current.clientHeight, row: rowRem * rem, space: Math.floor((scroller.current.clientWidth / rem) * 16) }
+      setSize((last) => (last.narrow === next.narrow && last.view === next.view && last.row === next.row && last.space === next.space ? last : next))
     }
     const watcher = new ResizeObserver(measure)
     if (root.current) watcher.observe(root.current)
@@ -391,7 +400,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
           <div className="ms-auto flex gap-2">
             {sortables.length > 0 && (
               <Menu>
-                <MenuTrigger render={<Button variant="secondary" className="@xl/data:hidden"><ArrowUpDown aria-hidden />{t.sort}</Button>} />
+                <MenuTrigger render={<Button variant="secondary" size={tools ? "md" : "sm"} className="@xl/data:hidden"><ArrowUpDown aria-hidden />{t.sort}</Button>} />
                 <MenuContent className="max-h-80">
                   {sortables.flatMap((column) => (["ascending", "descending"] as const).map((direction) => {
                     const on = sort?.column === column.id && sort.direction === direction
@@ -623,7 +632,8 @@ const linkKey = "min-h-8 text-start text-sm font-medium underline decoration-bor
 const headCell = "relative border-b border-border bg-card"
 /* Below 36rem of its own width every row is a card: the name on top, then a line for each value. */
 const rowBox = "relative border-0 @max-xl/data:block @max-xl/data:h-auto @max-xl/data:border-b @max-xl/data:py-2.5"
-const bodyCell = "min-w-0 @xl/data:border-b @xl/data:border-border @max-xl/data:whitespace-normal"
+// No vertical padding on wide screens: a button in a cell must not make its row higher than the others.
+const bodyCell = "min-w-0 @xl/data:border-b @xl/data:py-0 @xl/data:border-border @max-xl/data:whitespace-normal"
 const boxCell = "@max-xl/data:absolute @max-xl/data:start-0 @max-xl/data:top-2 @xl/data:border-b @xl/data:border-border"
 const nameCell = "text-start @max-xl/data:block @max-xl/data:py-1 @max-xl/data:text-base"
 const valueCell = "@max-xl/data:flex @max-xl/data:justify-between @max-xl/data:gap-4 @max-xl/data:py-1"
@@ -659,7 +669,7 @@ function Resizer({ label, width, onWidth, onReset }: { label: string; width: num
       role="separator"
       aria-orientation="vertical"
       aria-label={label}
-      aria-valuenow={width}
+      aria-valuenow={Math.round(width)}
       aria-valuemin={minWidth}
       aria-valuemax={800}
       tabIndex={0}

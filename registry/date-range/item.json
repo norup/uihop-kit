@@ -81,8 +81,8 @@
       },
       {
         "name": "onValueChange",
-        "type": "(value) => void",
-        "description": "Called with a range that follows every rule, or null. Not called while a range is half chosen in the calendar."
+        "type": "(value, details: { empty: boolean }) => void",
+        "description": "Called with a range that follows every rule, or null. Not called while a range is half chosen in the calendar. details.empty is true when both fields are empty, so you can tell that from a date that is not finished."
       },
       {
         "name": "presets",

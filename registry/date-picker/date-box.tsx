@@ -132,16 +132,21 @@ export type DateTextProps = Omit<ComponentProps<"input">, "value" | "defaultValu
   messages?: Partial<DateMessages>
 }
 
+/** Tells an empty field from one with a text that is not a usable day yet. Both send `null`. */
+export type DateDetails = { empty: boolean }
+
 type DateBoxProps = DateTextProps & {
   value: Day | null
-  onValueChange: (day: Day | null) => void
+  onValueChange: (day: Day | null, details: DateDetails) => void
+  /** Another number writes the value again and drops a text that could not be used. */
+  version?: number
   /** The key before the text. It gets the day that was understood, and if it can be used. */
   leaf: (day: Day | null, sure: boolean) => ReactNode
   onOpenCalendar?: () => void
 }
 
 /** The typing half: reads a date, shows how it was read, and asks when it is unclear. */
-export function DateBox({ value, onValueChange, leaf, onOpenCalendar, locale = "en", min, max, unavailable, today: fixed, order, words, messages, className, disabled, readOnly, name, onFocus, onBlur, onKeyDown, ...props }: DateBoxProps) {
+export function DateBox({ value, onValueChange, version = 0, leaf, onOpenCalendar, locale = "en", min, max, unavailable, today: fixed, order, words, messages, className, disabled, readOnly, name, onFocus, onBlur, onKeyDown, ...props }: DateBoxProps) {
   const t = { ...dateMessages, ...messages }
   const messageId = useId()
   const input = useRef<HTMLInputElement>(null)
@@ -150,12 +155,16 @@ export function DateBox({ value, onValueChange, leaf, onOpenCalendar, locale = "
   const write = (day: Day | null) => (day ? writeDay(day, locale) : "")
   const [text, setText] = useState(write(value))
   const [sent, setSent] = useState(value)
+  const [empty, setEmpty] = useState(!value)
+  const [written, setWritten] = useState(version)
   const [focused, setFocused] = useState(false)
   const [asked, setAsked] = useState(false)
 
   // A new day from outside replaces the text. Our own day coming back does not.
-  if (value !== sent) {
+  if (value !== sent || version !== written) {
     setSent(value)
+    setWritten(version)
+    setEmpty(!value)
     setText(write(value))
     setAsked(false)
   }
@@ -177,9 +186,11 @@ export function DateBox({ value, onValueChange, leaf, onOpenCalendar, locale = "
   function change(raw: string) {
     setText(raw)
     const next = read(raw).day
-    if (next === sent) return
+    const nothing = !raw.trim()
+    if (next === sent && nothing === empty) return
     setSent(next)
-    onValueChange(next)
+    setEmpty(nothing)
+    onValueChange(next, { empty: nothing })
   }
   useEffect(() => input.current?.setCustomValidity(problem), [problem])
 

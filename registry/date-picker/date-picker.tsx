@@ -3,20 +3,20 @@
 import { useRef, useState } from "react"
 
 import { CalendarGrid } from "./calendar-grid"
-import { CalendarPopup, DateBox, dateMessages, knownDay, LeafKey, type DateTextProps } from "./date-box"
+import { CalendarPopup, DateBox, dateMessages, knownDay, LeafKey, type DateDetails, type DateTextProps } from "./date-box"
 import type { Day } from "./date-reading"
 
 // DateRange is built from the same parts.
 export { CalendarGrid, type CalendarGridProps } from "./calendar-grid"
-export { CalendarPopup, DateBox, dateMessages, fullDate, knownDay, LeafKey, useToday, useWide, type DateMessages, type DateRules, type DateTextProps } from "./date-box"
+export { CalendarPopup, DateBox, dateMessages, fullDate, knownDay, LeafKey, useToday, useWide, type DateDetails, type DateMessages, type DateRules, type DateTextProps } from "./date-box"
 export { addDays, addMonths, currentDay, daysBetween, endOfMonth, firstWeekday, readDate, startOfMonth, writeDay, type DateOrder, type DateWords, type Day } from "./date-reading"
 
 export type DatePickerProps = DateTextProps & {
   /** A calendar day such as "2027-01-03". `null` means empty, or not usable yet. */
   value?: Day | null
   defaultValue?: Day | null
-  /** Never sends an unclear day, or one that cannot be chosen. Sends `null` instead. */
-  onValueChange?: (day: Day | null) => void
+  /** Never sends an unclear day, or one that cannot be chosen. Sends `null` instead, and `empty` tells if the field is empty. */
+  onValueChange?: (day: Day | null, details: DateDetails) => void
   /** 0 is Sunday. By default the habit of the locale. */
   firstDay?: number
 }
@@ -30,9 +30,9 @@ export function DatePicker({ value, defaultValue = null, onValueChange, firstDay
   const [open, setOpen] = useState(false)
   const first = useRef<HTMLButtonElement>(null)
 
-  function change(next: Day | null) {
+  function change(next: Day | null, details: DateDetails = { empty: !next }) {
     setOwn(next)
-    onValueChange?.(next)
+    onValueChange?.(next, details)
   }
 
   return (

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { filterRows, isSelected, marksOf, nothing, setRows, sortRows, windowOf } from "./data-table/table-rules.ts"
+import { filterRows, isSelected, marksOf, nothing, setRows, shareWidth, sortRows, windowOf } from "./data-table/table-rules.ts"
 
 test("missing values stay last in both directions", () => {
   const rows = [{ n: 3 }, { n: null }, { n: 0 }, { n: 12 }]
@@ -45,4 +45,12 @@ test("only the rows near the view are drawn", () => {
 
 test("neighbours become one mark", () => {
   assert.deepEqual(marksOf([3, 4, 5, 9]), [{ from: 3, to: 6 }, { from: 9, to: 10 }])
+})
+
+test("wide columns give way first, and nothing gets narrower than the floor", () => {
+  assert.deepEqual(shareWidth([220, 168, 96], 600, 120), [220, 168, 96])
+  assert.deepEqual(shareWidth([220, 168, 96], 454, 120), [190, 168, 96])
+  assert.deepEqual(shareWidth([220, 168, 96], 396, 120), [150, 150, 96])
+  assert.deepEqual(shareWidth([200, 200, 100], 440, 120), [170, 170, 100])
+  assert.deepEqual(shareWidth([220, 168, 96], 100, 120), [120, 120, 96])
 })
