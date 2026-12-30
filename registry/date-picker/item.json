@@ -1,0 +1,187 @@
+{
+  "name": "date-picker",
+  "type": "registry:ui",
+  "title": "Date picker",
+  "description": "Type a date in your own way or pick it. A calendar page shows the day that was understood, and it asks when 03/04 is unclear.",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@webkit/button",
+    "@webkit/popover",
+    "@webkit/drawer"
+  ],
+  "files": [
+    {
+      "path": "date-picker.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "date-box.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "calendar-grid.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "date-reading.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "date",
+      "calendar",
+      "day",
+      "birthday",
+      "deadline",
+      "booking",
+      "form"
+    ],
+    "states": [
+      "default",
+      "empty",
+      "typing",
+      "unclear",
+      "does not exist",
+      "out of range",
+      "unavailable day",
+      "calendar open",
+      "choosing a month",
+      "phone sheet",
+      "read only",
+      "disabled"
+    ],
+    "checks": [
+      "Type 3 jan, 03.01.27 and tomorrow. Confirm that the calendar page and the grey date show how each was read.",
+      "Type 03/04 with locale en-IE and press Tab. Confirm that it asks, and that the focus is on the first answer.",
+      "Submit a form and confirm that the value under its name is YYYY-MM-DD.",
+      "Open the calendar and use the arrow keys, Page Down and Enter.",
+      "Set the computer to another time zone and confirm that the value stays the same day."
+    ]
+  },
+  "docs": {
+    "usage": "\"use client\"\n\nimport { useState } from \"react\"\nimport { DatePicker } from \"@/components/ui/date-picker\"\nimport { Field } from \"@/components/ui/field\"\n\nexport function LiftField({ booked, today }: { booked: Record<string, string>; today: string }) {\n  const [day, setDay] = useState<string | null>(null)\n  return (\n    <Field label=\"Lift out\">\n      <DatePicker name=\"lift\" locale=\"en-IE\" today={today} min={today} value={day} onValueChange={setDay} unavailable={(day) => booked[day]} />\n    </Field>\n  )\n}\n",
+    "props": [
+      {
+        "name": "value",
+        "type": "string | null",
+        "description": "A calendar day such as \"2027-01-03\". null means empty, or not usable yet."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string | null",
+        "description": "The first day when you do not control it."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(day: string | null) => void",
+        "description": "Called with a day that can be used, or null while it is empty, unclear, unreadable, out of range or unavailable. It is also called while typing."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Sends the day as YYYY-MM-DD with a form."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "How dates are written, and the first day of the week. Pass the customer's locale."
+      },
+      {
+        "name": "min, max",
+        "type": "string",
+        "description": "The first and last day that can be chosen. They also help to settle unclear dates and missing years."
+      },
+      {
+        "name": "unavailable",
+        "type": "(day: string) => string | false | null | undefined",
+        "description": "Why a day cannot be chosen, such as \"Crane is booked\". Return nothing for a free day. The reason is shown."
+      },
+      {
+        "name": "today",
+        "type": "string",
+        "description": "Today where it counts for you, such as currentDay(\"Europe/Dublin\"). By default the day on this device."
+      },
+      {
+        "name": "firstDay",
+        "type": "number",
+        "description": "0 is Sunday. By default the habit of the locale."
+      },
+      {
+        "name": "order",
+        "type": "\"ask\" | \"day-first\" | \"month-first\"",
+        "description": "What 03/04 means. By default it asks in English and in North America, and follows the locale elsewhere."
+      },
+      {
+        "name": "words",
+        "type": "Partial<DateWords>",
+        "description": "The words it understands: today, tomorrow, yesterday, this, next, last, in, ago, one, day, week, month, skip. Each is a list. Replace any of them."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<Messages>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"input\">",
+        "description": "Native input props except value, type, size, min and max. className goes to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow down in the text",
+        "action": "Opens the calendar."
+      },
+      {
+        "keys": "Tab",
+        "action": "Moves to the two answers when a date is unclear."
+      },
+      {
+        "keys": "Arrow keys in the calendar",
+        "action": "Moves by a day or a week."
+      },
+      {
+        "keys": "Home, End",
+        "action": "Moves to the start or end of the week."
+      },
+      {
+        "keys": "Page Up, Page Down",
+        "action": "Moves by a month. With Shift, by a year."
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Chooses the day."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the calendar."
+      }
+    ],
+    "whenToUse": [
+      "A deadline, a booking, a birthday: any one day."
+    ],
+    "whenNotToUse": [
+      "Two days that belong together. Use DateRange.",
+      "A moment with a time. This has no time of day."
+    ],
+    "notes": [
+      "Values are strings such as 2027-01-03, never Date objects. new Date(value).getDate() can give the day before in some time zones. Use writeDay to show a day and addDays to calculate.",
+      "Put it in a Field, or give it an aria-label.",
+      "date-reading.ts has no React. Import from it on the server: readDate, currentDay, writeDay, addDays, addMonths, daysBetween.",
+      "Pass today when your business has its own time zone. The device of the visitor can be a day away.",
+      "Always check the day again on the server, also the unavailable days.",
+      "It explains its own limits. Do not repeat them in the Field.",
+      "The Gregorian calendar is always used, also in Thai, Persian and Arabic.",
+      "today, tomorrow and yesterday already work in the language of locale. Pass words for the rest."
+    ]
+  }
+}

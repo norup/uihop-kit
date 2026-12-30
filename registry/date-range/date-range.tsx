@@ -1,0 +1,249 @@
+"use client"
+
+import { useId, useRef, useState, type ComponentProps, type ReactNode } from "react"
+import { CircleAlert } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { CalendarGrid, CalendarPopup, DateBox, dateMessages, knownDay, LeafKey, useWide, writeDay, type DateOrder, type DateRules, type DateWords, type Day } from "@/components/ui/date-picker"
+import { checkRange, countDays, inOrder, pickDay, type DateRangeValue, type RangeDraft } from "./range-rules"
+import { cn } from "@/lib/utils"
+
+export type { DateRangeValue }
+
+const english = {
+  ...dateMessages,
+  start: "Start",
+  end: "End",
+  chooseStart: "Choose the first day",
+  chooseEnd: "Choose the last day",
+  /** The length of the range. Both ends count. Return nights here if you sell nights. */
+  days: (count: number) => (count === 1 ? "1 day" : `${count} days`),
+  noEnd: "No end",
+  order: "The end is before the start.",
+  swap: "Change them round",
+  long: (chosen: string, most: string) => `This is ${chosen}. The most is ${most}.`,
+  shorten: (end: string) => `End on ${end}`,
+  taken: (day: string, reason: string) => `This goes over ${day}: ${reason}`,
+  presets: "Ready-made ranges",
+}
+export type DateRangeMessages = typeof english
+
+export type DateRangePreset = DateRangeValue & { label: string }
+
+export type DateRangeProps = Omit<ComponentProps<"fieldset">, "onChange" | "defaultValue" | "children" | "name"> & DateRules & {
+  label: ReactNode
+  hint?: ReactNode
+  /** What to do next, for example after the server refused the range. */
+  error?: ReactNode
+  /** The range when you control it. `null` means empty, or not usable yet. */
+  value?: DateRangeValue | null
+  defaultValue?: DateRangeValue | null
+  /** Sends only a complete range that follows every rule. Sends `null` instead. */
+  onValueChange?: (value: DateRangeValue | null) => void
+  /** Ranges to choose with one press, such as "Last month". Calculate their days yourself. */
+  presets?: readonly DateRangePreset[]
+  /** The longest range. Both ends count. */
+  maxDays?: number
+  /** Allows a range without an end. `end` is then null. */
+  openEnd?: boolean
+  /** Send the days with a form. */
+  startName?: string
+  endName?: string
+  required?: boolean
+  readOnly?: boolean
+  firstDay?: number
+  order?: DateOrder
+  words?: Partial<DateWords>
+  /** Replace any text, for example to translate it. */
+  messages?: Partial<DateRangeMessages>
+}
+
+const empty: RangeDraft = { start: null, end: null }
+const toDraft = (value: DateRangeValue | null | undefined): RangeDraft => (value ? { start: knownDay(value.start), end: knownDay(value.end) } : empty)
+const same = (a: RangeDraft, b: RangeDraft) => a.start === b.start && a.end === b.end
+
+/** Two days joined by the time between them. Type both, press them in one calendar, or take a ready-made range. */
+export function DateRange({ label, hint, error, value, defaultValue = null, onValueChange, presets = [], maxDays, openEnd = false, startName, endName, required, disabled, readOnly, locale = "en", min, max, unavailable, today, firstDay, order, words, messages, className, ...props }: DateRangeProps) {
+  const t = { ...english, ...messages }
+  const id = useId()
+  // Two months and the ready-made ranges need this much room.
+  const roomy = useWide(presets.length ? 54 : 44)
+  const first = useRef<HTMLButtonElement>(null)
+  const [draft, setDraft] = useState(() => toDraft(value === undefined ? defaultValue : value))
+  const [sent, setSent] = useState(draft)
+  const [open, setOpen] = useState<"start" | "end" | null>(null)
+  const [picking, setPicking] = useState<"start" | "end">("start")
+  const [pointed, setPointed] = useState<Day | null>(null)
+  const [typing, setTyping] = useState(false)
+  const [touched, setTouched] = useState(false)
+
+  const rules = { maxDays, openEnd, unavailable }
+  const good = (range: RangeDraft) => (range.start && !checkRange(range, rules) ? range : empty)
+
+  // A new range from the parent replaces this one. Our own range coming back does not.
+  const given = value === undefined ? sent : toDraft(value)
+  if (!same(given, sent)) {
+    setSent(given)
+    setDraft(given)
+  }
+
+  function send(next: RangeDraft) {
+    setDraft(next)
+    const { start, end } = good(next)
+    if (same({ start, end }, sent)) return
+    setSent({ start, end })
+    onValueChange?.(start ? { start, end } : null)
+  }
+  function toggle(side: "start" | "end", next: boolean) {
+    if (next) {
+      setPicking(side === "end" && !draft.start ? "start" : side)
+      setPointed(null)
+      return setOpen(side)
+    }
+    setOpen(null)
+    setTouched(true)
+    // Closing the calendar half way brings the last complete range back.
+    send(sent.start && checkRange(draft, rules) ? sent : draft)
+  }
+  function finish(next: RangeDraft) {
+    setOpen(null)
+    setTouched(true)
+    send(next)
+  }
+  function pick(day: Day) {
+    const next = pickDay(draft, day, picking)
+    if (picking === "end" && next.end) return finish(next)
+    setDraft(next)
+    setPointed(null)
+    setPicking("end")
+  }
+
+  /** While the end is chosen, a day also has to fit the start. */
+  function why(day: Day) {
+    if (picking === "start" || !draft.start) return
+    const problem = checkRange(inOrder(draft.start, day), { maxDays, unavailable })
+    if (problem?.kind === "long") return t.long(t.days(problem.days), t.days(maxDays ?? 0))
+    if (problem?.kind === "taken") return t.taken(writeDay(problem.day, locale, { day: "numeric", month: "long" }), problem.reason)
+  }
+
+  const problem = checkRange(draft, rules)
+  const complete = !!draft.start && !problem
+  const show = !typing && !open && !!problem && (touched || problem.kind === "order" || problem.kind === "long" || problem.kind === "taken")
+  const text = !problem ? ""
+    : problem.kind === "start" ? t.chooseStart
+    : problem.kind === "end" ? t.chooseEnd
+    : problem.kind === "order" ? t.order
+    : problem.kind === "long" ? t.long(t.days(problem.days), t.days(maxDays ?? 0))
+    : t.taken(writeDay(problem.day, locale, { day: "numeric", month: "long" }), problem.reason)
+  const length = complete ? (draft.end && draft.start ? t.days(countDays(draft.start, draft.end)) : t.noEnd) : ""
+
+  const preview = picking === "end" && draft.start && !draft.end && pointed && !unavailable?.(pointed) && !why(pointed) ? inOrder(draft.start, pointed) : draft
+  const calendar = (
+    <div className="flex flex-col gap-4 sm:flex-row sm:gap-5">
+      {presets.length > 0 && (
+        <div role="group" aria-label={t.presets} className="grid grid-cols-2 content-start gap-x-2 gap-y-2.5 sm:w-36 sm:grid-cols-1">
+          {presets.map((preset) => {
+            const chosen = same(preset, draft)
+            const off = (!!min && preset.start < min) || (!!max && (preset.end ?? preset.start) > max) || !!checkRange(preset, rules)
+            return (
+              <button
+                key={preset.label}
+                type="button"
+                aria-pressed={chosen}
+                disabled={off}
+                onClick={() => finish({ start: preset.start, end: preset.end })}
+                className={cn(
+                  "min-h-9 rounded-lg border px-3 py-1.5 text-start text-sm leading-5 font-medium [overflow-wrap:anywhere] transition-[translate,box-shadow] duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none pointer-coarse:min-h-11",
+                  "disabled:translate-y-[2px] disabled:border-dashed disabled:text-muted-foreground disabled:shadow-none",
+                  chosen
+                    ? "translate-y-[2px] border-[color-mix(in_oklab,var(--primary)_72%,black)] bg-primary text-primary-foreground shadow-[0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)]"
+                    : "border-input bg-background text-foreground shadow-[0_3px_0_color-mix(in_oklab,var(--input)_55%,var(--background))] hover:border-foreground/60 active:translate-y-[2px] active:shadow-[0_1px_0_color-mix(in_oklab,var(--input)_55%,var(--background))]"
+                )}
+              >
+                {preset.label}
+              </button>
+            )
+          })}
+        </div>
+      )}
+      <div className="min-w-0">
+        <CalendarGrid
+          {...{ locale, min, max, today, firstDay, first }}
+          messages={t}
+          months={roomy ? 2 : 1}
+          unavailable={unavailable}
+          unreachable={unavailable || maxDays ? why : undefined}
+          start={preview.start}
+          end={preview.end}
+          onPick={pick}
+          onPoint={setPointed}
+        />
+        <div className="mt-2 flex min-h-10 flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
+          <p role="status" className="text-sm font-medium">{preview.start && preview.end ? t.days(countDays(preview.start, preview.end)) : picking === "end" ? t.chooseEnd : t.chooseStart}</p>
+          {openEnd && draft.start && <Button variant="secondary" size="sm" onClick={() => finish({ start: draft.start, end: null })}>{t.noEnd}</Button>}
+        </div>
+      </div>
+    </div>
+  )
+
+  const side = (which: "start" | "end") => (
+    <DateBox
+      {...{ locale, min, max, today, order, words, readOnly }}
+      messages={t}
+      unavailable={unavailable}
+      disabled={disabled}
+      required={required && (which === "start" || !openEnd)}
+      aria-label={t[which]}
+      placeholder={which === "end" && openEnd ? t.noEnd : t[which]}
+      aria-describedby={hint || error ? `${id}-message` : undefined}
+      value={draft[which]}
+      onValueChange={(day) => send({ ...draft, [which]: day })}
+      onFocus={() => setTyping(true)}
+      onBlur={() => { setTyping(false); if (which === "end") setTouched(true) }}
+      onOpenCalendar={() => toggle(which, true)}
+      className="opacity-100"
+      leaf={(shown, sure) => (
+        <CalendarPopup
+          open={open === which}
+          onOpenChange={(next) => toggle(which, next)}
+          title={t.calendar}
+          first={first}
+          trigger={<LeafKey day={shown} sure={sure} locale={locale} disabled={disabled || readOnly} label={`${t[which]}, ${t.open}`} />}
+        >
+          {calendar}
+        </CalendarPopup>
+      )}
+    />
+  )
+
+  const rail = cn("rounded-full transition-colors duration-150 motion-reduce:transition-none", complete ? "bg-primary" : "bg-border")
+  return (
+    <fieldset {...props} disabled={disabled} aria-invalid={error || show ? true : undefined} className={cn("@container min-w-0", disabled && "opacity-60", className)}>
+      <legend className="mb-2 text-sm leading-5 font-medium text-foreground">{label}</legend>
+      <div className="grid @min-[37rem]:grid-cols-[minmax(0,1fr)_7rem_minmax(0,1fr)]">
+        {side("start")}
+        {/* The rail between the two pages is as real as the pages: it says how long the time is. */}
+        <div className="flex h-9 gap-2 @min-[37rem]:mx-2 @min-[37rem]:h-14 @min-[37rem]:items-center">
+          <span aria-hidden className="flex w-14 shrink-0 justify-center pt-0.5 @min-[37rem]:hidden"><span className={cn("w-1", rail)} /></span>
+          <span aria-hidden className={cn("hidden h-1 min-w-2 flex-1 @min-[37rem]:block", rail)} />
+          <span role="status" className="self-center text-sm font-medium tabular-nums @max-[37rem]:ps-1">{length}</span>
+          <span aria-hidden className={cn("hidden h-1 min-w-2 flex-1 @min-[37rem]:block", rail)} />
+        </div>
+        {side("end")}
+      </div>
+      <div aria-live="polite">
+        {(error || show) && (
+          <div id={`${id}-message`} className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm leading-5 text-destructive">
+            <p className="flex min-w-0 gap-1.5"><CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0 stroke-[1.75]" /><span className="min-w-0">{show ? text : error}</span></p>
+            {show && problem && "fix" in problem && problem.fix.end && (
+              <Button variant="secondary" size="sm" onClick={() => send(problem.fix)}>{problem.kind === "order" ? t.swap : t.shorten(writeDay(problem.fix.end, locale))}</Button>
+            )}
+          </div>
+        )}
+      </div>
+      {hint && !error && !show && <p id={`${id}-message`} className="mt-2 text-sm leading-5 text-muted-foreground">{hint}</p>}
+      {startName && <input type="hidden" name={startName} value={(complete && draft.start) || ""} />}
+      {endName && <input type="hidden" name={endName} value={(complete && draft.end) || ""} />}
+    </fieldset>
+  )
+}

@@ -1,0 +1,233 @@
+{
+  "name": "data-table",
+  "type": "registry:ui",
+  "title": "Data table",
+  "description": "Find, sort, tick and change thousands of rows. It says exactly what is selected, and what did not work.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@webkit/button",
+    "@webkit/checkbox",
+    "@webkit/empty-state",
+    "@webkit/input",
+    "@webkit/load-error",
+    "@webkit/menu",
+    "@webkit/popover",
+    "@webkit/table"
+  ],
+  "files": [
+    {
+      "path": "data-table.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "table-rules.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "table",
+      "grid",
+      "list",
+      "sort",
+      "filter",
+      "search",
+      "select",
+      "bulk",
+      "virtual",
+      "columns",
+      "admin",
+      "pagination"
+    ],
+    "states": [
+      "default",
+      "selected",
+      "all pages selected",
+      "selected but hidden",
+      "action running",
+      "partly failed",
+      "failed",
+      "loading",
+      "not refreshed",
+      "did not load",
+      "empty",
+      "no results",
+      "cards on phones",
+      "right to left"
+    ],
+    "checks": [
+      "Tick the top box on a page of a larger list. Confirm that the text says this page, and that choosing all is a second press.",
+      "Select rows, search for something else, and confirm that it says how many selected rows are not shown.",
+      "Let some rows of an action fail. Confirm that only those stay selected and each says why.",
+      "Show 5,000 rows, press End in the boxes and confirm that the last row has the focus.",
+      "Make the table narrower than 36rem and confirm that every value of a row is in its card."
+    ]
+  },
+  "docs": {
+    "usage": "\"use client\"\n\nimport { DataTable, type DataColumn } from \"@/components/ui/data-table\"\n\ntype Boat = { id: string; name: string; berth: string; length: number }\nconst columns: DataColumn<Boat>[] = [\n  { id: \"name\", label: \"Boat\", cell: (boat) => boat.name, sortBy: (boat) => boat.name },\n  { id: \"berth\", label: \"Berth\", width: 96, cell: (boat) => boat.berth, sortBy: (boat) => boat.berth },\n  { id: \"length\", label: \"Length\", width: 104, align: \"end\", cell: (boat) => `${boat.length} m`, sortBy: (boat) => boat.length },\n]\n\nexport function Boats({ boats, archive }: { boats: Boat[]; archive: (ids: string[]) => Promise<{ failed: { key: string; reason: string }[] }> }) {\n  return (\n    <DataTable\n      label=\"Boats\"\n      columns={columns}\n      rows={boats}\n      rowKey={(boat) => boat.id}\n      rowName={(boat) => boat.name}\n      searchText={(boat) => `${boat.name} ${boat.berth}`}\n      sort={{ column: \"name\", direction: \"ascending\" }}\n      actions={[{ label: \"Archive\", onRun: ({ keys }) => archive(keys) }]}\n      messages={{ rows: (count, written) => `${written} ${count === 1 ? \"boat\" : \"boats\"}` }}\n    />\n  )\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Required. Names the table for screen readers."
+      },
+      {
+        "name": "columns",
+        "type": "DataColumn<T>[]",
+        "description": "Required. { id, label, cell, sortBy?, sortable?, align?, width?, hidden? }. The first column names the row and cannot be hidden."
+      },
+      {
+        "name": "rows",
+        "type": "T[]",
+        "description": "Required. All rows, or one page from your server. Keep the array stable between renders."
+      },
+      {
+        "name": "rowKey, rowName",
+        "type": "(row) => string",
+        "description": "Required. A stable key, and the name used by screen readers."
+      },
+      {
+        "name": "sort",
+        "type": "{ column, direction } | null",
+        "description": "The first sort. With onSortChange, the current sort."
+      },
+      {
+        "name": "onSortChange",
+        "type": "(sort) => void",
+        "description": "Your server sorts. The table then keeps the order of rows."
+      },
+      {
+        "name": "searchText",
+        "type": "(row) => string",
+        "description": "Shows a search box and searches this text in the browser."
+      },
+      {
+        "name": "onQueryChange",
+        "type": "(query) => void",
+        "description": "Shows a search box for a server search. Called 250ms after the last letter."
+      },
+      {
+        "name": "filters",
+        "type": "ReactNode",
+        "description": "Your own filter controls, beside the search box."
+      },
+      {
+        "name": "conditions, onRemoveCondition",
+        "type": "{ id, label, found? }[], (id) => void",
+        "description": "What your filters are set to. When nothing matches, each can be removed."
+      },
+      {
+        "name": "page, pageSize, total, onPageChange",
+        "type": "number, number, number, (page) => void",
+        "description": "Pass them when rows is one page. Pages start at 1. total counts all rows that match."
+      },
+      {
+        "name": "actions",
+        "type": "DataAction[]",
+        "description": "{ label, onRun, destructive?, disabledReason? }. Without actions there are no boxes."
+      },
+      {
+        "name": "selectAllMatching",
+        "type": "boolean",
+        "default": "false",
+        "description": "Offers all matching rows on every page. Your actions must handle all."
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "(selection) => void",
+        "description": "{ all: false, keys } or { all: true, except }."
+      },
+      {
+        "name": "rowActions",
+        "type": "(row) => ReactNode",
+        "description": "A menu or button at the end of each row."
+      },
+      {
+        "name": "loading, error, onRetry",
+        "type": "boolean, ReactNode, () => Promise",
+        "description": "The first load shows grey rows. A failed first load shows the reason. Later both keep the rows on screen."
+      },
+      {
+        "name": "empty",
+        "type": "ReactNode",
+        "description": "Shown when there are no rows at all. Pass an EmptyState."
+      },
+      {
+        "name": "defaultLayout, onLayoutChange",
+        "type": "{ hidden, widths }",
+        "description": "Remember hidden columns and widths for a person."
+      },
+      {
+        "name": "height",
+        "type": "string",
+        "default": "\"32rem\"",
+        "description": "How high it gets before it scrolls inside. Not used for cards."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "Sorts text and writes numbers."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<DataTableMessages>",
+        "description": "Replaces any text. Set rows first: it names what is counted."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to the search, the headers, the column widths, one box in the rows and the controls in rows."
+      },
+      {
+        "keys": "Arrow up, Arrow down",
+        "action": "Moves between the boxes of the rows."
+      },
+      {
+        "keys": "Home, End, Page Up, Page Down",
+        "action": "Moves to the first or last row, or by a screen."
+      },
+      {
+        "keys": "Space",
+        "action": "Ticks the row."
+      },
+      {
+        "keys": "Shift with an arrow key",
+        "action": "Ticks more rows. Shift and a click ticks every row between."
+      },
+      {
+        "keys": "Arrow left, Arrow right on a width",
+        "action": "Makes a column narrower or wider."
+      },
+      {
+        "keys": "Escape",
+        "action": "Clears the selection."
+      }
+    ],
+    "whenToUse": [
+      "A list of more than about ten things that people search, sort or change together."
+    ],
+    "whenNotToUse": [
+      "A few rows without actions. Use Table.",
+      "Editing cells like a spreadsheet."
+    ],
+    "notes": [
+      "onRun resolves when all worked, resolves with { failed: [{ key, reason }] } when some did not, throws an Error with a readable message when nothing worked, and resolves with null when the person cancelled.",
+      "When input.all is true, keys is empty. Send your current filter and except to the server, and let the server find the rows.",
+      "Set selectAllMatching only when the server can do that.",
+      "Update rows after an action. Rows that are gone leave the selection by themselves.",
+      "Ask for confirmation inside onRun, for example with AlertDialog, and name the count.",
+      "Check permissions for every row on the server.",
+      "Rows are 3.25rem high on wide screens and text is cut there. Do not put tall content in a cell.",
+      "Keep columns outside the component or in useMemo.",
+      "Without paging, only the rows near the view are drawn. The browser's own page search does not find the others."
+    ]
+  }
+}

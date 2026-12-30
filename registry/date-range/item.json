@@ -1,0 +1,189 @@
+{
+  "name": "date-range",
+  "type": "registry:ui",
+  "title": "Date range",
+  "description": "A start and an end joined by the number of days between them. Type both, press them in one calendar, or take a ready-made range.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@webkit/button",
+    "@webkit/date-picker"
+  ],
+  "files": [
+    {
+      "path": "date-range.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "range-rules.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "date",
+      "range",
+      "period",
+      "calendar",
+      "booking",
+      "report",
+      "filter",
+      "from",
+      "to"
+    ],
+    "states": [
+      "default",
+      "empty",
+      "choosing the end",
+      "preset",
+      "open end",
+      "too long",
+      "end before start",
+      "over a taken day",
+      "phone sheet",
+      "disabled"
+    ],
+    "checks": [
+      "Press the end before the start in the calendar and confirm that they change places.",
+      "Type an end before the start and confirm that a button offers to change them round.",
+      "Choose more than maxDays by typing and confirm that it offers the longest allowed end.",
+      "Open it on a phone and confirm that one month is shown.",
+      "Close the calendar after choosing only a start and confirm that the earlier range is back."
+    ]
+  },
+  "docs": {
+    "usage": "\"use client\"\n\nimport { useState } from \"react\"\nimport { DateRange, type DateRangeValue } from \"@/components/ui/date-range\"\nimport { addDays, addMonths, endOfMonth, startOfMonth } from \"@/components/ui/date-reading\"\n\nexport function ReportDates({ today, onChange }: { today: string; onChange: (range: DateRangeValue) => void }) {\n  const lastMonth = addMonths(today, -1)\n  const [range, setRange] = useState<DateRangeValue | null>({ start: addDays(today, -6), end: today })\n  return (\n    <DateRange\n      label=\"Report dates\"\n      locale=\"en-IE\"\n      today={today}\n      max={today}\n      maxDays={366}\n      value={range}\n      onValueChange={(next) => { setRange(next); if (next) onChange(next) }}\n      presets={[\n        { label: \"Last 7 days\", start: addDays(today, -6), end: today },\n        { label: \"Last month\", start: startOfMonth(lastMonth), end: endOfMonth(lastMonth) },\n      ]}\n    />\n  )\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "description": "Required. Names both fields together."
+      },
+      {
+        "name": "hint, error",
+        "type": "ReactNode",
+        "description": "Help below the fields, or what to do next."
+      },
+      {
+        "name": "value",
+        "type": "{ start: string; end: string | null } | null",
+        "description": "The range when you control it. null means empty, or not usable yet."
+      },
+      {
+        "name": "defaultValue",
+        "type": "{ start, end } | null",
+        "description": "The first range when you do not control it."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value) => void",
+        "description": "Called with a range that follows every rule, or null. Not called while a range is half chosen in the calendar."
+      },
+      {
+        "name": "presets",
+        "type": "{ label, start, end }[]",
+        "description": "Ranges to choose with one press."
+      },
+      {
+        "name": "maxDays",
+        "type": "number",
+        "description": "The longest range. Both ends count."
+      },
+      {
+        "name": "openEnd",
+        "type": "boolean",
+        "default": "false",
+        "description": "Allows a range without an end."
+      },
+      {
+        "name": "startName, endName",
+        "type": "string",
+        "description": "Send the days as YYYY-MM-DD with a form."
+      },
+      {
+        "name": "required, disabled, readOnly",
+        "type": "boolean",
+        "description": "As for native fields."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "How dates are written, and the first day of the week. Pass the customer's locale."
+      },
+      {
+        "name": "min, max",
+        "type": "string",
+        "description": "The first and last day that can be chosen. They also help to settle unclear dates and missing years."
+      },
+      {
+        "name": "unavailable",
+        "type": "(day: string) => string | false | null | undefined",
+        "description": "Why a day cannot be chosen, such as \"Crane is booked\". Return nothing for a free day. The reason is shown."
+      },
+      {
+        "name": "today",
+        "type": "string",
+        "description": "Today where it counts for you, such as currentDay(\"Europe/Dublin\"). By default the day on this device."
+      },
+      {
+        "name": "firstDay",
+        "type": "number",
+        "description": "0 is Sunday. By default the habit of the locale."
+      },
+      {
+        "name": "order",
+        "type": "\"ask\" | \"day-first\" | \"month-first\"",
+        "description": "What 03/04 means. By default it asks in English and in North America, and follows the locale elsewhere."
+      },
+      {
+        "name": "words",
+        "type": "Partial<DateWords>",
+        "description": "The words it understands: today, tomorrow, yesterday, this, next, last, in, ago, one, day, week, month, skip. Each is a list. Replace any of them."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<Messages>",
+        "description": "Replaces any text, for example to translate it."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow down in a field",
+        "action": "Opens the calendar for that end."
+      },
+      {
+        "keys": "Arrow keys, Home, End, Page Up, Page Down",
+        "action": "Move in the calendar, as in DatePicker."
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Chooses the start, then the end."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the calendar and keeps the last complete range."
+      }
+    ],
+    "whenToUse": [
+      "The dates of a report or a log, a stay, a rental, a project with a start and an end."
+    ],
+    "whenNotToUse": [
+      "One day. Use DatePicker."
+    ],
+    "notes": [
+      "It has its own label. Do not put it in a Field.",
+      "Both ends count, so 3 to 5 January is 3 days. If you sell nights, return count - 1 in messages.days.",
+      "A range cannot go over an unavailable day.",
+      "Calculate presets from the same today that you pass in.",
+      "Check the order, the length and the taken days again on the server.",
+      "The end day is included. A database query needs the time before the day after it.",
+      "The two fields stand side by side from 37rem of their own width."
+    ]
+  }
+}
