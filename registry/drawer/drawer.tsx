@@ -161,10 +161,10 @@ export function DrawerContent({ title, description, size = "md", className, chil
           {...props}
         >
           {sheet && <span aria-hidden className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-input" />}
-          <header className={cn("shrink-0 ps-5 pe-16 pb-4 sm:ps-6", sheet ? "pt-3" : "pt-6")}>
+          <div className={cn("shrink-0 ps-5 pe-16 pb-4 sm:ps-6", sheet ? "pt-3" : "pt-6")}>
             <Base.Title className="text-xl leading-7 font-semibold tracking-[-0.025em] text-balance [overflow-wrap:anywhere]">{title}</Base.Title>
             {description && <Base.Description className="mt-1 text-sm leading-5 text-pretty text-muted-foreground [overflow-wrap:anywhere]">{description}</Base.Description>}
-          </header>
+          </div>
           {children}
           {asking && <Question />}
           {unsaved && <StayOnPage />}
