@@ -1,0 +1,103 @@
+{
+  "name": "resizable-panels",
+  "type": "registry:ui",
+  "title": "Resizable panels",
+  "description": "Two panels with a handle between them. Remembers the size, works with the keyboard, and stacks where space is narrow.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "resizable-panels.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { ResizablePanels } from \"@/components/ui/resizable-panels\"\n\nexport function Yard() {\n  return <ResizablePanels className=\"h-96\" label=\"Width of the boat list\" saveAs=\"boats\" defaultSize={35} first={<p>Boats</p>} second={<p>Kestrel</p>} />\n}\n",
+    "props": [
+      {
+        "name": "first",
+        "type": "ReactNode",
+        "description": "The panel whose size is set, usually a list."
+      },
+      {
+        "name": "second",
+        "type": "ReactNode",
+        "description": "The panel that takes the rest."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Names the handle for screen readers."
+      },
+      {
+        "name": "saveAs",
+        "type": "string",
+        "description": "Remembers the size in this browser under this name. Use a different one for each place."
+      },
+      {
+        "name": "defaultSize",
+        "type": "number",
+        "description": "Size of the first panel in percent. The default is 40."
+      },
+      {
+        "name": "min, max",
+        "type": "number",
+        "description": "Limits in percent. The defaults are 20 and 80."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow left and right",
+        "action": "Move the handle."
+      },
+      {
+        "keys": "Home and End",
+        "action": "Go to the smallest and the largest size."
+      },
+      {
+        "keys": "Enter",
+        "action": "Goes back to the default size. A double click does the same."
+      }
+    ],
+    "whenToUse": [
+      "A list next to its details, or a text next to its preview, where people need different widths."
+    ],
+    "whenNotToUse": [
+      "Panels with a fixed good width. Use a grid."
+    ],
+    "notes": [
+      "Give it a height with className, and each panel scrolls on its own.",
+      "Below 32rem of its own width the panels stand under each other and the handle is gone.",
+      "The size is read in the browser, so a saved size appears right after the first paint."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "split",
+      "resize",
+      "panes",
+      "sidebar",
+      "layout"
+    ],
+    "states": [
+      "default size",
+      "saved size",
+      "narrow"
+    ],
+    "checks": [
+      "Move the handle, reload and confirm that the size is the same.",
+      "Move it with the arrow keys only.",
+      "Open it at 375 pixels. Both panels are readable and there is no handle."
+    ]
+  }
+}

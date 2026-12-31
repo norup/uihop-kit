@@ -1,0 +1,94 @@
+{
+  "name": "answer-feedback",
+  "type": "registry:ui",
+  "title": "Answer feedback",
+  "description": "Helpful or not, in one press. Only a bad answer asks why, right under it and without a dialog.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button",
+    "@uihop/field",
+    "@uihop/textarea"
+  ],
+  "files": [
+    {
+      "path": "answer-feedback.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { AnswerFeedback, type AnswerFeedbackValue } from \"@/components/ui/answer-feedback\"\n\nexport function Rate({ save }: { save: (value: AnswerFeedbackValue) => Promise<void> }) {\n  return <AnswerFeedback onSend={save} />\n}\n",
+    "props": [
+      {
+        "name": "onSend",
+        "type": "(value: { helpful, reasons, note }) => Promise<unknown> | void",
+        "description": "Called at the first press, and again with the reasons. Throw an Error with a readable message when it did not work."
+      },
+      {
+        "name": "reasons",
+        "type": "readonly string[]",
+        "description": "What can be wrong with an answer here."
+      },
+      {
+        "name": "defaultHelpful",
+        "type": "boolean",
+        "description": "What this person said on an earlier visit."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ question, yes, no, why, note, send, thanks, noted, failed }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Enter or Space",
+        "action": "Presses Helpful or Not helpful, or chooses a reason."
+      },
+      {
+        "keys": "Tab",
+        "action": "Goes through the reasons, the note and Send."
+      }
+    ],
+    "whenToUse": [
+      "Under a finished answer of an agent."
+    ],
+    "whenNotToUse": [
+      "While the answer is still being written.",
+      "A rating of a person."
+    ],
+    "notes": [
+      "Store one value for each person and answer. Every call replaces the earlier one.",
+      "The reasons are the visible words. If you translate them, map them to fixed names on your server.",
+      "Say in your privacy notes who reads the note."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "AI workspace",
+    "keywords": [
+      "rating",
+      "thumbs",
+      "feedback",
+      "quality"
+    ],
+    "states": [
+      "not answered",
+      "answered before",
+      "asks why",
+      "not sent"
+    ],
+    "checks": [
+      "Press Not helpful and leave the page. The answer is stored without a reason.",
+      "Make sending fail. The earlier choice and the written note stay."
+    ]
+  }
+}

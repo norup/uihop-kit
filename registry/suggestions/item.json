@@ -1,0 +1,81 @@
+{
+  "name": "suggestions",
+  "type": "registry:ui",
+  "title": "Suggestions",
+  "description": "Good first questions for someone in front of an empty message field.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "suggestions.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { useState } from \"react\"\nimport { Suggestions } from \"@/components/ui/suggestions\"\n\nexport function FirstQuestion() {\n  const [text, setText] = useState(\"\")\n  return (\n    <>\n      {!text && <Suggestions questions={[\"Which boats leave this week?\", \"Who is free on Thursday?\"]} onPick={setText} />}\n      <textarea aria-label=\"Your question\" value={text} onChange={(event) => setText(event.target.value)} />\n    </>\n  )\n}\n",
+    "props": [
+      {
+        "name": "questions",
+        "type": "readonly string[]",
+        "description": "Two to four full questions that the agent can really answer. Each one only once."
+      },
+      {
+        "name": "onPick",
+        "type": "(question: string) => void",
+        "description": "Put the question into the message field."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "description": "The words above the questions."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Goes through the questions."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "Picks the question."
+      }
+    ],
+    "whenToUse": [
+      "The first message of a conversation."
+    ],
+    "whenNotToUse": [
+      "After every answer. It takes attention from the answer."
+    ],
+    "notes": [
+      "Use names and dates from this person's own data. General questions help nobody.",
+      "Put the question into the field and move the focus there. Do not send it, so the person can change it.",
+      "Never suggest something the agent cannot do or this person may not see."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "AI workspace",
+    "keywords": [
+      "prompts",
+      "starter",
+      "questions",
+      "empty chat"
+    ],
+    "states": [
+      "questions",
+      "long questions"
+    ],
+    "checks": [
+      "Pick a question. It is in the field, the focus is there, and nothing was sent.",
+      "Ask each suggested question. The agent gives a useful answer."
+    ]
+  }
+}

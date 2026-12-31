@@ -1,0 +1,92 @@
+{
+  "name": "context-list",
+  "type": "registry:ui",
+  "title": "Context list",
+  "description": "What the agent can see with the next message. Each entry can be removed, and an entry it cannot read says so.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button"
+  ],
+  "files": [
+    {
+      "path": "context-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { ContextList, type ContextItem } from \"@/components/ui/context-list\"\n\nexport function BeforeSending({ items, remove }: { items: ContextItem[]; remove: (id: string) => void }) {\n  return <ContextList items={items} onRemove={remove} />\n}\n",
+    "props": [
+      {
+        "name": "items",
+        "type": "{ id, label, detail?, problem?, always? }[]",
+        "description": "Everything that goes to the agent. problem says why an entry cannot be read. always marks rules that cannot be removed."
+      },
+      {
+        "name": "onRemove",
+        "type": "(id: string) => void",
+        "description": "Takes the entry away."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "For example a button that adds a file."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ title, empty, remove, removed, always, more }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Goes through the remove buttons."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "Removes the entry. Focus goes to the next one."
+      }
+    ],
+    "whenToUse": [
+      "Next to a message field, when files or records go to an agent."
+    ],
+    "whenNotToUse": [
+      "The sources of a finished answer. Use sources."
+    ],
+    "notes": [
+      "The list must be complete. Something the agent gets but the list does not show breaks trust.",
+      "Build the request on your server from the same list. A removed entry must really not be sent.",
+      "An entry with a problem must not be sent. It stays in the list so the person knows."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "AI workspace",
+    "keywords": [
+      "context",
+      "attachments",
+      "files",
+      "agent",
+      "privacy"
+    ],
+    "states": [
+      "some entries",
+      "many",
+      "none",
+      "cannot be read"
+    ],
+    "checks": [
+      "Remove an entry and check the request. It is not in it.",
+      "Remove all entries with the keyboard only. The focus is never lost."
+    ]
+  }
+}

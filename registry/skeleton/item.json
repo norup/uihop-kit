@@ -1,0 +1,85 @@
+{
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "The shape of what is coming. Text lines take exactly the height of the real text, so nothing jumps.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "skeleton.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Skeleton, SkeletonGroup, SkeletonText } from \"@/components/ui/skeleton\"\n\nexport function BoatsLoading() {\n  return (\n    <SkeletonGroup label=\"Loading boats\">\n      <div className=\"flex items-center gap-3 p-4\">\n        <Skeleton className=\"size-10\" />\n        <div className=\"flex-1\">\n          <SkeletonText className=\"max-w-32 text-base\" />\n          <SkeletonText className=\"max-w-48 text-sm\" />\n        </div>\n      </div>\n    </SkeletonGroup>\n  )\n}\n",
+    "props": [
+      {
+        "name": "SkeletonGroup label",
+        "type": "string",
+        "description": "Read by screen readers once. Say what is loading."
+      },
+      {
+        "name": "SkeletonGroup slow",
+        "type": "ReactNode",
+        "description": "Shown on top of the shapes when loading takes long. null turns it off."
+      },
+      {
+        "name": "SkeletonGroup slowAfter",
+        "type": "number",
+        "description": "When it counts as long, in milliseconds. The default is 8000."
+      },
+      {
+        "name": "SkeletonText lines",
+        "type": "number",
+        "description": "How many lines. The last of several is shorter."
+      },
+      {
+        "name": "SkeletonText className",
+        "type": "string",
+        "description": "The text classes of the real text, such as text-sm leading-5. They set the height."
+      },
+      {
+        "name": "Skeleton className",
+        "type": "string",
+        "description": "The size and the corners of the real thing."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "A list or a panel whose shape you know before it loads."
+    ],
+    "whenNotToUse": [
+      "An action on a button. Use pending on Button.",
+      "A reload of something that is already on the screen. Keep the old content."
+    ],
+    "notes": [
+      "Use the same boxes, gaps and text classes as the real content. Then compare both heights in the browser.",
+      "Show as many rows as usually come, not a full screen.",
+      "Replace the group when loading fails. A skeleton must not stay forever.",
+      "The shapes appear after 200 milliseconds, but take their space at once."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Feedback",
+    "keywords": [
+      "loading",
+      "placeholder",
+      "shimmer",
+      "suspense"
+    ],
+    "states": [
+      "loading",
+      "slow"
+    ],
+    "checks": [
+      "Compare the height of the skeleton and of the loaded content. They are equal.",
+      "Load in less than 200 milliseconds. No shape is seen.",
+      "Turn on reduced motion. The shapes stay still."
+    ]
+  }
+}

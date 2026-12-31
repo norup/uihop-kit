@@ -1,0 +1,123 @@
+{
+  "name": "no-results",
+  "type": "registry:ui",
+  "title": "No results",
+  "description": "A search that found nothing. Offers the likely spelling first, then shows which filter to release.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@uihop/empty-state"
+  ],
+  "files": [
+    {
+      "path": "no-results.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "close-words.ts",
+      "type": "registry:lib"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { SearchNoResults } from \"@/components/ui/no-results\"\n\nexport function BoatsNotFound({ search, hall, names, setSearch, setHall }: { search: string; hall: string; names: string[]; setSearch: (text: string) => void; setHall: (hall: string) => void }) {\n  const conditions = [{ id: \"text\", label: `“${search}”` }, ...(hall ? [{ id: \"hall\", label: hall }] : [])]\n  return (\n    <SearchNoResults\n      search={search}\n      names={names}\n      onSearch={setSearch}\n      conditions={conditions}\n      onRemove={(id) => (id === \"text\" ? setSearch(\"\") : setHall(\"\"))}\n      onClear={() => { setSearch(\"\"); setHall(\"\") }}\n    />\n  )\n}\n",
+    "props": [
+      {
+        "name": "search",
+        "type": "string",
+        "description": "What the person typed."
+      },
+      {
+        "name": "names",
+        "type": "readonly string[]",
+        "description": "Names that exist and that the other filters still allow. Names one or two typing mistakes away are offered, three at most."
+      },
+      {
+        "name": "onSearch",
+        "type": "(name: string) => void",
+        "description": "Searches for the offered name."
+      },
+      {
+        "name": "conditions",
+        "type": "{ id, label, found? }[]",
+        "description": "The search text and every filter. found is the number of results when only this one is removed."
+      },
+      {
+        "name": "onRemove",
+        "type": "(id: string) => void",
+        "description": "Removes one condition from your search."
+      },
+      {
+        "name": "onClear",
+        "type": "() => void",
+        "description": "Removes all of them."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "Another way out, such as a button that adds what was searched for."
+      },
+      {
+        "name": "didYouMean",
+        "type": "string",
+        "description": "The words before the offered names."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ title, hint, without, remove, clear }>",
+        "description": "Replaces the other text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Goes through the offered names, then the conditions."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "Searches for the name, or releases the condition."
+      }
+    ],
+    "whenToUse": [
+      "A search field over names: people, boats, products."
+    ],
+    "whenNotToUse": [
+      "A list that never had anything in it. Use EmptyState from empty-state.",
+      "Filters without a search text. NoResults from empty-state is enough."
+    ],
+    "notes": [
+      "Move the focus to the search field in onSearch, and in onRemove when results come back. The pressed key is gone then.",
+      "The spelling check runs in the browser over names. For more than a few thousand names, find close names on the server and pass only those.",
+      "Pass only names that this person may see.",
+      "closeWords in @/lib/close-words has no React and can be used alone."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Feedback",
+    "keywords": [
+      "search",
+      "empty",
+      "spelling",
+      "typo",
+      "filter",
+      "did you mean"
+    ],
+    "states": [
+      "typing mistake",
+      "filters too narrow",
+      "typing mistake and filter",
+      "nothing close"
+    ],
+    "checks": [
+      "Search for a name with one wrong letter. The right name is offered with that letter underlined.",
+      "Add a filter that excludes every result and release it. The list comes back.",
+      "Search for a word that is not close to any name. Nothing is offered."
+    ]
+  }
+}

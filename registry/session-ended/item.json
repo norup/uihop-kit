@@ -1,0 +1,118 @@
+{
+  "name": "session-ended",
+  "type": "registry:ui",
+  "title": "Session ended",
+  "description": "Sign in again on top of the page, without losing what was typed. Shows the person their own last words.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button",
+    "@uihop/dialog",
+    "@uihop/field",
+    "@uihop/password-input"
+  ],
+  "files": [
+    {
+      "path": "session-ended.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { useState } from \"react\"\nimport { SessionEnded } from \"@/components/ui/session-ended\"\n\nexport function Notes({ account, save, signIn }: { account: string; save: (text: string) => Promise<{ signedOut: boolean }>; signIn: (password: string) => Promise<void> }) {\n  const [text, setText] = useState(\"\")\n  const [ended, setEnded] = useState(false)\n  const store = async () => setEnded((await save(text)).signedOut)\n  return (\n    <>\n      <textarea aria-label=\"Notes\" value={text} onChange={(event) => setText(event.target.value)} />\n      <button onClick={store}>Save</button>\n      <SessionEnded\n        open={ended}\n        onClose={() => setEnded(false)}\n        account={account}\n        kept={text ? { label: \"Notes\", text } : undefined}\n        onSignIn={async (password) => { await signIn(password); await store() }}\n      />\n    </>\n  )\n}\n",
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Open it when the server answers that the session has ended."
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "description": "The person put it away to read or copy something. Open it again at the next refused request."
+      },
+      {
+        "name": "account",
+        "type": "string",
+        "description": "The email or name they were signed in with."
+      },
+      {
+        "name": "kept",
+        "type": "{ label: string; text: string }",
+        "description": "What is not saved yet. Its last words are shown. Leave it out when nothing waits, or when the text is private."
+      },
+      {
+        "name": "provider",
+        "type": "string",
+        "description": "The name of an outside sign-in. It takes the place of the password field."
+      },
+      {
+        "name": "onSignIn",
+        "type": "(password: string) => Promise<unknown> | void",
+        "description": "Signs in again without leaving the page. Throw an Error with a readable message when it did not work."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "Another way in, such as a link for a forgotten password that opens in a new tab."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ title, kept, nothing, password, missing, signIn, signInWith, later, failed }>",
+        "description": "Replaces any text, for example to translate it."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Goes from the panel to the password, then to Sign in."
+      },
+      {
+        "keys": "Enter",
+        "action": "Signs in, when the focus is in the password field."
+      },
+      {
+        "keys": "Escape",
+        "action": "Puts the panel away. The page and its text stay."
+      }
+    ],
+    "whenToUse": [
+      "The server refuses a request because the session has ended, while a page with work is open."
+    ],
+    "whenNotToUse": [
+      "The first visit to a page. Use a sign-in page.",
+      "A person who may not see the page. Use permission-notice."
+    ],
+    "notes": [
+      "Never send the person to another page first. The text is kept only because this page stays open. If you must leave it, store a draft before.",
+      "After signing in, repeat the request that was refused, then set open to false.",
+      "Check that the same account signed in. If it is another one, do not save the old text into it. Reload the page.",
+      "With provider, open the sign-in window directly in onSignIn, before any await, or the browser blocks it.",
+      "If the person signed in again in another tab, set open to false.",
+      "The first focus is on the panel, not on the password field, because people may be typing when it opens. Do not change this."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Feedback",
+    "keywords": [
+      "session",
+      "expired",
+      "timeout",
+      "signed out",
+      "login",
+      "reauthenticate"
+    ],
+    "states": [
+      "password",
+      "outside sign-in",
+      "wrong password",
+      "signing in"
+    ],
+    "checks": [
+      "Type a text, let the session end, save, sign in again and confirm that the whole text is saved.",
+      "Keep typing while the panel opens. Nothing lands in the password field.",
+      "Use a wrong password. The panel stays, says so, and the text is still there."
+    ]
+  }
+}

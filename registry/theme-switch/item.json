@@ -1,0 +1,95 @@
+{
+  "name": "theme-switch",
+  "type": "registry:ui",
+  "title": "Theme switch",
+  "description": "Light, dark, or the same as the computer. No extra package, and the page never starts in the wrong theme.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "theme-switch.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "theme-script.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "// app/layout.tsx\nimport type { ReactNode } from \"react\"\nimport { ThemeScript } from \"@/components/ui/theme-script\"\nimport { ThemeSwitch } from \"@/components/ui/theme-switch\"\n\nexport default function Layout({ children }: { children: ReactNode }) {\n  return (\n    <html lang=\"en\" suppressHydrationWarning>\n      <body>\n        <ThemeScript />\n        <ThemeSwitch />\n        {children}\n      </body>\n    </html>\n  )\n}\n",
+    "props": [
+      {
+        "name": "ThemeScript nonce",
+        "type": "string",
+        "description": "For a page with a content security policy."
+      },
+      {
+        "name": "ThemeSwitch value",
+        "type": "\"light\" | \"dark\" | \"system\"",
+        "description": "Only when you keep the choice yourself. Then the switch does not touch the page."
+      },
+      {
+        "name": "ThemeSwitch onValueChange",
+        "type": "(theme) => void",
+        "description": "Called after a choice."
+      },
+      {
+        "name": "ThemeSwitch messages",
+        "type": "Partial<{ label, light, dark, system }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "ThemeSwitch className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow keys",
+        "action": "Choose the theme."
+      },
+      {
+        "keys": "Tab",
+        "action": "Goes to the chosen theme, then past the switch."
+      }
+    ],
+    "whenToUse": [
+      "An app whose colours are defined for light and for the class dark on <html>."
+    ],
+    "whenNotToUse": [
+      "An app with one theme."
+    ],
+    "notes": [
+      "Both parts are needed. Without ThemeScript in the root layout, a choice is stored but the page does not change.",
+      "ThemeScript must come before the content. Put suppressHydrationWarning on <html>, because the script changes its class before React starts.",
+      "The choice is stored in this browser under the name theme. Nothing is sent.",
+      "Do not add another theme package next to it."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Actions",
+    "keywords": [
+      "dark mode",
+      "light",
+      "appearance",
+      "color scheme"
+    ],
+    "states": [
+      "light",
+      "dark",
+      "system"
+    ],
+    "checks": [
+      "Choose dark and reload with a slow connection. No light page is seen.",
+      "Choose system and change the theme of the computer. The page follows.",
+      "Open two tabs and change one. The other follows."
+    ]
+  }
+}

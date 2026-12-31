@@ -1,0 +1,105 @@
+{
+  "name": "banner",
+  "type": "registry:ui",
+  "title": "Banner",
+  "description": "One important message about the whole page: a note, a problem, or maintenance with what is down, until when and where to look.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "banner.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Banner } from \"@/components/ui/banner\"\n\nexport function Maintenance() {\n  return (\n    <Banner kind=\"maintenance\" title=\"Payments are closed for maintenance\" until=\"Back at 14:30\" action={<a className=\"underline\" href=\"https://status.example.com\">Look at the status</a>}>\n      Bookings work as usual.\n    </Banner>\n  )\n}\n",
+    "props": [
+      {
+        "name": "kind",
+        "type": "\"note\" | \"problem\" | \"maintenance\"",
+        "description": "problem means broken now. maintenance means closed on purpose. The default is note."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "What it is about. For maintenance: what is down."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "What it means for the person, and what still works."
+      },
+      {
+        "name": "until",
+        "type": "ReactNode",
+        "description": "When it is over, as text in the person's own time."
+      },
+      {
+        "name": "action",
+        "type": "ReactNode",
+        "description": "Where to look or what to do: one link or button."
+      },
+      {
+        "name": "onDismiss",
+        "type": "() => void",
+        "description": "Shows a close button. Leave it out while something is down."
+      },
+      {
+        "name": "dismissLabel",
+        "type": "string",
+        "description": "Accessible name of the close button."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Goes to the action, then to the close button."
+      }
+    ],
+    "whenToUse": [
+      "Something that everyone on the page must know."
+    ],
+    "whenNotToUse": [
+      "The answer to an action. Use toast.",
+      "A lost connection. Use offline-bar.",
+      "Advertising."
+    ],
+    "notes": [
+      "Show one banner at a time. A problem comes before maintenance, maintenance before a note.",
+      "Render it in the root layout above the header, so the page does not jump later.",
+      "Remember a closed note by its id. A new note must appear again.",
+      "Format until in the time zone of the person. If only the server knows the time, add the zone.",
+      "When the time in until has passed, change the text. An old time destroys trust."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Feedback",
+    "keywords": [
+      "announcement",
+      "maintenance",
+      "downtime",
+      "alert",
+      "status"
+    ],
+    "states": [
+      "note",
+      "problem",
+      "maintenance"
+    ],
+    "checks": [
+      "Close a note and reload. It does not come back.",
+      "Open the maintenance banner at 320 pixels. What is down and until when are both visible."
+    ]
+  }
+}

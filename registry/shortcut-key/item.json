@@ -1,0 +1,63 @@
+{
+  "name": "shortcut-key",
+  "type": "registry:ui",
+  "title": "Shortcut key",
+  "description": "Shows a keyboard shortcut as it is printed on this computer: ⌘ on a Mac, Ctrl elsewhere.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "shortcut-key.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { ShortcutKey } from \"@/components/ui/shortcut-key\"\n\nexport function SearchHint() {\n  return <p>Search <ShortcutKey keys=\"mod+k\" /></p>\n}\n",
+    "props": [
+      {
+        "name": "keys",
+        "type": "string",
+        "description": "Keys with a plus between them: \"mod+k\", \"mod+shift+p\", \"esc\". mod is Command on a Mac and Ctrl elsewhere."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "Next to an action that has a shortcut, in a menu, a tooltip or a list of shortcuts."
+    ],
+    "whenNotToUse": [
+      "Text that is not a key. Use badge."
+    ],
+    "notes": [
+      "It only shows the keys. Listen for them yourself, with metaKey on a Mac and ctrlKey elsewhere.",
+      "The server cannot know the computer, so the keys are invisible until the page is ready. There is no mismatch between server and browser.",
+      "Words: mod, ctrl, alt, shift, enter, backspace, esc, tab, space, up, down, left, right. Everything else is shown in capitals. The plus key itself cannot be written.",
+      "On phones there is no keyboard. Hide it with pointer-coarse:hidden."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "kbd",
+      "keyboard",
+      "hotkey",
+      "command"
+    ],
+    "states": [
+      "Mac",
+      "Windows and Linux"
+    ],
+    "checks": [
+      "Open the page on a Mac and on Windows. Each shows its own keys, in its own order.",
+      "Reload with the console open. There is no hydration warning."
+    ]
+  }
+}

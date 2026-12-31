@@ -1,0 +1,109 @@
+{
+  "name": "limit-notice",
+  "type": "registry:ui",
+  "title": "Limit notice",
+  "description": "A limit is reached. Shows what stopped, what still works, and the ways on with their cost.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "limit-notice.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { LimitNotice } from \"@/components/ui/limit-notice\"\n\nexport function PlacesFull({ addPlaces }: { addPlaces: () => Promise<void> }) {\n  return (\n    <LimitNotice\n      title=\"All 8 boat places are used\"\n      description=\"Petrel was not added.\"\n      stopped={[\"New boats\"]}\n      works={[\"Bookings\", \"Jobs\", \"Invoices\"]}\n      options={[\n        { id: \"archive\", label: \"Archive a boat\", detail: \"Free, its history stays\", href: \"/boats\" },\n        { id: \"more\", label: \"Add 5 places\", detail: \"€9 more each month\", onChoose: addPlaces },\n      ]}\n    />\n  )\n}\n",
+    "props": [
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "What is full, with the number."
+      },
+      {
+        "name": "description",
+        "type": "ReactNode",
+        "description": "What happened to the last action, or when the limit starts again."
+      },
+      {
+        "name": "stopped",
+        "type": "readonly string[]",
+        "description": "What does not work now. Short names, each used once."
+      },
+      {
+        "name": "works",
+        "type": "readonly string[]",
+        "description": "What goes on as before. Short names, each used once."
+      },
+      {
+        "name": "options",
+        "type": "{ id, label, detail?, href?, onChoose? }[]",
+        "description": "The ways on, the one that helps most first. detail says the cost or the result."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "For example who can raise the limit, when this person cannot."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ stopped, works, failed }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Goes through the options."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "Chooses the option."
+      }
+    ],
+    "whenToUse": [
+      "An action was refused because a plan, a storage or a number of uses is full."
+    ],
+    "whenNotToUse": [
+      "The limit is near but not reached. Use usage-meter.",
+      "The person has no right to the action. Use permission-notice."
+    ],
+    "notes": [
+      "Only list things in works that you have checked on the server. The person will rely on it.",
+      "If there is a free way on, show it, and put it first when it solves the problem.",
+      "Say the full cost in detail before the click. Leave out options that this person may not choose.",
+      "Keep what the person typed, and repeat the refused action after the limit is raised.",
+      "Check the limit on the server. This notice protects nothing."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Feedback",
+    "keywords": [
+      "limit",
+      "quota",
+      "full",
+      "upgrade",
+      "plan",
+      "storage"
+    ],
+    "states": [
+      "options",
+      "person who cannot change the plan",
+      "waiting",
+      "action failed"
+    ],
+    "checks": [
+      "Reach the limit. The refused action, its text and the options are on the screen.",
+      "Make the paid option fail. The message says that nothing changed.",
+      "Open it as someone who cannot change the plan. No paid option is shown."
+    ]
+  }
+}
