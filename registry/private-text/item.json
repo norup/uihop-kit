@@ -1,0 +1,72 @@
+{
+  "name": "private-text",
+  "type": "registry:ui",
+  "title": "Private text",
+  "description": "Text in which personal data is covered. Each bar says what kind of thing is under it, so the sentence still makes sense.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "private-text.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { PrivateText } from \"@/components/ui/private-text\"\n\nexport function Message() {\n  return <PrivateText text={[\"Call \", { hidden: \"name\" }, \" at \", { hidden: \"phone\" }, \" before noon.\"]} />\n}\n",
+    "props": [
+      {
+        "name": "text",
+        "type": "string | (string | { hidden: PrivateKind })[]",
+        "description": "Plain text, or pieces of text with hidden parts between them. Kinds: name, email, phone, address, account, other."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ name, email, phone, address, account, other, hidden }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"span\">",
+        "description": "Everything else goes to the outer element."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "Logs, support messages or agent runs are read by people who may not see personal data."
+    ],
+    "whenNotToUse": [
+      "The person may see the value after a click. Send it only when they ask for it.",
+      "A password field. Use password-input."
+    ],
+    "notes": [
+      "Take the value out on your server. This component only shows that something is missing, and it cannot protect a value that you send.",
+      "Say near the text who may see the hidden parts.",
+      "It works in server components."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "privacy",
+      "redact",
+      "mask",
+      "personal data",
+      "GDPR",
+      "hidden",
+      "log"
+    ],
+    "states": [
+      "hidden",
+      "visible",
+      "translated"
+    ],
+    "checks": [
+      "Look at the data that your server sends and confirm that no hidden value is in it.",
+      "Turn on a screen reader and confirm that it says \"name hidden\"."
+    ]
+  }
+}
