@@ -8,8 +8,8 @@
   ],
   "registryDependencies": [
     "utils",
-    "@webkit/button",
-    "@webkit/popover"
+    "@uihop/button",
+    "@uihop/popover"
   ],
   "files": [
     {

@@ -9,8 +9,8 @@
   ],
   "registryDependencies": [
     "utils",
-    "@webkit/menu",
-    "@webkit/tooltip"
+    "@uihop/menu",
+    "@uihop/tooltip"
   ],
   "files": [
     {

@@ -3,7 +3,7 @@
   "type": "registry:ui",
   "title": "Load error",
   "description": "Stands where content would be when it did not load. Retries on request, and by itself when the connection returns.",
-  "registryDependencies": ["utils", "@webkit/button"],
+  "registryDependencies": ["utils", "@uihop/button"],
   "files": [{ "path": "load-error.tsx", "type": "registry:ui" }],
   "docs": {
     "usage": "\"use client\"\nimport { LoadError } from \"@/components/ui/load-error\"\n\nexport function OrdersError({ reload }: { reload: () => Promise<void> }) {\n  return (\n    <LoadError\n      title=\"Your orders did not load\"\n      description=\"You seem to be offline. Check your connection and try again.\"\n      onRetry={reload}\n    />\n  )\n}\n",

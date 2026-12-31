@@ -3,7 +3,7 @@
   "type": "registry:ui",
   "title": "Offline bar",
   "description": "Says what still works without a connection, shows each change that waits, and lets them go one by one when the connection returns.",
-  "registryDependencies": ["utils", "@webkit/button"],
+  "registryDependencies": ["utils", "@uihop/button"],
   "files": [
     { "path": "offline-bar.tsx", "type": "registry:ui" },
     { "path": "use-online.ts", "type": "registry:hook" }

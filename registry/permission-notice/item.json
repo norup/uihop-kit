@@ -4,7 +4,7 @@
   "title": "Permission notice",
   "description": "Why a page is closed for this person, who can open it, and a bell to ask each of them. A bell that was rung stays down.",
   "dependencies": ["lucide-react@1.96.0"],
-  "registryDependencies": ["utils", "@webkit/field", "@webkit/textarea"],
+  "registryDependencies": ["utils", "@uihop/field", "@uihop/textarea"],
   "files": [{ "path": "permission-notice.tsx", "type": "registry:ui" }],
   "docs": {
     "usage": "\"use client\"\nimport { PermissionNotice, type PermissionHelper } from \"@/components/ui/permission-notice\"\n\nexport function InvoicesClosed({ owners, ask }: { owners: PermissionHelper[]; ask: (id: string, reason: string) => Promise<void> }) {\n  return (\n    <PermissionNotice\n      title=\"Invoices are for the office\"\n      description=\"You can see bookings and jobs. An owner can add invoices.\"\n      helpers={owners}\n      onAsk={(helper, reason) => ask(helper.id, reason)}\n    >\n      <a href=\"/bookings\" className=\"underline underline-offset-4\">Back to bookings</a>\n    </PermissionNotice>\n  )\n}\n",

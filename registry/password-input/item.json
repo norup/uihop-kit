@@ -8,7 +8,7 @@
   ],
   "registryDependencies": [
     "utils",
-    "@webkit/input"
+    "@uihop/input"
   ],
   "files": [
     {

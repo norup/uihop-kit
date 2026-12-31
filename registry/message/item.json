@@ -8,8 +8,8 @@
   ],
   "registryDependencies": [
     "utils",
-    "@webkit/button",
-    "@webkit/textarea"
+    "@uihop/button",
+    "@uihop/textarea"
   ],
   "files": [
     {

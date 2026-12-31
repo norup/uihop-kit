@@ -9,7 +9,7 @@
   ],
   "registryDependencies": [
     "utils",
-    "@webkit/button"
+    "@uihop/button"
   ],
   "files": [
     {

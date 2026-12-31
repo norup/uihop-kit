@@ -4,7 +4,7 @@
   "title": "Conflict notice",
   "description": "Someone else saved a change first. Compares both versions word by word and lets the person choose for each field, or keep both texts.",
   "dependencies": ["lucide-react@1.96.0"],
-  "registryDependencies": ["utils", "@webkit/button"],
+  "registryDependencies": ["utils", "@uihop/button"],
   "files": [
     { "path": "conflict-notice.tsx", "type": "registry:ui" },
     { "path": "compare-words.ts", "type": "registry:lib" }

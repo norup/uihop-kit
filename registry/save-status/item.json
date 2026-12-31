@@ -4,7 +4,7 @@
   "title": "Save status",
   "description": "Tells if the text is safe: a key that is up while something is not saved and down when it is. Comes with a hook that saves while people type.",
   "dependencies": ["lucide-react@1.96.0"],
-  "registryDependencies": ["utils", "@webkit/button"],
+  "registryDependencies": ["utils", "@uihop/button"],
   "files": [
     { "path": "save-status.tsx", "type": "registry:ui" },
     { "path": "use-autosave.ts", "type": "registry:hook" },

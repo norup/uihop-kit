@@ -9,9 +9,9 @@
   ],
   "registryDependencies": [
     "utils",
-    "@webkit/button",
-    "@webkit/popover",
-    "@webkit/drawer"
+    "@uihop/button",
+    "@uihop/popover",
+    "@uihop/drawer"
   ],
   "files": [
     {

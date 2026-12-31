@@ -8,8 +8,8 @@
   ],
   "registryDependencies": [
     "utils",
-    "@webkit/button",
-    "@webkit/date-picker"
+    "@uihop/button",
+    "@uihop/date-picker"
   ],
   "files": [
     {

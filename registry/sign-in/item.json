@@ -3,7 +3,7 @@
   "type": "registry:block",
   "title": "Sign in",
   "description": "One form for new and returning people. They enter an email address, then a six-digit code. No password.",
-  "registryDependencies": ["utils", "@webkit/button", "@webkit/code-input", "@webkit/field", "@webkit/input"],
+  "registryDependencies": ["utils", "@uihop/button", "@uihop/code-input", "@uihop/field", "@uihop/input"],
   "files": [
     { "path": "sign-in.tsx", "type": "registry:component", "target": "components/sign-in/sign-in.tsx" },
     { "path": "demo-sign-in-api.ts", "type": "registry:component", "target": "components/sign-in/demo-sign-in-api.ts" }

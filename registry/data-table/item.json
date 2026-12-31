@@ -8,14 +8,14 @@
   ],
   "registryDependencies": [
     "utils",
-    "@webkit/button",
-    "@webkit/checkbox",
-    "@webkit/empty-state",
-    "@webkit/input",
-    "@webkit/load-error",
-    "@webkit/menu",
-    "@webkit/popover",
-    "@webkit/table"
+    "@uihop/button",
+    "@uihop/checkbox",
+    "@uihop/empty-state",
+    "@uihop/input",
+    "@uihop/load-error",
+    "@uihop/menu",
+    "@uihop/popover",
+    "@uihop/table"
   ],
   "files": [
     {
