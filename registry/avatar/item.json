@@ -1,0 +1,88 @@
+{
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "One person or one company. Initials stand in for a picture that is loading, missing or broken.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@uihop/avatar-group"
+  ],
+  "files": [
+    {
+      "path": "avatar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Avatar } from \"@/components/ui/avatar\"\n\nexport function Owner() {\n  return (\n    <p className=\"flex items-center gap-3\">\n      <Avatar name=\"Halden Yard AS\" kind=\"company\" aria-hidden />\n      Halden Yard AS\n    </p>\n  )\n}\n",
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Required. The full name, or an email address. Gives the initials, the tone and the accessible name."
+      },
+      {
+        "name": "kind",
+        "type": "\"person\" | \"company\"",
+        "default": "\"person\"",
+        "description": "A person is round. A company is square and shows its whole logo on white."
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "description": "Address of the picture. Initials show until it has loaded, or if it fails."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "default": "\"md\"",
+        "description": "24, 32 or 40px."
+      },
+      {
+        "name": "invited",
+        "type": "boolean",
+        "default": "false",
+        "description": "Someone who has not joined yet: a dashed ring, and \", invited\" in the accessible name of a person."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "Beside the name of a person or a company, in a list, a heading or a menu."
+    ],
+    "whenNotToUse": [
+      "Several people in a small space. Use AvatarGroup from avatar-group.",
+      "A large photo. Use image."
+    ],
+    "notes": [
+      "It builds on the Avatar of avatar-group and looks the same for a person. Use this one when companies appear too.",
+      "Next to a visible name, pass aria-hidden, so that the name is not read twice.",
+      "For a deleted account, pass a name such as \"Former member\", never an empty text.",
+      "It works in server components."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "person",
+      "company",
+      "logo",
+      "initials",
+      "profile",
+      "picture"
+    ],
+    "states": [
+      "picture",
+      "initials",
+      "broken picture",
+      "company",
+      "invited"
+    ],
+    "checks": [
+      "Break a picture address and confirm that the initials appear.",
+      "Give it a wide logo and confirm that nothing is cut off."
+    ]
+  }
+}

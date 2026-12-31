@@ -1,0 +1,116 @@
+{
+  "name": "list",
+  "type": "registry:ui",
+  "title": "List",
+  "description": "Rows with a title, a detail and actions. The whole row opens, and the other actions wait in one menu that a thumb can hit.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button",
+    "@uihop/menu"
+  ],
+  "files": [
+    {
+      "path": "list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\n\nimport { List, ListItem } from \"@/components/ui/list\"\n\nexport function Boats({ archive }: { archive: (id: string) => Promise<void> }) {\n  return (\n    <List aria-label=\"Boats\">\n      <ListItem\n        title={<a href=\"/boats/kestrel\">Kestrel</a>}\n        detail=\"Hall B, place 4\"\n        actions={[{ label: \"Archive\", onSelect: () => archive(\"kestrel\") }]}\n      />\n    </List>\n  )\n}\n",
+    "props": [
+      {
+        "name": "List: ...props",
+        "type": "ComponentProps<\"ul\">",
+        "description": "Give it an aria-label or aria-labelledby."
+      },
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "Required. A link or button in here opens the thing from anywhere on the row."
+      },
+      {
+        "name": "detail",
+        "type": "ReactNode",
+        "description": "A quieter line under the title."
+      },
+      {
+        "name": "start",
+        "type": "ReactNode",
+        "description": "A picture or an avatar."
+      },
+      {
+        "name": "end",
+        "type": "ReactNode",
+        "description": "A status, an amount or one button. It moves under the text when there is no room."
+      },
+      {
+        "name": "actions",
+        "type": "{ label, onSelect, destructive?, disabledReason? }[]",
+        "description": "The menu. A promise from onSelect shows that the row is working, and a thrown Error shows its message in the row."
+      },
+      {
+        "name": "actionsLabel",
+        "type": "string",
+        "default": "\"Actions for\"",
+        "description": "The name of the menu button. The title is read after it."
+      },
+      {
+        "name": "failedText",
+        "type": "string",
+        "description": "For an action that failed without its own message."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Move between the title link, buttons and the menu."
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Open the thing or the menu."
+      },
+      {
+        "keys": "Up, Down",
+        "action": "Move in the menu."
+      }
+    ],
+    "whenToUse": [
+      "Things that people look through, open and act on, also on a phone."
+    ],
+    "whenNotToUse": [
+      "Comparing several columns. Use table or data-table.",
+      "Names and values of one thing. Use details-list."
+    ],
+    "notes": [
+      "Put your router link in title. Do not wrap the row in a link.",
+      "An action that cannot be undone needs alert-dialog, or undo-bar after it.",
+      "When an action removes the row, move the focus to the list heading.",
+      "For no rows, show empty-state in place of the list."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "rows",
+      "items",
+      "mobile",
+      "actions",
+      "menu"
+    ],
+    "states": [
+      "plain",
+      "opens",
+      "action pending",
+      "action failed",
+      "long text"
+    ],
+    "checks": [
+      "At 320px, open a row and its menu with a thumb. Nothing is cut off.",
+      "Make an action fail. The message is in that row and the row is unchanged."
+    ]
+  }
+}

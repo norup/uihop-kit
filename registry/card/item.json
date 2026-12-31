@@ -1,0 +1,100 @@
+{
+  "name": "card",
+  "type": "registry:ui",
+  "title": "Card",
+  "description": "One thing that people can recognise, open or act on. The whole card opens it, and its buttons still work.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Card } from \"@/components/ui/card\"\n\nexport function BoatCard() {\n  return (\n    <Card title={<a href=\"/boats/kestrel\">Kestrel</a>} detail=\"Hall B, place 4\">\n      Launch on 14 March\n    </Card>\n  )\n}\n",
+    "props": [
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "Required. The name of the thing. A link or button in here covers the whole card."
+      },
+      {
+        "name": "detail",
+        "type": "ReactNode",
+        "description": "One line that tells it apart from the others."
+      },
+      {
+        "name": "end",
+        "type": "ReactNode",
+        "description": "A status or a number at the end of the title row."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "What a person needs to decide."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "description": "Buttons for this thing."
+      },
+      {
+        "name": "level",
+        "type": "2 | 3 | 4",
+        "default": "3",
+        "description": "Level of the heading."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Reach the title link, then the buttons."
+      },
+      {
+        "keys": "Enter",
+        "action": "Open."
+      }
+    ],
+    "whenToUse": [
+      "A few things that people compare side by side."
+    ],
+    "whenNotToUse": [
+      "More than about ten things. Use list or table.",
+      "A border around a part of a page. Use a heading and space.",
+      "Inside another card."
+    ],
+    "notes": [
+      "Put your router link in title. Do not wrap the card in a link: buttons inside a link do not work.",
+      "Links in children lie under the link of the card. Put them in actions.",
+      "It works in server components."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "tile",
+      "panel",
+      "object",
+      "item"
+    ],
+    "states": [
+      "plain",
+      "opens",
+      "with actions"
+    ],
+    "checks": [
+      "Click an empty part of a card with a link. It opens. A button in it does only its own job.",
+      "Tab to the title. The whole card shows the focus."
+    ]
+  }
+}

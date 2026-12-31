@@ -1,0 +1,98 @@
+{
+  "name": "picture",
+  "type": "registry:ui",
+  "title": "Picture",
+  "description": "A picture in a frame that has its final size from the start. A missing one says what it shows and can be tried again.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button"
+  ],
+  "files": [
+    {
+      "path": "picture.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Picture } from \"@/components/ui/picture\"\n\nexport function Hull() {\n  return <Picture src=\"/kestrel.jpg\" alt=\"Kestrel on land, seen from the port side\" width={1200} height={800} />\n}\n",
+    "props": [
+      {
+        "name": "src",
+        "type": "string | null",
+        "description": "Without an address, the frame says that there is no picture yet."
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "description": "Required. What the picture shows. People read it when the picture is missing. Use \"\" only for decoration."
+      },
+      {
+        "name": "width, height",
+        "type": "number",
+        "description": "Required. The size of the file in pixels. They give the frame its shape."
+      },
+      {
+        "name": "caption",
+        "type": "ReactNode",
+        "description": "A line under the picture."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => void",
+        "description": "Runs with Try again. Get a fresh address here when signed links get too old."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ none, failed, retry }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"img\">",
+        "description": "Such as loading=\"lazy\". className goes to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Enter, Space",
+        "action": "On Try again, load the picture again."
+      }
+    ],
+    "whenToUse": [
+      "Photos from people or from storage, which can be slow, missing or out of date."
+    ],
+    "whenNotToUse": [
+      "A person or a logo. Use avatar.",
+      "Very small pictures. The text needs about 200px."
+    ],
+    "notes": [
+      "It fills the width of its place. Set the width with className.",
+      "It is a plain img element and does not make smaller files. In Next.js, use next/image for your own fixed pictures, and do not import both under the same name.",
+      "When the shape of the frame and the file differ, the picture is cut at the edges."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "picture",
+      "photo",
+      "placeholder",
+      "loading",
+      "broken",
+      "figure"
+    ],
+    "states": [
+      "loading",
+      "loaded",
+      "failed",
+      "no picture"
+    ],
+    "checks": [
+      "Slow the network down. The text below does not move when the picture arrives.",
+      "Break the address. The description and Try again appear."
+    ]
+  }
+}

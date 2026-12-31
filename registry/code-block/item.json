@@ -1,0 +1,90 @@
+{
+  "name": "code-block",
+  "type": "registry:ui",
+  "title": "Code block",
+  "description": "Code to read and take, with a copy button and marked lines. No highlighting library.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@uihop/copy-button"
+  ],
+  "files": [
+    {
+      "path": "code-block.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { CodeBlock } from \"@/components/ui/code-block\"\n\nexport function Install() {\n  return <CodeBlock title=\"Terminal\" code=\"npm install\" />\n}\n",
+    "props": [
+      {
+        "name": "code",
+        "type": "string",
+        "description": "Required. Plain text, shown and copied exactly as it is."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Required. The file name, or where to run it."
+      },
+      {
+        "name": "marked",
+        "type": "number[]",
+        "description": "The lines to look at, counted from 1."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ copy, marked }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Reach the copy button, then the code."
+      },
+      {
+        "keys": "Left, Right",
+        "action": "Move long lines when the code has the focus."
+      }
+    ],
+    "whenToUse": [
+      "Setup steps, a snippet or an answer from an API."
+    ],
+    "whenNotToUse": [
+      "A change with old and new lines. Use diff-view.",
+      "One short word inside a sentence. Use the code element."
+    ],
+    "notes": [
+      "It has no colours for syntax. Mark the one to three lines that the reader must change.",
+      "Never put real keys in the code. Show a placeholder.",
+      "It works in server components."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "code",
+      "snippet",
+      "terminal",
+      "command",
+      "pre"
+    ],
+    "states": [
+      "plain",
+      "marked lines",
+      "long lines"
+    ],
+    "checks": [
+      "Press Copy and paste. Marked lines and empty lines are the same as in the source.",
+      "At 320px, long lines move inside the block and the page does not."
+    ]
+  }
+}

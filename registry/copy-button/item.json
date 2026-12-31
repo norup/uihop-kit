@@ -1,0 +1,97 @@
+{
+  "name": "copy-button",
+  "type": "registry:ui",
+  "title": "Copy button",
+  "description": "Copies and says so. When the browser refuses, it opens the text already selected, so nobody is stuck.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button",
+    "@uihop/popover"
+  ],
+  "files": [
+    {
+      "path": "copy-button.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { CopyButton } from \"@/components/ui/copy-button\"\n\nexport function BookingLink() {\n  return <CopyButton value=\"https://yard.example.com/book\" label=\"Copy link\" />\n}\n",
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Required. The exact text that is copied."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "default": "\"Copy\"",
+        "description": "Say what is copied when several are near each other, such as \"Copy IBAN\"."
+      },
+      {
+        "name": "iconOnly",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows only the icon. The label is still read aloud."
+      },
+      {
+        "name": "variant, size, ...props",
+        "type": "ButtonProps",
+        "description": "The same as on button. Secondary and small, or ghost with iconOnly."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ copied, refused, byHand }>",
+        "description": "Replaces any text, for example to translate it."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Enter, Space",
+        "action": "Copy."
+      },
+      {
+        "keys": "Ctrl+C, Cmd+C",
+        "action": "In the panel after a refusal, copy the selected text. The panel closes."
+      },
+      {
+        "keys": "Escape",
+        "action": "Close the panel."
+      }
+    ],
+    "whenToUse": [
+      "Text that people paste somewhere else, such as a link, an account number or a command."
+    ],
+    "whenNotToUse": [
+      "A secret that you show once. Ask people to confirm that they saved it."
+    ],
+    "notes": [
+      "Browsers refuse on pages without https, in some frames and by company rules. The panel handles all of these, so do not add an error toast.",
+      "It must run after a click. Do not copy in an effect."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Actions",
+    "keywords": [
+      "clipboard",
+      "copy",
+      "paste",
+      "link",
+      "share"
+    ],
+    "states": [
+      "ready",
+      "copied",
+      "refused"
+    ],
+    "checks": [
+      "Press it and paste into a field. The text is exactly the same.",
+      "Block the clipboard for the site and press it. A panel opens with the text selected, and Ctrl+C or Cmd+C copies it."
+    ]
+  }
+}

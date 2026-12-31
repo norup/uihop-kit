@@ -1,0 +1,94 @@
+{
+  "name": "tag",
+  "type": "registry:ui",
+  "title": "Tag",
+  "description": "A word that people gave to a thing. Plain, removable, or a key that filters.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "tag.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\n\nimport { useState } from \"react\"\nimport { Tag } from \"@/components/ui/tag\"\n\nexport function WoodenOnly() {\n  const [wooden, setWooden] = useState(false)\n  return <Tag label=\"Wooden\" pressed={wooden} onPressedChange={setWooden} />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Required. The word itself."
+      },
+      {
+        "name": "onRemove",
+        "type": "() => void",
+        "description": "Shows a remove button."
+      },
+      {
+        "name": "removeLabel",
+        "type": "(label: string) => string",
+        "default": "\"Remove …\"",
+        "description": "The name of that button."
+      },
+      {
+        "name": "pressed, onPressedChange",
+        "type": "boolean, (pressed: boolean) => void",
+        "description": "Makes the tag a filter. A pressed one stays down. Not together with onRemove."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Move between tags that do something."
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Press the filter, or remove the tag. The focus moves to the next tag."
+      }
+    ],
+    "whenToUse": [
+      "Words that people choose themselves, such as \"Wooden\" or \"Regular customer\".",
+      "Filtering a list by those words."
+    ],
+    "whenNotToUse": [
+      "A state that the system decides, such as Paid or Failed. Use badge, which adds a shape to the word.",
+      "Typing new tags in a form. Use tag-input.",
+      "One choice of a few. Use radio-group or tabs."
+    ],
+    "notes": [
+      "Put several in a ul, or in a div with role=\"group\" and a name. Removing then moves the focus to a neighbour.",
+      "After the last tag is removed, move the focus yourself."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "chip",
+      "label",
+      "filter",
+      "category",
+      "keyword"
+    ],
+    "states": [
+      "plain",
+      "removable",
+      "filter",
+      "pressed"
+    ],
+    "checks": [
+      "Remove a tag with the keyboard. The focus is on the next one.",
+      "Press a filter. A screen reader says that it is pressed."
+    ]
+  }
+}

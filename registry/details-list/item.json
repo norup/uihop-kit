@@ -1,0 +1,82 @@
+{
+  "name": "details-list",
+  "type": "registry:ui",
+  "title": "Details list",
+  "description": "Names and values of one thing, with a copy button where people need it. Missing values say so.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@uihop/copy-button"
+  ],
+  "files": [
+    {
+      "path": "details-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { DetailsList } from \"@/components/ui/details-list\"\n\nexport function BoatDetails() {\n  return (\n    <DetailsList\n      items={[\n        { name: \"Length\", value: \"11.4 m\" },\n        { name: \"IBAN\", value: \"NO93 8601 1117 947\", copy: \"NO9386011117947\" },\n        { name: \"Insurance\" },\n      ]}\n    />\n  )\n}\n",
+    "props": [
+      {
+        "name": "items",
+        "type": "{ name, value?, copy? }[]",
+        "description": "Required. Names must differ. An empty value shows the text of empty. copy is the exact text to copy and adds the button."
+      },
+      {
+        "name": "empty",
+        "type": "string",
+        "default": "\"Not set\"",
+        "description": "Stands where a value is missing."
+      },
+      {
+        "name": "copyLabel",
+        "type": "(name: string) => string",
+        "default": "\"Copy …\"",
+        "description": "The name of a copy button."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Move between copy buttons and links in values."
+      }
+    ],
+    "whenToUse": [
+      "Facts about one boat, order or account that people look up."
+    ],
+    "whenNotToUse": [
+      "Many things with the same fields. Use table.",
+      "Values that people edit. Use field."
+    ],
+    "notes": [
+      "Zero and false-like words are values. Only undefined, null and an empty text count as missing.",
+      "Give copy only to values that people paste elsewhere. A button on every row hides the useful ones."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "description list",
+      "key value",
+      "properties",
+      "facts",
+      "summary"
+    ],
+    "states": [
+      "values",
+      "missing value",
+      "copy"
+    ],
+    "checks": [
+      "Make the list narrow. Values move under their names and nothing is cut off.",
+      "Copy a value that is shown with spaces and check what you paste."
+    ]
+  }
+}

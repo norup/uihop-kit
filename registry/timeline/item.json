@@ -1,0 +1,97 @@
+{
+  "name": "timeline",
+  "type": "registry:ui",
+  "title": "Timeline",
+  "description": "What happened, when and by whom, grouped by day. Quiet times show as a break in the line, and a mark shows where you stopped reading.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@uihop/avatar-group"
+  ],
+  "files": [
+    {
+      "path": "timeline.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Timeline } from \"@/components/ui/timeline\"\n\nexport function History() {\n  return (\n    <Timeline\n      timeZone=\"Europe/Oslo\"\n      events={[\n        { id: \"2\", at: \"2027-01-14T13:05:00Z\", what: \"Moved Kestrel to hall B\", who: { name: \"Tom Okafor\" } },\n        { id: \"1\", at: \"2027-01-02T08:00:00Z\", what: \"Reminder sent\" },\n      ]}\n    />\n  )\n}\n",
+    "props": [
+      {
+        "name": "events",
+        "type": "{ id, at, what, who?, detail? }[]",
+        "description": "Required, in any order. at is a Date or text with its offset. what starts with the verb. Leave out who when no person did it."
+      },
+      {
+        "name": "timeZone",
+        "type": "string",
+        "description": "Required. Decides where one day ends, such as \"Europe/Oslo\"."
+      },
+      {
+        "name": "now",
+        "type": "string | Date",
+        "description": "The current time, for Today and Yesterday. Without it, only dates are shown."
+      },
+      {
+        "name": "seenAt",
+        "type": "string | Date",
+        "description": "The last visit of this person. A line separates what is new since then."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For dates and times."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ today, yesterday, gap, seen, empty }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "The history of one thing, such as a boat, an order or a customer.",
+      "An activity feed: pass seenAt to show what is new."
+    ],
+    "whenNotToUse": [
+      "Steps that are still to come. Use stepper.",
+      "A log with filters and hundreds of rows. Use data-table."
+    ],
+    "notes": [
+      "Take now on the server and pass it down. A time that is read while rendering in the browser can differ from the server.",
+      "Never write text without an offset, such as \"2027-01-14 14:05\". Server and browser read it differently.",
+      "For older events, put your own button under it and add to events. Days join by themselves.",
+      "Do not leave out events without a word. The break in the line says how long nothing happened between two shown days.",
+      "It works in server components."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "activity",
+      "feed",
+      "history",
+      "log",
+      "events",
+      "audit"
+    ],
+    "states": [
+      "history",
+      "new since last visit",
+      "quiet time",
+      "empty"
+    ],
+    "checks": [
+      "Pass an event just before midnight in your time zone. It is under the right day.",
+      "Pass seenAt between two events. The line is between them."
+    ]
+  }
+}

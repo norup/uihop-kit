@@ -1,0 +1,113 @@
+{
+  "name": "stat",
+  "type": "registry:ui",
+  "title": "Stat",
+  "description": "One number, its change and what the change means in words. Two bars show then and now at their true size.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "stat.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Stat } from \"@/components/ui/stat\"\n\nexport function Unpaid() {\n  return (\n    <Stat\n      label=\"Unpaid bills\"\n      value={4310}\n      previous={3070}\n      before=\"in November\"\n      goodWhen=\"down\"\n      format={{ style: \"currency\", currency: \"EUR\", maximumFractionDigits: 0 }}\n    >\n      Two are more than 30 days late.\n    </Stat>\n  )\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Required. What is counted, and for which time."
+      },
+      {
+        "name": "value",
+        "type": "number | null",
+        "description": "Required. null when nobody knows. Zero is a number."
+      },
+      {
+        "name": "previous",
+        "type": "number | null",
+        "description": "The same thing earlier. null when there was no earlier time. Leave it out to show no change."
+      },
+      {
+        "name": "before",
+        "type": "string",
+        "default": "\"before\"",
+        "description": "When that was, so that it fits after \"Up 6 from 32\": \"in November\"."
+      },
+      {
+        "name": "goodWhen",
+        "type": "\"up\" | \"down\"",
+        "description": "Which direction is good news. Adds the word Better or Worse. Leave it out when neither is."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "Currency, unit, percent or decimals. For percent, pass 0.43 for 43%."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "Why it changed, or what to do about it."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ better, worse, up, down, same, points, first, unknown }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "A number that somebody acts on, at the top of a page or a report."
+    ],
+    "whenNotToUse": [
+      "How much of a limit is used. Use usage-meter.",
+      "A number that nobody would act on. Leave it out."
+    ],
+    "notes": [
+      "Compare equal lengths of time. On 12 December, compare with 1 to 12 November and write before=\"by 12 November\".",
+      "Always set goodWhen for money, waiting time and errors. More is not always better.",
+      "A change of a percentage is written in points, because from 40% to 43% is not 3%.",
+      "Do not use notation: \"compact\". The change is calculated from rounded numbers.",
+      "It works in server components."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "metric",
+      "KPI",
+      "number",
+      "trend",
+      "change",
+      "dashboard"
+    ],
+    "states": [
+      "better",
+      "worse",
+      "same",
+      "no earlier number",
+      "not known",
+      "below zero"
+    ],
+    "checks": [
+      "Look at it in greyscale. You can still tell better from worse.",
+      "Pass two numbers that round to the same text. It says Same, not Up 0."
+    ]
+  }
+}
