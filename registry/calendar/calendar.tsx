@@ -96,7 +96,7 @@ export function Calendar({ events, onChoose, onRangeChange, loading = false, def
               type="button"
               aria-pressed={view === one}
               onClick={() => setView(one)}
-              className="h-8 rounded-md px-3 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-[0_0_0_1px_var(--input)]"
+              className="h-8 rounded-md px-3 text-sm font-medium text-foreground/75 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-[0_0_0_1px_var(--input)]"
             >
               {t[one]}
             </button>
