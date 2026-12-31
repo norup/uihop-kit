@@ -1,0 +1,96 @@
+{
+  "name": "carousel",
+  "title": "Carousel",
+  "type": "registry:ui",
+  "description": "A row of slides that people swipe. The next slide looks in, so everybody sees that there is more.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "carousel.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Carousel } from \"@/components/ui/carousel\"\n\nexport function Photos({ photos }) {\n  return (\n    <Carousel label=\"Photos of Kestrel\">\n      {photos.map((photo) => <img key={photo.src} src={photo.src} alt={photo.alt} width={1200} height={800} className=\"rounded-xl\" />)}\n    </Carousel>\n  )\n}",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Says what is inside, such as \"Photos of Kestrel\"."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "One child is one slide."
+      },
+      {
+        "name": "slideClassName",
+        "type": "string",
+        "description": "Width of a slide. The default is basis-[86%]. Use for example basis-56 to show several. Leave a part of the next slide in view."
+      },
+      {
+        "name": "messages",
+        "type": "object",
+        "description": "Replace any built-in text, for example to translate it."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow left, Arrow right on the row",
+        "action": "Scroll to the next or previous slide. The browser does this."
+      },
+      {
+        "keys": "Enter or Space on a button",
+        "action": "Go on by as many slides as are in view."
+      },
+      {
+        "keys": "Tab",
+        "action": "Reach links and buttons inside the slides."
+      }
+    ],
+    "whenToUse": [
+      "Photos of one thing, or a few cards of the same kind on a small screen."
+    ],
+    "whenNotToUse": [
+      "Important content that people must not miss. Show it on the page.",
+      "Comparing things side by side. Use a grid or a table."
+    ],
+    "notes": [
+      "It never moves on its own. Do not add a timer.",
+      "One slide fills the width and has no buttons. The buttons also go away when all slides fit.",
+      "It follows dir=\"rtl\" of the page.",
+      "Give pictures a width and a height, so the row does not jump while they load."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "slider",
+      "gallery",
+      "slides",
+      "swipe",
+      "photos",
+      "scroll snap"
+    ],
+    "states": [
+      "first slide",
+      "last slide",
+      "several in view",
+      "one slide",
+      "right to left"
+    ],
+    "checks": [
+      "Press Next until the end. The button stays down and keeps the focus.",
+      "Swipe on a phone. The slide stops at its edge and the count follows.",
+      "Set dir=\"rtl\". The first slide is on the right and Next goes left.",
+      "Give it one child. There are no buttons."
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "name": "product-tour",
+  "title": "Product tour",
+  "type": "registry:ui",
+  "description": "A short tour that points at the real page, one sentence at a time. People can go on working or leave at any moment.",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button"
+  ],
+  "files": [
+    {
+      "path": "product-tour.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { useState } from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { ProductTour } from \"@/components/ui/product-tour\"\n\nconst steps = [\n  { target: \"#new-booking\", text: \"Start a booking here.\" },\n  { target: \"#berths\", text: \"Free berths are at the top of this list.\" },\n]\n\nexport function Help() {\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <Button variant=\"secondary\" onClick={() => setOpen(true)}>Show me around</Button>\n      <ProductTour steps={steps} open={open} onOpenChange={setOpen} />\n    </>\n  )\n}",
+    "props": [
+      {
+        "name": "steps",
+        "type": "{ target: string; text: string }[]",
+        "description": "A CSS selector and one sentence for each step. Keep it to five or fewer."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Shows the tour from its first step."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean, finished: boolean) => void",
+        "description": "Called when the tour ends. finished is true after the last step, and false when the person left earlier."
+      },
+      {
+        "name": "messages",
+        "type": "object",
+        "description": "Replace any built-in text, for example to translate it."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Enter or Space",
+        "action": "Next step, or Done on the last one."
+      },
+      {
+        "keys": "Tab",
+        "action": "Reach Back and Leave tour, and then the page."
+      },
+      {
+        "keys": "Escape",
+        "action": "Leave the tour. The focus returns to where it was."
+      }
+    ],
+    "whenToUse": [
+      "A few places on a new page that people do not find by themselves."
+    ],
+    "whenNotToUse": [
+      "Explaining every button. Make the page clearer first.",
+      "Something people must read or accept. Use a dialog."
+    ],
+    "notes": [
+      "Let people start the tour themselves, or show it once. Save in onOpenChange that it was seen, also when it was left early.",
+      "A step whose element is missing or hidden is left out, and the count follows. If no element is found, onOpenChange(false, false) is called at once.",
+      "The page is not covered or locked, so people can use the part that the tour points at.",
+      "Use ids for the targets. Class names change."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Overlays",
+    "keywords": [
+      "onboarding",
+      "walkthrough",
+      "guide",
+      "coach marks",
+      "tooltip",
+      "popover"
+    ],
+    "states": [
+      "closed",
+      "first step",
+      "last step",
+      "missing element"
+    ],
+    "checks": [
+      "Start the tour, press Next to the end and press Done. The focus is back on the button that opened it.",
+      "Press Escape in the middle. The tour closes and the outline is gone.",
+      "Remove one target from the page. The tour skips it and the count is right.",
+      "On a phone, scroll and press a button on the page while the tour is open. Both work."
+    ]
+  }
+}

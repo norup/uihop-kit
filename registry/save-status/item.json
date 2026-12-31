@@ -7,7 +7,7 @@
   "registryDependencies": ["utils", "@uihop/button"],
   "files": [
     { "path": "save-status.tsx", "type": "registry:ui" },
-    { "path": "use-autosave.ts", "type": "registry:hook" },
+    { "path": "use-autosave.ts", "type": "registry:hook", "target": "hooks/use-autosave.ts" },
     { "path": "autosave.ts", "type": "registry:lib", "target": "lib/autosave.ts" }
   ],
   "docs": {

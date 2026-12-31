@@ -1,0 +1,111 @@
+{
+  "name": "autocomplete",
+  "title": "Autocomplete",
+  "type": "registry:ui",
+  "description": "A text field that suggests while people type and accepts anything they write. Old answers never replace newer ones, and a failed search never blocks the form.",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "@uihop/input"
+  ],
+  "files": [
+    {
+      "path": "autocomplete.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "text-match.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { useState } from \"react\"\nimport { Autocomplete } from \"@/components/ui/autocomplete\"\nimport { Field } from \"@/components/ui/field\"\n\nexport function HomePort() {\n  const [port, setPort] = useState(\"\")\n  return (\n    <Field label=\"Home port\">\n      <Autocomplete name=\"port\" value={port} onValueChange={setPort} suggestions={[\"Bergen\", \"Göteborg\", \"Halden\"]} />\n    </Field>\n  )\n}\n",
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "description": "The text in the field."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(text: string) => void",
+        "description": "Called for typing and for a chosen suggestion."
+      },
+      {
+        "name": "suggestions",
+        "type": "string[] | ((text: string, signal: AbortSignal) => Promise<string[]>)",
+        "description": "A list to look in, or a function that asks your server. The first eight are shown."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ loading: string; empty: string; failed: string; found: (count: number) => string }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "name, placeholder, required, disabled, start, end",
+        "type": "InputProps",
+        "description": "Everything else goes to Input."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Down and Up",
+        "action": "Move through the suggestions."
+      },
+      {
+        "keys": "Enter",
+        "action": "Use the highlighted suggestion. With none highlighted, submit the form with the typed text."
+      },
+      {
+        "keys": "Escape",
+        "action": "Close the list and keep the text."
+      },
+      {
+        "keys": "Tab",
+        "action": "Keep the text and go to the next field."
+      }
+    ],
+    "whenToUse": [
+      "Any text is a valid answer, and suggestions only save typing: a town, a job title, an engine model."
+    ],
+    "whenNotToUse": [
+      "The answer must be one from a list, or you need its id. Use combobox: it keeps a choice, this keeps text.",
+      "Several entries. Use tag-input or multi-select.",
+      "Search with results on the page. Use search-input."
+    ],
+    "notes": [
+      "The value is plain text. Do not look up a record by it, and do not refuse text that is not in the suggestions.",
+      "The function is called 150ms after the last key. Waiting for a pause and ignoring old answers are already done, so do not add your own.",
+      "Throw an error when the request fails. The field then says so and stays usable, and the next key tries again.",
+      "Your own list is searched without case or accents. Rows from a function are shown as they come, so the server decides what fits and in which order.",
+      "Put it inside Field, or give it an aria-label."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "autocomplete",
+      "typeahead",
+      "suggest",
+      "free text",
+      "input",
+      "search",
+      "async"
+    ],
+    "states": [
+      "server suggestions",
+      "own list",
+      "slow",
+      "failed",
+      "Arabic"
+    ],
+    "checks": [
+      "Make the answer for \"h\" slower than the one for \"ha\", type \"ha\", and confirm that the list never goes back.",
+      "Type text without a suggestion, press Enter, and confirm that the form gets exactly that text.",
+      "Make the function throw and confirm that the field can still be used."
+    ]
+  }
+}

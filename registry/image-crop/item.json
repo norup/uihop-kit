@@ -1,0 +1,97 @@
+{
+  "name": "image-crop",
+  "title": "Image crop",
+  "type": "registry:ui",
+  "description": "Choose the part of a photo for a profile picture: move, zoom and rotate. Gives you a square JPEG.",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button"
+  ],
+  "files": [
+    {
+      "path": "image-crop.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { ImageCrop } from \"@/components/ui/image-crop\"\n\nexport function ProfilePhoto({ upload }) {\n  return (\n    <ImageCrop\n      onSave={async (photo) => {\n        const form = new FormData()\n        form.append(\"photo\", photo, \"photo.jpg\")\n        await upload(form)\n      }}\n    />\n  )\n}",
+    "props": [
+      {
+        "name": "onSave",
+        "type": "(photo: Blob) => Promise<unknown> | void",
+        "description": "Gets the square JPEG. The button waits for the promise. Throw an Error to show its message; the photo and its position stay."
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "description": "Longest side of the result in pixels. The default is 512. A smaller photo is not made larger."
+      },
+      {
+        "name": "messages",
+        "type": "object",
+        "description": "Replace any built-in text, for example to translate it."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow keys on the photo",
+        "action": "Move the photo by a small step. With Shift, by a large one."
+      },
+      {
+        "keys": "Plus, minus on the photo",
+        "action": "Change the size."
+      },
+      {
+        "keys": "Arrow keys on Zoom",
+        "action": "Change the size in steps of 5%."
+      }
+    ],
+    "whenToUse": [
+      "A profile picture or another small square picture."
+    ],
+    "whenNotToUse": [
+      "Free crop shapes, filters or drawing on a photo.",
+      "Uploading files as they are. Use file-upload."
+    ],
+    "notes": [
+      "The component opens and draws the photo in the browser. Nothing is sent anywhere until your onSave sends it.",
+      "The result is a new JPEG, so the location and camera data of the original file are not in it. Clear parts become white.",
+      "The result is square. The round window shows what an avatar will show.",
+      "Check type, size and dimensions again on your server.",
+      "HEIC photos open only in browsers that can show them. Others get the message about JPG and PNG."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "crop",
+      "avatar",
+      "profile picture",
+      "photo",
+      "zoom",
+      "rotate"
+    ],
+    "states": [
+      "no photo",
+      "moving",
+      "small photo",
+      "wide photo",
+      "not a photo",
+      "saving",
+      "not saved"
+    ],
+    "checks": [
+      "Choose a very wide photo and drag it both ways. The window never shows a gap.",
+      "Choose a text file renamed to .jpg. A message appears, and a photo chosen before stays.",
+      "Rotate once and save. The picture you get is turned the same way.",
+      "Do everything with the keyboard only.",
+      "Let onSave throw. The message appears and the position of the photo is unchanged."
+    ]
+  }
+}

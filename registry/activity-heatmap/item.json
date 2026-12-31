@@ -1,0 +1,116 @@
+{
+  "name": "activity-heatmap",
+  "title": "Activity heatmap",
+  "type": "registry:ui",
+  "description": "Activity by day over weeks. Squares grow with the number, a day without data is not zero, and on a phone the weeks go down instead of off the screen.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "activity-heatmap.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "heatmap-days.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { ActivityHeatmap } from \"@/components/ui/activity-heatmap\"\n\nexport function Lifts() {\n  return (\n    <ActivityHeatmap\n      label=\"Boats lifted per day\"\n      days={[\n        { date: \"2026-12-28\", value: 11 },\n        { date: \"2026-12-29\", value: null },\n        { date: \"2026-12-30\", value: 0 },\n        { date: \"2026-12-31\", value: 4 },\n      ]}\n    />\n  )\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What is counted. It is the visible caption."
+      },
+      {
+        "name": "days",
+        "type": "{ date: string; value: number | null }[]",
+        "description": "Calendar days such as \"2026-12-31\", in any order. The range goes from the earliest to the latest, up to a year."
+      },
+      {
+        "name": "firstDay",
+        "type": "number",
+        "default": "1",
+        "description": "First day of the week: 0 is Sunday, 1 is Monday."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "How to write the numbers."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers and dates."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ missing, empty, date }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow keys",
+        "action": "Move to the day or the week beside it, as seen on the screen."
+      },
+      {
+        "keys": "Home and End",
+        "action": "Go to the first or the last day."
+      }
+    ],
+    "whenToUse": [
+      "People ask on which days something happens, and when it stopped.",
+      "From about four weeks to a year of days."
+    ],
+    "whenNotToUse": [
+      "Exact change over time. Use line-chart.",
+      "A few days. Use bar-chart.",
+      "Judging people by how often they are online."
+    ],
+    "notes": [
+      "A day you leave out counts as no data. If nothing happened on a day, send 0.",
+      "To fix the range, send its first and last day, with null if they are not known.",
+      "Sizes compare with the busiest day in the range, so one very busy day makes the others small.",
+      "Group by day in the time zone of the business on your server.",
+      "Keep the days array outside the component or in useMemo when you have a year of days.",
+      "Time runs from left to right in every language."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "chart",
+      "heatmap",
+      "activity",
+      "calendar",
+      "contributions",
+      "streak",
+      "days",
+      "report"
+    ],
+    "states": [
+      "half a year",
+      "one year",
+      "days without data",
+      "all zero",
+      "empty"
+    ],
+    "checks": [
+      "Press Tab until a day has a wide outline, then use the arrow keys at 1100px and at 375px. The outline moves the way the arrow points.",
+      "Send 0 for one day and leave out another, and confirm that they look different.",
+      "At 320px, confirm that the page does not scroll sideways."
+    ]
+  }
+}

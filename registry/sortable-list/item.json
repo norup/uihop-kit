@@ -1,0 +1,107 @@
+{
+  "name": "sortable-list",
+  "title": "Sortable list",
+  "type": "registry:ui",
+  "description": "Put rows in order by dragging, tapping or with the keyboard. An order that was not saved goes back and says so.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button"
+  ],
+  "files": [
+    {
+      "path": "sortable-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { useState } from \"react\"\nimport { SortableList } from \"@/components/ui/sortable-list\"\n\nexport function WorkOrder({ jobs, saveOrder }) {\n  const [items, setItems] = useState(jobs) // { id, label }[]\n  return (\n    <SortableList\n      label=\"Work order\"\n      items={items}\n      onReorder={async (next) => {\n        await saveOrder(next.map((job) => job.id))\n        setItems(next)\n      }}\n    />\n  )\n}",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Names the list for screen readers."
+      },
+      {
+        "name": "items",
+        "type": "{ id: string; label: string }[]",
+        "description": "The saved order. Add your own fields when you use children."
+      },
+      {
+        "name": "onReorder",
+        "type": "(items: T[]) => Promise<unknown> | void",
+        "description": "Save the new order, then update items. Throw when it was not saved: the list goes back and offers another try."
+      },
+      {
+        "name": "children",
+        "type": "(item: T) => ReactNode",
+        "description": "What a row shows. The default is the label."
+      },
+      {
+        "name": "messages",
+        "type": "object",
+        "description": "Replace any built-in text, for example to translate it."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Space or Enter on the handle",
+        "action": "Pick the row up, or put it down."
+      },
+      {
+        "keys": "Arrow up, Arrow down, Home, End",
+        "action": "Move the picked up row."
+      },
+      {
+        "keys": "Escape",
+        "action": "Put the row back where it was."
+      },
+      {
+        "keys": "Tab",
+        "action": "Leave the row. It is put down where it is."
+      }
+    ],
+    "whenToUse": [
+      "The order means something: priority, steps, a queue."
+    ],
+    "whenNotToUse": [
+      "Sorting by a value such as name or date. Let the table sort.",
+      "Moving things between several lists."
+    ],
+    "notes": [
+      "Update items before the promise of onReorder resolves, or the list shows the old order for a moment.",
+      "Moves made during a save are sent together in one next call. onReorder always gets the complete list.",
+      "Check on your server that the person may change the order and that every id belongs to the list.",
+      "Do not put the handle in your own row content. The list adds it."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "drag and drop",
+      "reorder",
+      "sort",
+      "order",
+      "priority",
+      "dnd"
+    ],
+    "states": [
+      "ready",
+      "picked up",
+      "saving",
+      "not saved",
+      "many rows"
+    ],
+    "checks": [
+      "Drag a row by its handle with the mouse. The numbers stay and the rows move.",
+      "On a phone, swipe over the rows. The page scrolls. Drag the handle and the row moves.",
+      "Press Space on a handle, press Arrow down twice, then Space. The focus is still on that handle.",
+      "Tap a handle without dragging and move the row with the two buttons.",
+      "Let onReorder throw. The old order returns, a message appears, and Try again sends the new order once more."
+    ]
+  }
+}

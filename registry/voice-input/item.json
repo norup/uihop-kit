@@ -1,0 +1,116 @@
+{
+  "name": "voice-input",
+  "title": "Voice input",
+  "type": "registry:ui",
+  "description": "A text field that can also listen. While the key is down, the microphone is on.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/field",
+    "@uihop/textarea"
+  ],
+  "files": [
+    {
+      "path": "voice-input.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { VoiceInput } from \"@/components/ui/voice-input\"\n\nexport function Report() {\n  return <VoiceInput label=\"What did you do today?\" name=\"report\" hint=\"Your browser may send the sound to its maker to turn it into text.\" />\n}",
+    "props": [
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "description": "Visible name of the field."
+      },
+      {
+        "name": "hint, error",
+        "type": "ReactNode",
+        "description": "Help below the field. An error takes its place."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Name of the text in FormData."
+      },
+      {
+        "name": "value, defaultValue",
+        "type": "string",
+        "description": "The text, controlled or not."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(text: string) => void",
+        "description": "Called for typed and for spoken text, also while words are still being recognized."
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "Language of the speech, such as nb-NO. The default is the language of the browser."
+      },
+      {
+        "name": "recognizer",
+        "type": "(new () => Recognizer) | null",
+        "description": "Another recognizer with the same methods, for example in a test. null turns dictation off."
+      },
+      {
+        "name": "messages",
+        "type": "object",
+        "description": "Replace any built-in text, for example to translate it."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Enter or Space on Dictate",
+        "action": "Turn the microphone on. The same key turns it off."
+      },
+      {
+        "keys": "Any typing in the field",
+        "action": "Turns the microphone off and keeps the text."
+      }
+    ],
+    "whenToUse": [
+      "Longer text that people write with dirty or busy hands, or on a phone."
+    ],
+    "whenNotToUse": [
+      "Passwords, codes, card numbers and other secrets.",
+      "Voice messages or calls. This gives text only and keeps no recording."
+    ],
+    "notes": [
+      "It uses SpeechRecognition of the browser. Some browsers, Chrome among them, send the sound to a server of their maker to recognize it. Do not tell people that it stays on the device. Say it in the hint and in your privacy text.",
+      "Where the browser has no SpeechRecognition, the button is absent and the field works as usual.",
+      "The microphone opens only after a press on Dictate. It closes on Stop, on typing, when the tab is hidden and when the component goes away.",
+      "Browsers allow the microphone only on HTTPS and on localhost. A Permissions-Policy header with microphone=() blocks it too.",
+      "Recognition makes mistakes. Let people read the text before you send it."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "dictation",
+      "speech to text",
+      "microphone",
+      "speech recognition",
+      "voice"
+    ],
+    "states": [
+      "off",
+      "waiting for permission",
+      "microphone on",
+      "blocked",
+      "nothing heard",
+      "not supported"
+    ],
+    "checks": [
+      "Press Dictate and allow the microphone. The key stays down and the field has a strong outline until you stop.",
+      "Put the cursor in the middle of a text and dictate. The words go there and nothing is lost.",
+      "Type while it listens. The microphone goes off and the text stays.",
+      "Refuse the microphone. A message says what to do and the field still works.",
+      "Open it in a browser without SpeechRecognition. Only the field is there."
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "name": "donut-chart",
+  "title": "Donut chart",
+  "type": "registry:ui",
+  "description": "How a whole splits into parts. One part has the colour and the centre, small parts are grouped and can be opened, and a table has every number.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "donut-chart.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "donut-parts.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { DonutChart } from \"@/components/ui/donut-chart\"\n\nexport function Income() {\n  return (\n    <DonutChart\n      label=\"Income by job\"\n      format={{ style: \"currency\", currency: \"EUR\" }}\n      parts={[{ name: \"Rigging\", value: 8420 }, { name: \"Hull paint\", value: 3150 }, { name: \"Storage\", value: 2600 }]}\n    />\n  )\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What the whole is. It is the visible caption."
+      },
+      {
+        "name": "parts",
+        "type": "{ name: string; value: number }[]",
+        "description": "In any order. The chart sorts them, and groups the small ones when there are more than five."
+      },
+      {
+        "name": "main",
+        "type": "string",
+        "default": "the largest part",
+        "description": "The name of the part that matters. It gets the colour and the centre, and is never grouped."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "How to write the numbers, such as { style: \"currency\", currency: \"EUR\" }."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers and dates."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ other: (count: number) => string; total: string; empty: string }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Go to the group of small parts, when there is one."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "Open or close it."
+      }
+    ],
+    "whenToUse": [
+      "One question about one whole: how much of it is this part?",
+      "The parts add up to everything."
+    ],
+    "whenNotToUse": [
+      "Compare parts with each other, or see which of two close values is larger. Use bar-chart: people judge lengths better than angles.",
+      "Values below zero, or parts that overlap, such as answers where people could choose several. Use bar-chart.",
+      "Parts with an order of their own, such as age groups. Use bar-chart.",
+      "Several wholes, or change over time. Use bar-chart or line-chart.",
+      "Part of a limit, such as storage. Use meter."
+    ],
+    "notes": [
+      "Set main when the page is about one part, such as \"Overdue\". Without it the largest part is in the centre.",
+      "Send every part. Do not group or cut the list yourself: the chart names what is inside Other, and the total stays true.",
+      "Names must be unique when you use main.",
+      "Shares are rounded on their own, so they can add up to 99% or 101%.",
+      "If a value is below zero, no ring is drawn. The table and the total remain.",
+      "It works in a server component. A translated messages.other is a function, so then render it from a client component or define it in the same server file."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "chart",
+      "donut",
+      "pie",
+      "share",
+      "parts",
+      "percentage",
+      "report"
+    ],
+    "states": [
+      "grouped small parts",
+      "chosen part",
+      "one part",
+      "all zero",
+      "empty"
+    ],
+    "checks": [
+      "Pass eight parts, open Other with the keyboard, and confirm that its values add up.",
+      "Pass one part and confirm that the ring is closed and says 100%.",
+      "Look at it in grey and find each part with the small ring beside its name."
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "name": "funnel-chart",
+  "title": "Funnel chart",
+  "type": "registry:ui",
+  "description": "Steps people go through and where they leave. The largest loss is said in words and is the only thing in colour.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "funnel-chart.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { FunnelChart } from \"@/components/ui/funnel-chart\"\n\nexport function Bookings() {\n  return (\n    <FunnelChart\n      label=\"Booking a berth, December\"\n      steps={[\n        { name: \"Opened the page\", value: 1840 },\n        { name: \"Chose dates\", value: 1210 },\n        { name: \"Paid\", value: 402 },\n      ]}\n    />\n  )\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What people go through. It is the visible caption."
+      },
+      {
+        "name": "steps",
+        "type": "{ name: string; value: number }[]",
+        "description": "In the order people take them. value is how many reached the step."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers and dates."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ loss: (lost: string, before: string, step: string) => string; noLoss, empty, step, count, change: string }>",
+        "description": "Replaces any text, for example to translate it or to count orders instead of people."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "People take the same steps in the same order, and you want to know where to look first."
+    ],
+    "whenNotToUse": [
+      "Things that do not follow each other. Use bar-chart.",
+      "How one number changes from week to week. Use line-chart."
+    ],
+    "notes": [
+      "Count the same people in every step: those who started in the period and later reached it. Otherwise a step can be larger than the one before. The chart then shows a plus and does not hide it.",
+      "The largest loss is the step that loses the most people, not the highest percentage. Change is compared with the step before.",
+      "A step name completes the sentence \"828 of 1,512 stop before …\". Keep it short.",
+      "Every number is printed, so there is no tooltip and nothing to focus.",
+      "It works in a server component. A translated messages.loss is a function: a server component cannot pass it through a client component."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "chart",
+      "funnel",
+      "conversion",
+      "drop-off",
+      "steps",
+      "signup",
+      "checkout",
+      "report"
+    ],
+    "states": [
+      "largest loss",
+      "a step grows",
+      "nobody reaches the end",
+      "nobody started",
+      "Arabic"
+    ],
+    "checks": [
+      "Pass a step larger than the one before and confirm that its change has a plus.",
+      "Pass zero for the last step and confirm that it says −100%.",
+      "Pass a name of 60 letters at 320px and confirm that all of it can be read."
+    ]
+  }
+}
