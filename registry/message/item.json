@@ -1,0 +1,151 @@
+{
+  "name": "message",
+  "type": "registry:ui",
+  "title": "Message",
+  "description": "One question or answer. A small key at the end is down when the answer is complete, and a cut shows where a stopped one ends.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@webkit/button",
+    "@webkit/textarea"
+  ],
+  "files": [
+    {
+      "path": "message.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { Message } from \"@/components/ui/message\"\n\ntype Answer = { text: string; status: \"writing\" | \"done\" | \"stopped\" | \"failed\"; error?: string }\n\nexport function Exchange({ question, answer, ask, stop, resume }: {\n  question: string\n  answer: Answer\n  ask: (question: string) => Promise<void>\n  stop: () => void\n  resume: () => Promise<void>\n}) {\n  return (\n    <div className=\"grid gap-7\">\n      <Message from=\"person\" text={question} onEdit={ask} />\n      <Message from=\"assistant\" {...answer} onStop={stop} onContinue={resume} onRetry={() => ask(question)} />\n    </div>\n  )\n}\n",
+    "props": [
+      {
+        "name": "from",
+        "type": "\"person\" | \"assistant\"",
+        "description": "Who wrote it."
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "description": "Shown as text, never as HTML. Copy uses it too."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "Shown instead of text, for example the answer inside Sources."
+      },
+      {
+        "name": "status",
+        "type": "\"writing\" | \"done\" | \"stopped\" | \"failed\"",
+        "default": "\"done\"",
+        "description": "stopped: the person stopped it. failed: the answer broke off, or a question was not sent."
+      },
+      {
+        "name": "error",
+        "type": "ReactNode",
+        "description": "After a failure: why, in words people can read."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "The name above the text. Without it: You or Assistant."
+      },
+      {
+        "name": "time",
+        "type": "ReactNode",
+        "description": "When it was written, such as \"09:41\"."
+      },
+      {
+        "name": "onEdit",
+        "type": "(text) => Promise<unknown> | void",
+        "description": "Only for questions. Sends the changed text. Throw an Error with a readable message when it did not work, and the typed text stays."
+      },
+      {
+        "name": "onRetry",
+        "type": "() => Promise<unknown> | void",
+        "description": "Shows Try again, except while writing."
+      },
+      {
+        "name": "onContinue",
+        "type": "() => Promise<unknown> | void",
+        "description": "Shows Continue after a stop or a failure with some text."
+      },
+      {
+        "name": "onStop",
+        "type": "() => Promise<unknown> | void",
+        "description": "Shows Stop while writing."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ you, assistant, starting, writing, ready, stopped, failed, notSent, empty, copy, copied, notCopied, edit, editLabel, editHint, ask, cancel, retry, resume, stop, showAll, showLess, actionFailed }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Goes through the actions."
+      },
+      {
+        "keys": "Ctrl+Enter or Cmd+Enter",
+        "action": "Sends the changed question."
+      },
+      {
+        "keys": "Escape",
+        "action": "Leaves the editor when nothing was changed."
+      }
+    ],
+    "whenToUse": [
+      "A conversation, or one answer from a model inside a page."
+    ],
+    "whenNotToUse": [
+      "Messages between people. They need avatars, delivery states and replies.",
+      "A short result of a tool. Show the result itself."
+    ],
+    "notes": [
+      "Set status to \"done\" only when the model says that it finished. If it hit a length limit, use \"stopped\", so nobody takes half an answer for a whole one.",
+      "text is plain text. Markdown signs stay visible. Render Markdown yourself without raw HTML and pass it as children, together with text for Copy.",
+      "The text is not a live region. Screen readers hear that the answer began and how it ended. Do not wrap it in aria-live.",
+      "The words say that a new answer replaces the old one after an edit. Change messages.editHint if your app keeps both.",
+      "Give each message a stable key, so the focus and an open editor survive while the answer grows."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "AI workspace",
+    "keywords": [
+      "chat",
+      "answer",
+      "question",
+      "conversation",
+      "streaming",
+      "assistant",
+      "copy",
+      "edit",
+      "ai"
+    ],
+    "states": [
+      "finished",
+      "starting",
+      "writing",
+      "stopped",
+      "broke off",
+      "not sent",
+      "editing",
+      "long question",
+      "empty answer"
+    ],
+    "checks": [
+      "Stop an answer in the middle and confirm that the cut and Continue are visible and the focus is not lost.",
+      "Pass <b>text</b> and confirm that the signs are visible and nothing is bold.",
+      "Edit a question, make onEdit fail and confirm that the typed text stays."
+    ]
+  }
+}

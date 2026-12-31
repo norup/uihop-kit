@@ -1,0 +1,114 @@
+{
+  "name": "sources",
+  "type": "registry:ui",
+  "title": "Sources",
+  "description": "Shows which source supports each sentence of an answer. The line under a sentence breaks when its source no longer says it.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@webkit/button",
+    "@webkit/popover"
+  ],
+  "files": [
+    {
+      "path": "sources.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "source-rules.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Sources, type AnswerPart, type Source } from \"@/components/ui/sources\"\n\nconst sources: Source[] = [{ id: \"prices\", title: \"Slip prices\", url: \"https://harbour.example/prices\" }]\nconst answer: AnswerPart[] = [\n  { text: \"A night costs €38. \", citations: [{ source: \"prices\", status: \"changed\", quote: \"€46 per night from 1 January.\" }] },\n  { text: \"Call before you arrive.\" },\n]\n\nexport function Answer() {\n  return <Sources answer={answer} sources={sources} />\n}\n",
+    "props": [
+      {
+        "name": "answer",
+        "type": "{ text, citations?: { source, status?, quote? }[] }[]",
+        "description": "The answer, cut into sentences, with the spaces between them. Leave it out to show only the list."
+      },
+      {
+        "name": "sources",
+        "type": "{ id, title, url? }[]",
+        "description": "In the order of their numbers. url becomes a link only when it is a full http or https address without a user name."
+      },
+      {
+        "name": "writing",
+        "type": "boolean",
+        "default": "false",
+        "description": "The answer still grows. Sources that are not here yet are then not called missing."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ title, supports, partly, changed, gone, unchecked, missing, untitled, mark, passage, passageNow, passageSaved, noPassage, missingText, open, newTab, unsafe, all, none, close }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Goes to the next source number or link."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "On a number: shows the passage from the source."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the passage and returns to the number."
+      }
+    ],
+    "whenToUse": [
+      "An answer uses documents or web pages, and a person must be able to check it before using it."
+    ],
+    "whenNotToUse": [
+      "You only have links and never compared them with the text. Show plain links, or leave status out so they say \"Not checked\"."
+    ],
+    "notes": [
+      "status is a claim about the world. Set it from a real comparison of the sentence with the page, never from what the model says about itself.",
+      "status: supports, partly, changed (the page can be read but does not say this any more), gone (the page cannot be read), unchecked. Without status it is unchecked.",
+      "quote is what the source says. For changed, pass what it says now. For gone, pass the copy from when it was read.",
+      "A citation whose source is not in sources is shown as \"Source not found\". Do not remove it: the person should know that it was invented.",
+      "Pages change. Check again when an old answer is opened, on your server."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "AI workspace",
+    "keywords": [
+      "citation",
+      "reference",
+      "footnote",
+      "grounding",
+      "quote",
+      "link",
+      "trust",
+      "ai"
+    ],
+    "states": [
+      "supported",
+      "partly supported",
+      "source changed",
+      "source gone",
+      "not checked",
+      "source missing",
+      "unsafe address",
+      "many sources",
+      "no sources",
+      "writing"
+    ],
+    "checks": [
+      "Set one citation to \"changed\" and confirm that its sentence, number and list row all look different.",
+      "Pass a source with the address javascript:alert(1) and confirm that it is not a link.",
+      "Open a number with the keyboard, press Escape and confirm that the focus is on the number again."
+    ]
+  }
+}

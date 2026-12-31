@@ -1,0 +1,134 @@
+{
+  "name": "usage-meter",
+  "type": "registry:ui",
+  "title": "Usage meter",
+  "description": "What is left of a budget, and if the next step fits. The cost of the next step stands on the bar and sticks out over the end when it is too much.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "usage-meter.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "usage-rules.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { UsageMeter } from \"@/components/ui/usage-meter\"\n\nexport function Budget({ used, limit, next }: { used: number | null; limit: number; next: number | null }) {\n  return <UsageMeter label=\"AI budget for January\" used={used} limit={limit} next={next} currency=\"EUR\" resets=\"on 1 February\" />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What is measured, such as \"AI budget for January\"."
+      },
+      {
+        "name": "used",
+        "type": "number | null",
+        "description": "Major units, such as 12.4 for €12.40. null when you cannot tell."
+      },
+      {
+        "name": "limit",
+        "type": "number | null",
+        "description": "Leave it out when there is no limit."
+      },
+      {
+        "name": "next",
+        "type": "number | null",
+        "description": "What the next step will cost. null says that nobody knows. Leave it out when nothing is planned."
+      },
+      {
+        "name": "unpriced",
+        "type": "number",
+        "default": "0",
+        "description": "Finished work whose cost is not in used yet. The meter then says \"at least\" and \"at most\"."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "description": "ISO 4217 code, such as \"EUR\". Without it, the amounts are counts."
+      },
+      {
+        "name": "unit",
+        "type": "{ one?, few?, many?, other }",
+        "description": "For counts: the word after the number, by plural form."
+      },
+      {
+        "name": "resets",
+        "type": "string",
+        "description": "When the limit starts again, such as \"on 1 February\"."
+      },
+      {
+        "name": "action",
+        "type": "ReactNode",
+        "description": "What the person can do, such as a button that raises the limit."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers, money and plural forms."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ left, near, atMost, reached, over, used, usedOf, atLeast, lessThan, unknown, unpriced, next, nextTiny, after, afterNothing, short, nextUnknown, resets }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "Work costs money or counts against a limit, and a person decides if they start the next step."
+    ],
+    "whenNotToUse": [
+      "Progress of one task. Use a progress bar.",
+      "Several limits of a plan on one page. Show one meter for the tightest limit and a table for the others."
+    ],
+    "notes": [
+      "The meter only shows. Stop work at the limit on the server, and reserve the expected cost before a step starts.",
+      "Pass null when a cost is not known. Never pass 0 for an unknown cost: it looks free.",
+      "Pass amounts in major units. Divide cents first.",
+      "What is left is rounded down and what is missing is rounded up, so the meter never promises too much.",
+      "It turns to \"Only … left\" when a fifth or less is left. Screen readers hear it once, not after each change."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "AI workspace",
+    "keywords": [
+      "budget",
+      "limit",
+      "cost",
+      "quota",
+      "credits",
+      "tokens",
+      "remaining",
+      "spend",
+      "ai"
+    ],
+    "states": [
+      "next step fits",
+      "next step does not fit",
+      "nearly used up",
+      "limit reached",
+      "over the limit",
+      "cost not final",
+      "cost unknown",
+      "no limit",
+      "counts"
+    ],
+    "checks": [
+      "Pass a next step that costs more than what is left and confirm that the text says how much is missing.",
+      "Pass used as null and confirm that no amount is shown as zero.",
+      "Pass 0.004 and confirm that it says \"less than\"."
+    ]
+  }
+}
