@@ -1,0 +1,87 @@
+{
+  "name": "agent-status",
+  "type": "registry:ui",
+  "title": "Agent status",
+  "description": "What an agent is doing now: working, waiting for you, stuck, done or stopped. The small key stands up when the agent waits for a person.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "agent-status.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { AgentStatus } from \"@/components/ui/agent-status\"\n\nexport function Row() {\n  return (\n    <p>\n      Quote writer <AgentStatus state=\"waiting\" detail=\"since 08:12\" />\n    </p>\n  )\n}\n",
+    "props": [
+      {
+        "name": "state",
+        "type": "\"working\" | \"waiting\" | \"stuck\" | \"done\" | \"stopped\"",
+        "description": "waiting: it can only go on with an answer from a person. stuck: it tried and cannot go on."
+      },
+      {
+        "name": "detail",
+        "type": "ReactNode",
+        "description": "After the word, such as \"for 12 min\"."
+      },
+      {
+        "name": "hideLabel",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows only the key. Use it where the word stands beside it already."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ working, waiting, stuck, done, stopped }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"span\">",
+        "description": "Everything else goes to the outer element."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "A list or a page shows work that an agent does in the background."
+    ],
+    "whenNotToUse": [
+      "The progress of one task is known. Show the progress.",
+      "A saved or unsaved text. Use save-status."
+    ],
+    "notes": [
+      "Use waiting only when a person must act. If the agent waits for another system, it is still working.",
+      "It does not announce changes. If a change matters now, say it in one live region for the page.",
+      "It works in server components."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "AI",
+    "keywords": [
+      "agent",
+      "status",
+      "working",
+      "waiting",
+      "stuck",
+      "background",
+      "run"
+    ],
+    "states": [
+      "working",
+      "waiting for you",
+      "stuck",
+      "done",
+      "stopped"
+    ],
+    "checks": [
+      "Show a waiting and a working agent in grey only and confirm that you can tell them apart.",
+      "Turn on a screen reader and confirm that it says the state when hideLabel is set."
+    ]
+  }
+}
