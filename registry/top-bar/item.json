@@ -1,0 +1,90 @@
+{
+  "name": "top-bar",
+  "type": "registry:ui",
+  "title": "Top bar",
+  "description": "The top of a page: its title, where it belongs and one main action. Includes a link that skips to the content.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "top-bar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Button } from \"@/components/ui/button\"\nimport { TopBar } from \"@/components/ui/top-bar\"\n\nexport function BoatsPage() {\n  return (\n    <>\n      <TopBar title=\"Boats\" contentId=\"content\" action={<Button>Add a boat</Button>} />\n      <main id=\"content\" tabIndex={-1}>Kestrel</main>\n    </>\n  )\n}\n",
+    "props": [
+      {
+        "name": "title",
+        "type": "ReactNode",
+        "description": "Required. The name of the page, shown as the h1."
+      },
+      {
+        "name": "breadcrumbs",
+        "type": "ReactNode",
+        "description": "Where the page belongs, such as our Breadcrumbs."
+      },
+      {
+        "name": "action",
+        "type": "ReactNode",
+        "description": "The one main action of the page."
+      },
+      {
+        "name": "contentId",
+        "type": "string",
+        "description": "The id of the element after the bar. Adds the skip link."
+      },
+      {
+        "name": "skipLabel",
+        "type": "string",
+        "description": "Text of the skip link.",
+        "default": "\"Skip to content\""
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "The first stop is the skip link, which is visible only then."
+      },
+      {
+        "keys": "Enter",
+        "action": "On the skip link, moves to the content."
+      }
+    ],
+    "whenToUse": [
+      "At the top of every page of an app."
+    ],
+    "whenNotToUse": [
+      "The navigation of the whole app. Use Sidebar.",
+      "The top of a dialog or a card."
+    ],
+    "notes": [
+      "It renders the h1. Do not add another one to the page.",
+      "Set tabIndex={-1} on the element with contentId, so that focus can move there.",
+      "Sidebar has the same skip link. Pass contentId to one of them, not both.",
+      "Pass one action. Put the others in a Menu next to their content."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Navigation",
+    "keywords": [
+      "header",
+      "page title",
+      "skip link",
+      "app bar"
+    ],
+    "states": [
+      "title only",
+      "with breadcrumbs and action",
+      "long title"
+    ],
+    "checks": [
+      "Press Tab once on the page, then Enter, and confirm that focus is in the content.",
+      "Narrow the page and confirm that a long title breaks and the action stays complete."
+    ]
+  }
+}

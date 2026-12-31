@@ -1,0 +1,99 @@
+{
+  "name": "hover-card",
+  "type": "registry:ui",
+  "title": "Hover card",
+  "description": "A preview of the person or thing behind a link. Opens on hover and on keyboard focus.",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "hover-card.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { HoverCard } from \"@/components/ui/hover-card\"\n\nexport function Engineer() {\n  return (\n    <HoverCard content={<><strong>Tom Okafor</strong><br />Engineer, back on Thursday</>}>\n      <a href=\"/people/tom\">Tom Okafor</a>\n    </HoverCard>\n  )\n}\n",
+    "props": [
+      {
+        "name": "content",
+        "type": "ReactNode",
+        "description": "Required. Text and pictures. It mounts when the card opens."
+      },
+      {
+        "name": "children",
+        "type": "ReactElement",
+        "description": "Required. One link to the full page."
+      },
+      {
+        "name": "side, align",
+        "type": "string, string",
+        "description": "Position next to the link. It moves by itself when there is no room.",
+        "default": "\"bottom\", \"start\""
+      },
+      {
+        "name": "delay",
+        "type": "number",
+        "description": "Milliseconds before it opens.",
+        "default": "450"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Classes for the card, such as another width."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Opens the card of the link that gets focus."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the card."
+      },
+      {
+        "keys": "Enter",
+        "action": "Follows the link."
+      }
+    ],
+    "whenToUse": [
+      "A quick look at a person, boat or document named in a list or text."
+    ],
+    "whenNotToUse": [
+      "A few words of help for a button. Use Tooltip.",
+      "Buttons, links or fields inside the card. Use Popover."
+    ],
+    "notes": [
+      "Phones have no hover: a tap follows the link. Everything in the card must also be on the linked page.",
+      "To load the details only when they are needed, pass a component that loads when it mounts. Reserve its height.",
+      "Do not put controls in the card. The keyboard cannot reach them."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Overlays",
+    "keywords": [
+      "preview",
+      "profile",
+      "person",
+      "link",
+      "hover",
+      "popover"
+    ],
+    "states": [
+      "closed",
+      "open",
+      "loading",
+      "did not load"
+    ],
+    "checks": [
+      "Tab to the link and confirm that the card opens, and that Escape closes it.",
+      "Open the page with touch and confirm that the same information is behind the link."
+    ]
+  }
+}

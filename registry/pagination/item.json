@@ -1,0 +1,103 @@
+{
+  "name": "pagination",
+  "type": "registry:ui",
+  "title": "Pagination",
+  "description": "Goes to any page of a long list, or shows more of it below. Slow and failed pages are handled.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button"
+  ],
+  "files": [
+    {
+      "path": "pagination.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\n\nimport { usePathname, useRouter } from \"next/navigation\"\n\nimport { Pagination } from \"@/components/ui/pagination\"\n\nexport function InvoicePages({ page, pages }: { page: number; pages: number }) {\n  const router = useRouter()\n  const path = usePathname()\n  const href = (to: number) => `${path}?page=${to}`\n  return <Pagination page={page} pages={pages} href={href} onPageChange={(to) => router.push(href(to))} />\n}\n",
+    "props": [
+      {
+        "name": "Pagination: page, pages",
+        "type": "number, number",
+        "description": "Required. The current page, starting with 1, and how many there are. With one page nothing is shown."
+      },
+      {
+        "name": "Pagination: onPageChange",
+        "type": "(page: number) => unknown",
+        "description": "Return a promise. The pressed page goes down at once and comes back when the promise fails."
+      },
+      {
+        "name": "Pagination: href",
+        "type": "(page: number) => string",
+        "description": "Makes every page a real link that opens in a new tab."
+      },
+      {
+        "name": "ShowMore: shown, total, step",
+        "type": "number, number, number",
+        "description": "Required. How many are on the page, how many there are, and how many come next."
+      },
+      {
+        "name": "ShowMore: onMore",
+        "type": "() => unknown",
+        "description": "Required. Adds the next ones. Return a promise that rejects when it fails."
+      },
+      {
+        "name": "messages",
+        "type": "object",
+        "description": "Replace any text, for example to translate it."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves through the pages."
+      },
+      {
+        "keys": "Enter",
+        "action": "Goes to the page, or shows more."
+      }
+    ],
+    "whenToUse": [
+      "Pagination: people look for one row, come back to it or share the address.",
+      "ShowMore: people read from the top and stop when they have seen enough."
+    ],
+    "whenNotToUse": [
+      "A short list. Show all of it.",
+      "A list that people filter to find something. Offer a search first."
+    ],
+    "notes": [
+      "Pass href, onPageChange or both. With both, a normal click calls onPageChange and Ctrl or Cmd opens a new tab.",
+      "router.push returns nothing, so Pagination cannot see a slow or failed page there. Use loading.tsx and error.tsx.",
+      "When a page is taller than the screen, scroll to the top of the list in onPageChange.",
+      "ShowMore: add the new rows before the promise ends."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Navigation",
+    "keywords": [
+      "pages",
+      "show more",
+      "load more",
+      "list",
+      "next"
+    ],
+    "states": [
+      "first page",
+      "middle",
+      "last page",
+      "loading",
+      "did not load",
+      "all shown"
+    ],
+    "checks": [
+      "Go to page 5 and confirm that the keys did not move under the pointer.",
+      "Make onPageChange reject and confirm that the old page is current again.",
+      "Show the last rows with the keyboard and confirm that focus is on the text that says so."
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "name": "segmented-control",
+  "type": "registry:ui",
+  "title": "Segmented control",
+  "description": "Switches between two to four views of the same thing. The chosen key stays down.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "segmented-control.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { SegmentedControl } from \"@/components/ui/segmented-control\"\n\nexport function BerthView() {\n  const [view, setView] = useState<\"plan\" | \"list\">(\"plan\")\n  return (\n    <>\n      <SegmentedControl label=\"View\" value={view} onValueChange={setView} options={[{ value: \"plan\", label: \"Plan\" }, { value: \"list\", label: \"List\" }]} />\n      <p>{view === \"plan\" ? \"The berths as a plan\" : \"The berths as a list\"}</p>\n    </>\n  )\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Required. What it changes, such as \"View\" or \"Period\". Read by screen readers."
+      },
+      {
+        "name": "options",
+        "type": "{ value: string; label: string; icon?: ReactNode }[]",
+        "description": "Required. Two to four, with one or two words each."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "The current view when you control it."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "The first view when you do not control it.",
+        "default": "the first option"
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value) => void",
+        "description": "Called when the person chooses. The type of value comes from your options."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves to the chosen key."
+      },
+      {
+        "keys": "Arrow keys",
+        "action": "Moves to the next or previous key and chooses it."
+      }
+    ],
+    "whenToUse": [
+      "The same data shown in another way, at once: plan or list, day, week or month."
+    ],
+    "whenNotToUse": [
+      "Different content behind each name, such as Work and Invoices. Use Tabs.",
+      "An answer in a form that is saved later. Use RadioGroup.",
+      "More than four choices. Use Select.",
+      "On and off. Use Switch."
+    ],
+    "notes": [
+      "Ask what changes. The way of looking: SegmentedControl. What you look at: Tabs. The data you save: RadioGroup.",
+      "It has no panels. Show the right view yourself from value.",
+      "It never sends a value with a form.",
+      "Always start with a view. Keep it in the address when people share or reload the page."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Navigation",
+    "keywords": [
+      "view switch",
+      "toggle",
+      "segments",
+      "period",
+      "button group"
+    ],
+    "states": [
+      "chosen",
+      "hover",
+      "pressed",
+      "focus",
+      "several rows"
+    ],
+    "checks": [
+      "Tab to it and change the view with the arrow keys.",
+      "Set the text size to 200% and confirm that no word is cut."
+    ]
+  }
+}

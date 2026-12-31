@@ -1,0 +1,104 @@
+{
+  "name": "toolbar",
+  "type": "registry:ui",
+  "title": "Toolbar",
+  "description": "Tools in groups. One Tab stop, then the arrow keys. A tool that is on stays down.",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/tooltip"
+  ],
+  "files": [
+    {
+      "path": "toolbar.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\n\nimport { useState } from \"react\"\nimport { Bold, Undo2 } from \"lucide-react\"\n\nimport { Toolbar, ToolbarButton, ToolbarGroup } from \"@/components/ui/toolbar\"\n\nexport function SignTools({ onUndo }: { onUndo?: () => void }) {\n  const [bold, setBold] = useState(false)\n  return (\n    <Toolbar label=\"Sign text\">\n      <ToolbarGroup label=\"History\">\n        <ToolbarButton label=\"Undo\" icon={<Undo2 />} disabled={!onUndo} onClick={onUndo} />\n      </ToolbarGroup>\n      <ToolbarGroup label=\"Letters\">\n        <ToolbarButton label=\"Bold\" icon={<Bold />} pressed={bold} onClick={() => setBold(!bold)} />\n      </ToolbarGroup>\n    </Toolbar>\n  )\n}\n",
+    "props": [
+      {
+        "name": "Toolbar: label",
+        "type": "string",
+        "description": "Required. Names the toolbar for screen readers."
+      },
+      {
+        "name": "ToolbarGroup: label",
+        "type": "string",
+        "description": "Required. Names the group for screen readers."
+      },
+      {
+        "name": "ToolbarButton: label",
+        "type": "string",
+        "description": "Required. The tooltip of an icon, or the text when there is no icon."
+      },
+      {
+        "name": "ToolbarButton: icon",
+        "type": "ReactNode",
+        "description": "A 16px icon."
+      },
+      {
+        "name": "ToolbarButton: pressed",
+        "type": "boolean",
+        "description": "For a tool that is on or off. Leave it out for a tool that only does something."
+      },
+      {
+        "name": "ToolbarButton: disabled",
+        "type": "boolean",
+        "description": "Turned off, but still reached with the arrow keys.",
+        "default": "false"
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Goes into the toolbar, to the last used tool, and out again."
+      },
+      {
+        "keys": "Arrow left, Arrow right",
+        "action": "Moves between the tools. After the last one comes the first."
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Uses the tool."
+      }
+    ],
+    "whenToUse": [
+      "Four or more small tools for one thing, such as a text, a drawing or a plan."
+    ],
+    "whenNotToUse": [
+      "One to three actions. Use Buttons.",
+      "Switching a view. Use SegmentedControl."
+    ],
+    "notes": [
+      "Icons alone only for signs people know, such as bold or undo. Otherwise leave icon out, so that the word is shown.",
+      "On a narrow screen the groups move to the next row. Put the most used group first.",
+      "Phones do not show tooltips, but screen readers always read the label.",
+      "The example also uses lucide-react icons."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Actions",
+    "keywords": [
+      "tools",
+      "editor",
+      "formatting",
+      "icon buttons",
+      "group"
+    ],
+    "states": [
+      "tool on",
+      "tool disabled",
+      "focus",
+      "several rows"
+    ],
+    "checks": [
+      "Tab once into the toolbar, use the arrow keys, and Tab once out.",
+      "Undo until the button turns off and confirm that focus stays on it."
+    ]
+  }
+}

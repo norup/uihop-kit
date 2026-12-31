@@ -1,0 +1,86 @@
+{
+  "name": "accordion",
+  "type": "registry:ui",
+  "title": "Accordion",
+  "description": "Rows that open for more detail. A closed row can already show the short answer.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "accordion.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Accordion, AccordionItem } from \"@/components/ui/accordion\"\n\nexport function Storage() {\n  return (\n    <Accordion>\n      <AccordionItem title=\"Price\" detail=\"€890\">For boats up to 10 metres, from October to April.</AccordionItem>\n      <AccordionItem title=\"Insurance\" detail=\"Yours\">Your own policy covers the boat on land.</AccordionItem>\n    </Accordion>\n  )\n}\n",
+    "props": [
+      {
+        "name": "AccordionItem: title",
+        "type": "ReactNode",
+        "description": "Required. What the row is about."
+      },
+      {
+        "name": "AccordionItem: detail",
+        "type": "ReactNode",
+        "description": "The answer in a few words, visible while the row is closed."
+      },
+      {
+        "name": "AccordionItem: defaultOpen",
+        "type": "boolean",
+        "description": "Starts open.",
+        "default": "false"
+      },
+      {
+        "name": "AccordionItem: ...props",
+        "type": "ComponentProps<\"details\">",
+        "description": "Native props, such as id and onToggle. The same name on several items keeps only one open."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves between the rows."
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Opens or closes the row."
+      }
+    ],
+    "whenToUse": [
+      "Detail that only some people need, such as conditions or questions and answers."
+    ],
+    "whenNotToUse": [
+      "Something everybody must read. Show it.",
+      "A few views of the same object. Use Tabs."
+    ],
+    "notes": [
+      "Use detail where a short answer exists. Many people then need not open the row.",
+      "It uses the browser's details element and works without client code. Closed content stays in the page, so do not hide secrets there."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "faq",
+      "collapse",
+      "disclosure",
+      "details",
+      "expand"
+    ],
+    "states": [
+      "closed",
+      "open",
+      "focus"
+    ],
+    "checks": [
+      "Open a row with Enter and close it with Space.",
+      "Turn off JavaScript and confirm that the rows still open."
+    ]
+  }
+}

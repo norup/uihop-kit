@@ -1,0 +1,85 @@
+{
+  "name": "context-menu",
+  "type": "registry:ui",
+  "title": "Context menu",
+  "description": "The actions of a row or card where the person right clicks or holds a finger.",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/menu"
+  ],
+  "files": [
+    {
+      "path": "context-menu.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { ContextMenu } from \"@/components/ui/context-menu\"\nimport { Button } from \"@/components/ui/button\"\nimport { Menu, MenuContent, MenuItem, MenuTrigger } from \"@/components/ui/menu\"\n\nexport function BoatRow({ onRename }: { onRename: () => void }) {\n  const items = <MenuItem onClick={onRename}>Rename</MenuItem>\n  return (\n    <ContextMenu items={items}>\n      <div className=\"flex items-center justify-between data-popup-open:bg-muted\">\n        Kestrel\n        <Menu>\n          <MenuTrigger render={<Button variant=\"ghost\">Actions</Button>} />\n          <MenuContent>{items}</MenuContent>\n        </Menu>\n      </div>\n    </ContextMenu>\n  )\n}\n",
+    "props": [
+      {
+        "name": "items",
+        "type": "ReactNode",
+        "description": "Required. MenuItem, MenuLinkItem, MenuGroup and MenuSeparator from our Menu."
+      },
+      {
+        "name": "children",
+        "type": "ReactElement",
+        "description": "Required. One element, such as a row. While the menu is open it has data-popup-open."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Menu key, Shift F10",
+        "action": "Opens the menu when something inside the element has focus. Mac keyboards have no such key, so there people use the visible button."
+      },
+      {
+        "keys": "Arrow up, Arrow down",
+        "action": "Moves between items."
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Runs the item."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the menu."
+      }
+    ],
+    "whenToUse": [
+      "Rows, cards and files that people work with all day, as a faster way to actions they can already see."
+    ],
+    "whenNotToUse": [
+      "As the only way to an action. Many people never right click.",
+      "Text that people want to copy. It replaces the browser's own menu."
+    ],
+    "notes": [
+      "Always put the same items in a visible Menu button. Keep them in one variable, so that they cannot differ.",
+      "Give the element data-popup-open:bg-muted, so that people see what the menu belongs to.",
+      "When an action removes the row, move focus to something that stays."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Overlays",
+    "keywords": [
+      "right click",
+      "long press",
+      "menu",
+      "actions"
+    ],
+    "states": [
+      "closed",
+      "open",
+      "item disabled with reason"
+    ],
+    "checks": [
+      "Right click a row and confirm that the menu opens at the pointer.",
+      "Hold a finger on a row for half a second.",
+      "Do every action with the visible button too."
+    ]
+  }
+}

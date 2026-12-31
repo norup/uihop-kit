@@ -1,0 +1,124 @@
+{
+  "name": "tree",
+  "type": "registry:ui",
+  "title": "Tree",
+  "description": "Items inside items. What is inside loads when it is opened, and a failed load can be tried again in its place.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "tree.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { Tree, type TreeItem } from \"@/components/ui/tree\"\n\nconst items: TreeItem[] = [\n  { id: \"contract\", label: \"Contract\" },\n  { id: \"invoices\", label: \"Invoices\", hasItems: true },\n]\n\nexport function Documents({ load }: { load: (id: string) => Promise<TreeItem[]> }) {\n  const [selected, setSelected] = useState<string>()\n  return <Tree label=\"Documents\" items={items} load={(item) => load(item.id)} selected={selected} onSelect={(item) => setSelected(item.id)} />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Required. Names the tree for screen readers."
+      },
+      {
+        "name": "items",
+        "type": "TreeItem[]",
+        "description": "Required. { id, label, icon?, detail?, items?, hasItems? }. Every id is unique in the whole tree."
+      },
+      {
+        "name": "load",
+        "type": "(item: TreeItem) => Promise<TreeItem[]>",
+        "description": "Gets what is inside an item with hasItems, the first time it opens. Throw to show Try again."
+      },
+      {
+        "name": "selected",
+        "type": "string",
+        "description": "The id of the chosen item."
+      },
+      {
+        "name": "onSelect",
+        "type": "(item: TreeItem) => void",
+        "description": "Called for every item, also for one that opens. Ignore those that people cannot choose."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "string[]",
+        "description": "The ids that start open. Their items must already be in items."
+      },
+      {
+        "name": "messages",
+        "type": "object",
+        "description": "Replace any text, for example to translate it."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow up, Arrow down",
+        "action": "Moves between the visible items."
+      },
+      {
+        "keys": "Arrow right",
+        "action": "Opens the item, then goes to the first one inside."
+      },
+      {
+        "keys": "Arrow left",
+        "action": "Closes the item, or goes to the one above it."
+      },
+      {
+        "keys": "Enter, Space",
+        "action": "Chooses the item and opens or closes it. On a failed part, tries again."
+      },
+      {
+        "keys": "Home, End",
+        "action": "Goes to the first or last item."
+      },
+      {
+        "keys": "A letter",
+        "action": "Goes to the next item that starts with it."
+      }
+    ],
+    "whenToUse": [
+      "Folders, departments, parts of a machine: things that people know by their place."
+    ],
+    "whenNotToUse": [
+      "One level. Use a list.",
+      "The pages of an app. Use Sidebar.",
+      "Hundreds of items in one place. Offer a search."
+    ],
+    "notes": [
+      "Set items to [] for an empty item. Set hasItems, without items, for one that must load.",
+      "Loaded items are kept until the tree is removed. To load everything again, give the tree a new key.",
+      "Check on your server who may see each part. An item that is only hidden is still in the page.",
+      "Do not put buttons inside an item. Show the actions for the chosen item next to the tree."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "files",
+      "folders",
+      "nested",
+      "hierarchy",
+      "lazy loading",
+      "expand"
+    ],
+    "states": [
+      "closed",
+      "open",
+      "chosen",
+      "loading",
+      "did not load",
+      "empty"
+    ],
+    "checks": [
+      "Do everything with the arrow keys and Enter.",
+      "Make load fail, press Enter on Try again, and confirm that focus is on the first loaded item.",
+      "Close the parent of the chosen item and confirm that it is tinted."
+    ]
+  }
+}

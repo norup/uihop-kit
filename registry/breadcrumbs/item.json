@@ -1,0 +1,86 @@
+{
+  "name": "breadcrumbs",
+  "type": "registry:ui",
+  "title": "Breadcrumbs",
+  "description": "The way back up from this page. On a phone the nearest two levels stay and a button brings back the rest.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "breadcrumbs.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import Link from \"next/link\"\n\nimport { Breadcrumbs } from \"@/components/ui/breadcrumbs\"\n\nexport function Path() {\n  return (\n    <Breadcrumbs\n      link={Link}\n      items={[\n        { label: \"Boats\", href: \"/boats\" },\n        { label: \"Kestrel\", href: \"/boats/kestrel\" },\n      ]}\n    />\n  )\n}\n",
+    "props": [
+      {
+        "name": "items",
+        "type": "{ label: string; href: string }[]",
+        "description": "Required. The levels above this page, from the top down. Do not add the page itself."
+      },
+      {
+        "name": "link",
+        "type": "ElementType",
+        "description": "Your router link, such as Link from Next.js.",
+        "default": "\"a\""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Names the navigation for screen readers.",
+        "default": "\"Breadcrumbs\""
+      },
+      {
+        "name": "showAllLabel",
+        "type": "string",
+        "description": "Name of the button that shows the hidden levels.",
+        "default": "\"Show the full path\""
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves through the levels."
+      },
+      {
+        "keys": "Enter",
+        "action": "Goes to the level, or shows the hidden ones."
+      }
+    ],
+    "whenToUse": [
+      "Pages two or more levels deep, or pages that people reach from a search or a link."
+    ],
+    "whenNotToUse": [
+      "Steps of a task. Use Stepper."
+    ],
+    "notes": [
+      "Put it right above the h1, which names the page itself.",
+      "It shortens by the width of its own place, not of the screen.",
+      "With three levels or fewer nothing is hidden. Long names break into lines and are never cut."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Navigation",
+    "keywords": [
+      "path",
+      "location",
+      "hierarchy",
+      "levels"
+    ],
+    "states": [
+      "short",
+      "shortened",
+      "full path"
+    ],
+    "checks": [
+      "Narrow the page with four levels, press the … button and confirm that focus is on the first level."
+    ]
+  }
+}
