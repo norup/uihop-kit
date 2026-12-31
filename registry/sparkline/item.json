@@ -1,0 +1,87 @@
+{
+  "name": "sparkline",
+  "title": "Sparkline",
+  "type": "registry:ui",
+  "description": "The shape of a trend in one table cell. A missing value leaves a gap, and screen readers get a sentence.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "sparkline.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Sparkline } from \"@/components/ui/sparkline\"\n\nexport function Trend({ hours }: { hours: (number | null)[] }) {\n  return <Sparkline label=\"Hours per week\" values={hours} />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What is counted. Only screen readers get it."
+      },
+      {
+        "name": "values",
+        "type": "(number | null)[]",
+        "description": "Oldest first, at equal steps. null leaves a gap."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "How to write the numbers, such as { style: \"currency\", currency: \"EUR\" }."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers and dates."
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "description": "Replaces the whole sentence for screen readers, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Changes the size, such as \"w-32\"."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "A row already shows a number, and people ask if it goes up or down."
+    ],
+    "whenNotToUse": [
+      "People need the values. Use line-chart.",
+      "People compare the height of two rows. Every line has its own scale."
+    ],
+    "notes": [
+      "Put the newest number next to it as text.",
+      "Send null for a missing value, never 0.",
+      "It works in a server component."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "sparkline",
+      "trend",
+      "chart",
+      "table",
+      "inline"
+    ],
+    "states": [
+      "trend",
+      "missing values",
+      "no change",
+      "no data"
+    ],
+    "checks": [
+      "Pass null in the middle and confirm that the line has a gap.",
+      "Pass equal values and confirm that the line is flat in the middle."
+    ]
+  }
+}

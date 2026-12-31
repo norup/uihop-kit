@@ -1,0 +1,136 @@
+{
+  "name": "slider",
+  "type": "registry:ui",
+  "title": "Slider",
+  "description": "Drag for about the right value, or type the exact one in the field beside it.",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/input"
+  ],
+  "files": [
+    {
+      "path": "slider.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "range",
+      "slider",
+      "percent",
+      "drag",
+      "form"
+    ],
+    "states": [
+      "default",
+      "dragging",
+      "between steps",
+      "out of range",
+      "disabled"
+    ],
+    "checks": [
+      "Type 37 with a step of 5. The slider moves there and the form sends 37.",
+      "Type 400 with a maximum of 100. The text stays with a message and the slider does not move."
+    ]
+  },
+  "docs": {
+    "usage": "import { Slider } from \"@/components/ui/slider\"\n\nexport function PaintLeft() {\n  return <Slider label=\"Paint left in the tank\" name=\"paint\" defaultValue={40} step={5} unit=\"%\" />\n}",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Visible name. It names the slider and the field."
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "description": "The number when you control it."
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "description": "The first number when you do not control it. The minimum if you leave it out."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number) => void",
+        "description": "Called for every change, also while dragging. Always inside the limits."
+      },
+      {
+        "name": "min, max",
+        "type": "number",
+        "default": "0, 100",
+        "description": "The limits."
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "default": "1",
+        "description": "How far one move of the slider goes. The field also takes numbers in between."
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "description": "Shown after the number."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Sends the number with a form, or an empty string while the typed text is not usable."
+      },
+      {
+        "name": "hint",
+        "type": "ReactNode",
+        "description": "Help below the slider."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "Locks both controls."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<Messages>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Goes to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow keys",
+        "action": "Move by one step."
+      },
+      {
+        "keys": "Page Up, Page Down",
+        "action": "Move by ten steps."
+      },
+      {
+        "keys": "Home, End",
+        "action": "Go to the minimum or maximum."
+      }
+    ],
+    "whenToUse": [
+      "A value where the feeling of more or less matters: volume, opacity, how full something is."
+    ],
+    "whenNotToUse": [
+      "A small count, such as seats. Use Number input.",
+      "Money. Use Money input."
+    ],
+    "notes": [
+      "It has its own label. Do not put it in a Field.",
+      "If a change is slow or costs something, wait for a pause in onValueChange before you save.",
+      "When step is a whole number, the field takes only whole numbers.",
+      "On a right-to-left page, wrap your app in DirectionProvider from @base-ui/react/direction-provider."
+    ]
+  }
+}

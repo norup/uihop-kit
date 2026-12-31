@@ -1,0 +1,135 @@
+{
+  "name": "calendar",
+  "title": "Calendar",
+  "type": "registry:ui",
+  "description": "Events by month or week, and a list of days on phones. Events can last for days, overlap or end after midnight.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button",
+    "@uihop/date-picker"
+  ],
+  "files": [
+    {
+      "path": "calendar.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "calendar-views.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "calendar-rules.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\n\nimport { Calendar, type CalendarEvent } from \"@/components/ui/calendar\"\n\nconst events: CalendarEvent[] = [\n  { id: \"1\", title: \"Crane on hire\", start: \"2027-01-12\", end: \"2027-01-15\" },\n  { id: \"2\", title: \"Lift out Kestrel\", start: \"2027-01-12T09:00\", end: \"2027-01-12T10:30\" },\n]\n\nexport function Plan({ open }: { open: (id: string) => void }) {\n  return <Calendar events={events} defaultDay=\"2027-01-12\" onChoose={(event) => open(event.id)} />\n}\n",
+    "props": [
+      {
+        "name": "events",
+        "type": "{ id, title, start, end? }[]",
+        "description": "start and end are \"2027-01-12T09:00\", or \"2027-01-12\" for whole days. The end of whole days is the last day."
+      },
+      {
+        "name": "onChoose",
+        "type": "(event: CalendarEvent) => void",
+        "description": "An event was chosen. Without it, events are plain text."
+      },
+      {
+        "name": "onRangeChange",
+        "type": "(first: string, last: string) => void",
+        "description": "The visible days, at the start and after each turn. Load these events."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "default": "false",
+        "description": "While the visible days load."
+      },
+      {
+        "name": "defaultView",
+        "type": "\"month\" | \"week\"",
+        "default": "\"month\"",
+        "description": "The view at the start."
+      },
+      {
+        "name": "defaultDay",
+        "type": "string",
+        "description": "The day to open at. By default today."
+      },
+      {
+        "name": "today",
+        "type": "string",
+        "description": "Today where the events happen. By default the day on this device."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "Names, times and the first day of the week."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<CalendarMessages>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Moves through the controls and the events, in the order of time."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "Opens the event, or the week of a day with more events than fit."
+      }
+    ],
+    "whenToUse": [
+      "People look at what is planned, and when it is free."
+    ],
+    "whenNotToUse": [
+      "Choose a date. Use date-picker or date-range."
+    ],
+    "notes": [
+      "Times have no time zone. Change them to the clock of the place on your server, and do not send Z or an offset.",
+      "Events do not repeat by themselves. Send each one.",
+      "Set loading while events load, because an empty calendar looks like free time.",
+      "Ignore an answer for days that are no longer visible.",
+      "Below 672px of its own width it becomes a list."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "calendar",
+      "events",
+      "schedule",
+      "month",
+      "week",
+      "agenda",
+      "planner"
+    ],
+    "states": [
+      "month",
+      "week",
+      "list on phones",
+      "loading",
+      "nothing planned"
+    ],
+    "checks": [
+      "Add five events on one day and confirm that the month says how many are hidden.",
+      "Add an event from 22:00 to 02:00 and confirm that the week shows one bar over both days, above the hours.",
+      "Make the container 375px wide and confirm that you get a list with complete names."
+    ]
+  }
+}

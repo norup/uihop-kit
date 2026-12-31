@@ -1,0 +1,133 @@
+{
+  "name": "multi-select",
+  "type": "registry:ui",
+  "title": "Multi-select",
+  "description": "Choose several from a list. Every choice stays in view and can be removed on its own.",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "multi-select.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "multiple",
+      "combobox",
+      "chips",
+      "select",
+      "form"
+    ],
+    "states": [
+      "empty",
+      "chosen",
+      "error",
+      "no matches",
+      "disabled"
+    ],
+    "checks": [
+      "Choose two, close the list, and remove one with its cross.",
+      "Submit a form and confirm that FormData.getAll(name) returns the values."
+    ]
+  },
+  "docs": {
+    "usage": "\"use client\"\nimport { useState } from \"react\"\nimport { MultiSelect, type Choice } from \"@/components/ui/multi-select\"\n\nconst crew: Choice[] = [{ value: \"ines\", label: \"Ines Dahl\" }, { value: \"tomas\", label: \"Tomas Vik\" }]\n\nexport function Crew() {\n  const [people, setPeople] = useState<Choice[]>([])\n  return <MultiSelect label=\"Crew\" name=\"crew\" options={crew} value={people} onValueChange={setPeople} />\n}",
+    "props": [
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "description": "Visible name of the field."
+      },
+      {
+        "name": "options",
+        "type": "readonly Choice[]",
+        "description": "Each has a unique value, a label, and an optional detail and disabled flag."
+      },
+      {
+        "name": "value",
+        "type": "readonly Choice[]",
+        "description": "What is chosen now, in the order it was chosen."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(choices: Choice[]) => void",
+        "description": "Called with the whole new list."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "One entry for each choice. Read them with FormData.getAll(name)."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "\"Choose\"",
+        "description": "Shown while nothing is chosen."
+      },
+      {
+        "name": "hint, error",
+        "type": "ReactNode",
+        "description": "Help below the field. An error takes its place."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "Locks the field and leaves it out of the form."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<Messages>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Goes to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Typing",
+        "action": "Searches the list."
+      },
+      {
+        "keys": "Arrow keys, Enter",
+        "action": "Move through the matches and add or remove one. The list stays open."
+      },
+      {
+        "keys": "Backspace",
+        "action": "In an empty field, removes the last choice."
+      },
+      {
+        "keys": "Left arrow",
+        "action": "In an empty field, moves to the choices. Backspace or Delete removes one."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the list and keeps the choices."
+      }
+    ],
+    "whenToUse": [
+      "Several choices from a known list: people, categories, places."
+    ],
+    "whenNotToUse": [
+      "One choice. Use Select or Combobox.",
+      "Values that people make up. Use Tag input.",
+      "Up to about five options with room on the page. Use Checkbox for each."
+    ],
+    "notes": [
+      "It has its own label. Do not put it in a Field.",
+      "Disabled options stay visible. Say why in detail.",
+      "Check on the server that every submitted value is allowed."
+    ]
+  }
+}

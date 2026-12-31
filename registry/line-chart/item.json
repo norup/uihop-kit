@@ -1,0 +1,124 @@
+{
+  "name": "line-chart",
+  "title": "Line chart",
+  "type": "registry:ui",
+  "description": "Change over time for one to three lines. Missing days are gaps, an unfinished day looks unfinished, and a key on the time axis reads any day by touch or keyboard.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "line-chart.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "chart-scale.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { LineChart } from \"@/components/ui/line-chart\"\n\nexport function Lifts() {\n  return (\n    <LineChart\n      label=\"Boats lifted per day\"\n      dates={[\"2026-12-28\", \"2026-12-29\", \"2026-12-30\", \"2026-12-31\"]}\n      lines={[{ name: \"Boats\", values: [11, null, 15, 4], unfinished: true }]}\n    />\n  )\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What is counted. It is the visible caption."
+      },
+      {
+        "name": "dates",
+        "type": "string[]",
+        "description": "Oldest first: \"2026-12-31\", or \"2026-12\" for months."
+      },
+      {
+        "name": "lines",
+        "type": "{ name: string; values: (number | null)[]; unfinished?: boolean }[]",
+        "description": "One to three. The first is the one that matters. unfinished marks its last value as not final."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "How to write the numbers, such as { style: \"currency\", currency: \"EUR\" }."
+      },
+      {
+        "name": "dateFormat",
+        "type": "Intl.DateTimeFormatOptions",
+        "default": "{ day: \"numeric\", month: \"short\" }",
+        "description": "How to write a date."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers and dates."
+      },
+      {
+        "name": "fromZero",
+        "type": "boolean",
+        "default": "true",
+        "description": "Turn it off where zero means nothing special, such as a temperature."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ missing, unfinished, empty, date }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow keys",
+        "action": "Read the day before or after."
+      },
+      {
+        "keys": "Home and End",
+        "action": "Go to the first or the last day."
+      }
+    ],
+    "whenToUse": [
+      "People ask how something changed, and when."
+    ],
+    "whenNotToUse": [
+      "Compare named things. Use bar-chart.",
+      "Two units, such as euros and hours. Use two charts.",
+      "More than three lines. Show the important one and a table."
+    ],
+    "notes": [
+      "Send null for a missing value, never 0. A date that is left out of regular data also becomes a gap, so for a place closed at weekends decide if you send 0 or weekly totals.",
+      "Set unfinished when the last period still runs. At rest the chart then shows the newest finished one.",
+      "Dates are calendar days. Group by day in the time zone of the business on your server.",
+      "Time runs from left to right in every language."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "chart",
+      "line",
+      "graph",
+      "trend",
+      "time series",
+      "history",
+      "report"
+    ],
+    "states": [
+      "one line",
+      "three lines",
+      "gap",
+      "unfinished day",
+      "below zero",
+      "empty"
+    ],
+    "checks": [
+      "Send null for two days and confirm that the line stops and starts again.",
+      "Press Tab until the date has a focus ring, then the left arrow, and confirm that the number changes.",
+      "On a phone, slide a finger over the chart. The page still scrolls up and down."
+    ]
+  }
+}

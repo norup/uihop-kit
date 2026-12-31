@@ -1,0 +1,98 @@
+{
+  "name": "bar-chart",
+  "title": "Bar chart",
+  "type": "registry:ui",
+  "description": "Compares values with bars and numbers. Long names stay complete, values can go below zero, and it is a real table.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "bar-chart.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { BarChart } from \"@/components/ui/bar-chart\"\n\nexport function Hours() {\n  return <BarChart label=\"Hours by job\" rows={[{ name: \"Rigging\", value: 142 }, { name: \"Hull paint\", value: 118 }]} />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What is compared. It is the visible caption."
+      },
+      {
+        "name": "rows",
+        "type": "{ name: string; value: number | null }[]",
+        "description": "Shown in this order. null means not known."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "How to write the numbers, such as { style: \"currency\", currency: \"EUR\" }."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers and dates."
+      },
+      {
+        "name": "missing",
+        "type": "string",
+        "default": "\"No data\"",
+        "description": "In place of a value that is not known."
+      },
+      {
+        "name": "empty",
+        "type": "ReactNode",
+        "default": "\"No data yet\"",
+        "description": "In place of the bars when there are no rows."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "Compare up to about 20 named things."
+    ],
+    "whenNotToUse": [
+      "Change over time. Use line-chart.",
+      "One number. Show it as text."
+    ],
+    "notes": [
+      "Sort the rows before you pass them, the largest first, unless they have an order of their own.",
+      "Every value is printed, so there is no tooltip and nothing to focus.",
+      "Send null for a value that is not known. 0 means zero.",
+      "It works in a server component."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "chart",
+      "bar",
+      "graph",
+      "compare",
+      "ranking",
+      "negative",
+      "report"
+    ],
+    "states": [
+      "values",
+      "below zero",
+      "missing value",
+      "empty"
+    ],
+    "checks": [
+      "Pass a negative value and confirm that its bar goes the other way from the zero line.",
+      "Pass a name of 60 letters at 320px and confirm that all of it can be read.",
+      "Move through it with the table commands of a screen reader."
+    ]
+  }
+}

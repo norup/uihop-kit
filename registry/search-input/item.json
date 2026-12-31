@@ -1,0 +1,100 @@
+{
+  "name": "search-input",
+  "type": "registry:ui",
+  "title": "Search input",
+  "description": "A search field that empties with one press, takes a shortcut and shows quietly that a search is running.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/input"
+  ],
+  "files": [
+    {
+      "path": "search-input.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "search",
+      "filter",
+      "find",
+      "shortcut",
+      "clear"
+    ],
+    "states": [
+      "empty",
+      "with text",
+      "searching",
+      "disabled"
+    ],
+    "checks": [
+      "Type, press Escape, and confirm that the field is empty and still has focus.",
+      "Press the shortcut on the page, then inside another text field. Only the first one moves focus."
+    ]
+  },
+  "docs": {
+    "usage": "\"use client\"\nimport { useState } from \"react\"\nimport { SearchInput } from \"@/components/ui/search-input\"\n\nexport function BoatSearch() {\n  const [text, setText] = useState(\"\")\n  return <SearchInput aria-label=\"Search boats\" placeholder=\"Search boats\" value={text} onValueChange={setText} shortcut=\"/\" />\n}",
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "description": "The text."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "description": "Called for every change, and with an empty string when it is cleared."
+      },
+      {
+        "name": "searching",
+        "type": "boolean",
+        "default": "false",
+        "description": "A search is running. The lens turns, but only when the answer takes longer than a moment."
+      },
+      {
+        "name": "shortcut",
+        "type": "string",
+        "description": "One character, such as \"/\", that moves focus here. It is ignored while people type somewhere else or a dialog is open."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<Messages>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "...props",
+        "type": "InputProps",
+        "description": "Every other prop of Input except type, start and end. className goes to the box."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "The shortcut",
+        "action": "Moves focus to the field and selects the text."
+      },
+      {
+        "keys": "Escape",
+        "action": "Empties the field. In an empty field it does nothing, so a dialog around it can close."
+      }
+    ],
+    "whenToUse": [
+      "Text that filters a list or finds a record."
+    ],
+    "whenNotToUse": [
+      "Choosing one value from a list. Use Combobox.",
+      "Jumping to pages and actions. Use Command menu."
+    ],
+    "notes": [
+      "Give it an aria-label, or put it in a Field.",
+      "It does not search. Wait about 200 ms after the last change in the parent, and ignore answers to older text.",
+      "Keep the old results on screen while searching is true.",
+      "Say the number of results in an element with role=\"status\" next to the results."
+    ]
+  }
+}

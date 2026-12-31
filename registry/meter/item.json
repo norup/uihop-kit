@@ -1,0 +1,105 @@
+{
+  "name": "meter",
+  "title": "Meter",
+  "type": "registry:ui",
+  "description": "How much of a limit is used. It says what happens at the end before the end is reached.",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "meter.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Meter } from \"@/components/ui/meter\"\n\nexport function Storage({ used }: { used: number }) {\n  return (\n    <Meter\n      label=\"Storage\"\n      used={used}\n      limit={50}\n      format={{ style: \"unit\", unit: \"gigabyte\" }}\n      near=\"At 50 GB, new photos are not saved.\"\n      full=\"New photos are not saved. Delete some to make room.\"\n    />\n  )\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What is limited, such as \"Storage\"."
+      },
+      {
+        "name": "used",
+        "type": "number",
+        "description": "The used amount. It may be more than the limit."
+      },
+      {
+        "name": "limit",
+        "type": "number",
+        "description": "The end of the bar."
+      },
+      {
+        "name": "near",
+        "type": "ReactNode",
+        "description": "What will happen at the end. Shown when a fifth or less is left."
+      },
+      {
+        "name": "full",
+        "type": "ReactNode",
+        "description": "What happens now, and the way out. Shown when nothing is left."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "How to write the numbers, such as { style: \"currency\", currency: \"EUR\" }."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers and dates."
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "description": "Replaces \"38 of 50\", for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "Fixed limits, such as storage or seats, also several below each other."
+    ],
+    "whenNotToUse": [
+      "A budget in which the next step has a cost. Use usage-meter.",
+      "Progress of a task. Use progress.",
+      "There is no limit, or the used amount is not known. Show text."
+    ],
+    "notes": [
+      "The meter only shows. Check the limit on your server.",
+      "Write near and full as facts: what stops, and what stays safe. Both can hold a link."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Data display",
+    "keywords": [
+      "meter",
+      "limit",
+      "quota",
+      "storage",
+      "seats",
+      "capacity",
+      "usage"
+    ],
+    "states": [
+      "enough left",
+      "nearly full",
+      "full"
+    ],
+    "checks": [
+      "Pass 40 of 50 and confirm that the near text is shown.",
+      "Pass 54 of 50 and confirm that the bar stays inside its track and the text says 54 of 50."
+    ]
+  }
+}

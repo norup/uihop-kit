@@ -1,0 +1,120 @@
+{
+  "name": "inline-edit",
+  "type": "registry:ui",
+  "title": "Inline edit",
+  "description": "Edit text in its place. A save that fails keeps what people typed.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button",
+    "@uihop/input",
+    "@uihop/textarea"
+  ],
+  "files": [
+    {
+      "path": "inline-edit.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "edit",
+      "rename",
+      "in place",
+      "click to edit",
+      "save"
+    ],
+    "states": [
+      "text",
+      "empty",
+      "editing",
+      "saving",
+      "failed",
+      "changed by someone else"
+    ],
+    "checks": [
+      "Make onSave fail once. The field stays open with the typed text and the reason, and Save works again.",
+      "Open it, change the text and press Escape. The saved text is back and has focus."
+    ]
+  },
+  "docs": {
+    "usage": "\"use client\"\nimport { InlineEdit } from \"@/components/ui/inline-edit\"\nimport { renameBoat } from \"./actions\" // Yours: (name) => Promise. It throws when it fails.\n\nexport function BoatName({ name }: { name: string }) {\n  return <InlineEdit label=\"Boat\" value={name} onSave={renameBoat} validate={(text) => (text ? undefined : \"A boat needs a name.\")} />\n}",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Visible name above the text."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "The saved text."
+      },
+      {
+        "name": "onSave",
+        "type": "(value: string) => Promise<unknown>",
+        "description": "Saves the text, without spaces at the ends. Throw an Error with a message that people can read, and the field stays open with their text."
+      },
+      {
+        "name": "validate",
+        "type": "(value: string) => string | undefined",
+        "description": "Returns what to correct. Nothing is sent until it returns undefined."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "default": "\"Add text\"",
+        "description": "Shown when there is no text."
+      },
+      {
+        "name": "multiline",
+        "type": "boolean",
+        "default": "false",
+        "description": "For text of several lines."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<Messages>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Goes to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Enter",
+        "action": "Opens the field. In a field of one line, saves."
+      },
+      {
+        "keys": "Ctrl or Command with Enter",
+        "action": "Saves text of several lines."
+      },
+      {
+        "keys": "Escape",
+        "action": "Cancels and shows the saved text again. Ignored while saving."
+      }
+    ],
+    "whenToUse": [
+      "One text on a page that people mostly read, such as a name or a note."
+    ],
+    "whenNotToUse": [
+      "Several fields that belong together. Use a form with one Save button.",
+      "People who may not edit. Show plain text."
+    ],
+    "notes": [
+      "Clicking elsewhere does not save or cancel, so nothing happens by accident.",
+      "The new text is shown right after onSave succeeds, even before value changes.",
+      "If value changes while someone is editing, their text stays and a line says so.",
+      "A Server Action hides its error messages in production. Return the problem and throw the Error in the browser.",
+      "Check the text and the access on the server."
+    ]
+  }
+}

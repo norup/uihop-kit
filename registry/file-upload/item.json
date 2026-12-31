@@ -1,0 +1,129 @@
+{
+  "name": "file-upload",
+  "type": "registry:ui",
+  "title": "File upload",
+  "description": "Drop or choose files. Each one has its own progress, failure and second try, and limits are explained before and after.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button"
+  ],
+  "files": [
+    {
+      "path": "file-upload.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "upload",
+      "file",
+      "drop",
+      "drag",
+      "attachment",
+      "progress",
+      "retry"
+    ],
+    "states": [
+      "empty",
+      "file held over",
+      "waiting",
+      "uploading",
+      "uploaded",
+      "failed",
+      "over the limits",
+      "full"
+    ],
+    "checks": [
+      "Make upload fail once, press Try again, and confirm that only this file is sent again.",
+      "Add a file that is too large. It stays in the list with the reason and is never sent.",
+      "Cancel a running upload and confirm that signal aborts."
+    ]
+  },
+  "docs": {
+    "usage": "\"use client\"\nimport { FileUpload } from \"@/components/ui/file-upload\"\nimport { sendFile } from \"./send-file\" // Yours: (file, { signal, onProgress }) => Promise<string>\n\nexport function Papers() {\n  return <FileUpload label=\"Photos and papers\" name=\"papers\" upload={sendFile} accept={[\".pdf\", \".jpg\", \".png\"]} maxSize={10_000_000} maxFiles={5} />\n}",
+    "props": [
+      {
+        "name": "label",
+        "type": "ReactNode",
+        "description": "Visible name of the group."
+      },
+      {
+        "name": "upload",
+        "type": "(file: File, options: { signal: AbortSignal; onProgress: (part: number) => void }) => Promise<string>",
+        "description": "Sends one file and returns its id or address. Call onProgress with 0 to 1, stop when signal aborts, and throw an Error with a readable message."
+      },
+      {
+        "name": "onFilesChange",
+        "type": "(files: UploadFile[]) => void",
+        "description": "Called after every change with every file, its status, error and result."
+      },
+      {
+        "name": "accept",
+        "type": "readonly string[]",
+        "description": "Allowed endings, such as [\".pdf\", \".jpg\"]. .jpeg counts as .jpg."
+      },
+      {
+        "name": "maxSize",
+        "type": "number",
+        "description": "The largest size of one file, in bytes."
+      },
+      {
+        "name": "maxFiles",
+        "type": "number",
+        "description": "How many files fit. Failed files do not take a place."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "One entry for each uploaded file, with the string that upload returned."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "How sizes and lists are written."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<Messages>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Goes to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Enter or Space",
+        "action": "On Choose files, opens the file window of the computer."
+      },
+      {
+        "keys": "Tab",
+        "action": "Goes through the second try and the cross of each file. After a file is removed, focus moves to the next one."
+      }
+    ],
+    "whenToUse": [
+      "Files that are sent at once, before the form around them."
+    ],
+    "whenNotToUse": [
+      "One small file that goes with the form. A native file input is enough.",
+      "A profile picture that needs cropping."
+    ],
+    "notes": [
+      "The component makes no request itself. The upload function decides where files go.",
+      "Three files are sent at the same time. The others wait.",
+      "Do not let people send the form while a file has the status waiting or uploading. Watch onFilesChange.",
+      "Removing an uploaded file only takes it off this list. Delete it from storage yourself.",
+      "The limits here help people. Check type, size and access again on the server, because file names can lie.",
+      "To show progress, use XMLHttpRequest in your upload function. Without onProgress, the row says only that it is uploading."
+    ]
+  }
+}

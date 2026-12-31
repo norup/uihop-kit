@@ -1,0 +1,110 @@
+{
+  "name": "time-input",
+  "type": "registry:ui",
+  "title": "Time input",
+  "description": "A typed time that reads 9, 930 and 9:30 pm, and shows what it understood.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@uihop/input"
+  ],
+  "files": [
+    {
+      "path": "time-input.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "time",
+      "hour",
+      "clock",
+      "am pm",
+      "time zone",
+      "form"
+    ],
+    "states": [
+      "empty",
+      "filled",
+      "reading",
+      "not a time",
+      "disabled"
+    ],
+    "checks": [
+      "Type 930, leave the field, and confirm that it shows 09:30.",
+      "Type 25:00, leave the field, and confirm that the text stays with a message and the value is null."
+    ]
+  },
+  "docs": {
+    "usage": "import { Field } from \"@/components/ui/field\"\nimport { TimeInput } from \"@/components/ui/time-input\"\n\nexport function LiftTime() {\n  return (\n    <Field label=\"Lift starts at\">\n      <TimeInput name=\"lift\" defaultValue=\"09:30\" zone=\"In Bergen time\" />\n    </Field>\n  )\n}",
+    "props": [
+      {
+        "name": "value",
+        "type": "string | null",
+        "description": "24-hour time, such as \"21:30\", when you control it. null means empty, or not usable yet."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string | null",
+        "description": "The first time when you do not control it."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string | null) => void",
+        "description": "Called with a 24-hour time, or null when the text is empty or not a time."
+      },
+      {
+        "name": "hour12",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows 9:30 with an AM or PM key. Both styles can always be typed."
+      },
+      {
+        "name": "zone",
+        "type": "ReactNode",
+        "description": "Whose clock this is, such as \"In Bergen time\". It stands below the field. Only a label."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Sends the 24-hour time with a form, or an empty string."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<Messages>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "...props",
+        "type": "InputProps",
+        "description": "Every other prop of Input except type, start and end. className goes to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Leaves the field and writes the time out. With hour12, it reaches the AM or PM key first."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "On the AM or PM key, changes to the other half of the day."
+      }
+    ],
+    "whenToUse": [
+      "A time that people know: a meeting, a delivery, an opening hour."
+    ],
+    "whenNotToUse": [
+      "A choice between free times. Show the times as buttons.",
+      "A length of time, such as 2 hours."
+    ],
+    "notes": [
+      "Put it in a Field, or give it an aria-label.",
+      "This component has no time zone logic. Convert on the server with the zone that you show.",
+      "Without am or pm, a number is read as a 24-hour time: 9 is the morning. With hour12, the AM or PM key shows this and changes it.",
+      "It explains text that is not a time by itself. Use the error of the Field for your own rules, such as opening hours."
+    ]
+  }
+}

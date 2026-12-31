@@ -1,0 +1,100 @@
+{
+  "name": "progress",
+  "title": "Progress",
+  "type": "registry:ui",
+  "description": "How far one task is, with words for what is happening. For a known and an unknown length, and it keeps its place when the task stops.",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "progress.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Progress } from \"@/components/ui/progress\"\n\nexport function Upload({ sent, total }: { sent: number; total: number }) {\n  return <Progress label={sent < total ? \"Sending photos\" : \"Photos sent\"} value={sent} max={total} detail={`${sent} of ${total} photos`} />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What is happening now. Screen readers hear it again when it changes."
+      },
+      {
+        "name": "value",
+        "type": "number | null",
+        "description": "How much is done. null when nobody can tell how long it takes."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "default": "100",
+        "description": "The value at the end."
+      },
+      {
+        "name": "detail",
+        "type": "ReactNode",
+        "description": "Something that changes often, such as \"3 of 8 photos\". Hidden while there is an error."
+      },
+      {
+        "name": "error",
+        "type": "ReactNode",
+        "description": "Why it stopped, and what is safe. The bar stays where it was."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For the percentage."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "A task takes longer than about two seconds, such as an upload or an import."
+    ],
+    "whenNotToUse": [
+      "A limit that is used up, such as storage. Use meter.",
+      "Steps that a person does. Use stepper."
+    ],
+    "notes": [
+      "Never invent a percentage. Pass null until the real amount is known.",
+      "Put numbers that change often in detail, not in label, because every new label is read out.",
+      "Change the label when the task is done. The bar does not do it.",
+      "After an error, put a button below that continues from the same place."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Feedback",
+    "keywords": [
+      "progress",
+      "upload",
+      "loading",
+      "import",
+      "percent",
+      "bar",
+      "indeterminate"
+    ],
+    "states": [
+      "known length",
+      "unknown length",
+      "stopped",
+      "done"
+    ],
+    "checks": [
+      "Pass 996 of 1000 and confirm that it says 99%, not 100%.",
+      "Pass null and confirm that no percentage is shown.",
+      "Turn on reduced motion and confirm that nothing moves."
+    ]
+  }
+}
