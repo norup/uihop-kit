@@ -15,7 +15,8 @@
     },
     {
       "path": "close-words.ts",
-      "type": "registry:lib"
+      "type": "registry:lib",
+      "target": "lib/close-words.ts"
     }
   ],
   "docs": {

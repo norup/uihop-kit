@@ -8,7 +8,7 @@
   "files": [
     { "path": "save-status.tsx", "type": "registry:ui" },
     { "path": "use-autosave.ts", "type": "registry:hook" },
-    { "path": "autosave.ts", "type": "registry:lib" }
+    { "path": "autosave.ts", "type": "registry:lib", "target": "lib/autosave.ts" }
   ],
   "docs": {
     "usage": "\"use client\"\nimport { useState } from \"react\"\nimport { SaveStatus } from \"@/components/ui/save-status\"\nimport { useAutosave } from \"@/hooks/use-autosave\"\n\nexport function Notes({ start, save }: { start: string; save: (text: string) => Promise<void> }) {\n  const [text, setText] = useState(start)\n  const { status, error, savedAt, change, retry } = useAutosave(save)\n  return (\n    <>\n      <SaveStatus status={status} error={error} savedAt={savedAt} onRetry={retry} />\n      <textarea aria-label=\"Notes\" value={text} onChange={(event) => { setText(event.target.value); change(event.target.value) }} />\n    </>\n  )\n}\n",

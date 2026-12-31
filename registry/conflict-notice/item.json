@@ -7,7 +7,7 @@
   "registryDependencies": ["utils", "@uihop/button"],
   "files": [
     { "path": "conflict-notice.tsx", "type": "registry:ui" },
-    { "path": "compare-words.ts", "type": "registry:lib" }
+    { "path": "compare-words.ts", "type": "registry:lib", "target": "lib/compare-words.ts" }
   ],
   "docs": {
     "usage": "\"use client\"\nimport { ConflictNotice, type ConflictField } from \"@/components/ui/conflict-notice\"\n\nexport function BookingConflict({ fields, save }: { fields: ConflictField[]; save: (values: Record<string, string>) => Promise<void> }) {\n  return <ConflictNotice person=\"Aya\" when=\"4 minutes ago\" fields={fields} onSave={save} />\n}\n",
