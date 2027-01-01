@@ -5,14 +5,14 @@
   </picture>
 </p>
 
-<h1 align="center">UIHop: free React components for shadcn and Tailwind CSS</h1>
+<h1 align="center">119 free React components for shadcn</h1>
 
 <p align="center">
   <a href="https://github.com/norup/uihop-kit/actions/workflows/check.yml"><img alt="Checks" src="https://img.shields.io/github/actions/workflow/status/norup/uihop-kit/check.yml?branch=main&style=flat-square&label=checks"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-17171a?style=flat-square"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-6b6c75?style=flat-square"></a>
   <a href="#components"><img alt="119 components" src="https://img.shields.io/badge/components-119-ffc629?style=flat-square"></a>
-  <img alt="React 19" src="https://img.shields.io/badge/React-19-17171a?style=flat-square">
-  <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS-4-17171a?style=flat-square">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-6b6c75?style=flat-square">
+  <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS-4-6b6c75?style=flat-square">
   <a href="llms.txt"><img alt="Made for coding agents" src="https://img.shields.io/badge/agents-llms.txt-ffc629?style=flat-square"></a>
 </p>
 
@@ -25,7 +25,7 @@
   <a href="#questions"><b>Questions</b></a>
 </p>
 
-UIHop is an open source library of 119 React components for real products. They install into your app with the shadcn command line tool, take on your colours, and already know what to do when the network fails, a session ends or two people edit the same thing.
+UIHop is a free, open source library of 119 React components for shadcn and Tailwind CSS. They install into your app with the shadcn command line tool, take on your colours, and already know what to do when the network fails, a session ends or two people edit the same thing.
 
 - **You own the source.** Each component is copied into your project. There is no UIHop package to update or remove.
 - **Ready for bad days.** Loading, empty, failed, offline and "someone else changed this" are built in, not left to you.

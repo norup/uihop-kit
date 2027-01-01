@@ -112,4 +112,15 @@ ${groups.map(([name, all]) => `## ${name}\n\n${all.map((item) => `- [${item.titl
 // Two examples import a file that the reader writes. The type check needs a stand-in.
 put("dist/src/examples/send-file.ts", `export declare function sendFile(file: File, options: { signal: AbortSignal; onProgress: (part: number) => void }): Promise<string>\n`)
 put("dist/src/examples/actions.ts", `export declare function renameBoat(name: string): Promise<void>\n`)
+// Some examples show the links and the router of Next.js, which this repository does not need.
+put("dist/src/examples/next.d.ts", `declare module "next/link" {
+  const Link: (props: import("react").ComponentProps<"a"> & { href: string }) => import("react").ReactNode
+  export default Link
+}
+declare module "next/navigation" {
+  export function usePathname(): string
+  export function useSearchParams(): URLSearchParams
+  export function useRouter(): { push(href: string): void; replace(href: string): void; refresh(): void }
+}
+`)
 console.log(`Built ${items.length} components`)
