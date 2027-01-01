@@ -1,0 +1,62 @@
+{
+  "name": "success-mark",
+  "title": "Success mark",
+  "type": "registry:ui",
+  "description": "A check that draws itself once, for the end of something that mattered.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "success-mark.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { SuccessMark } from \"@/components/ui/success-mark\"\n\nexport function Example() {\n  return <div className=\"text-center\"><SuccessMark className=\"mx-auto size-16\" /><h2>Your berth is booked</h2></div>\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "For screen readers, when no text next to it says the same."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Sets the size, such as size-16."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "The end of a rare, important job: paid, booked, signed."
+    ],
+    "whenNotToUse": [
+      "Every save. Use save-status or a toast."
+    ],
+    "notes": [
+      "It draws when it is mounted. Show it only after the server has confirmed.",
+      "Put the result in words next to it."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Motion",
+    "keywords": [
+      "success",
+      "check",
+      "done",
+      "confirmation",
+      "animated",
+      "motion"
+    ],
+    "states": [
+      "done"
+    ],
+    "checks": [
+      "Finish the job and confirm that it draws once and then stays still.",
+      "Turn on reduced motion in the system. Everything is in place at once."
+    ]
+  }
+}

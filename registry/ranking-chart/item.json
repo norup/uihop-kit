@@ -1,0 +1,89 @@
+{
+  "name": "ranking-chart",
+  "title": "Ranking chart",
+  "type": "registry:ui",
+  "description": "Who is ahead. Rows move to their new place when the numbers change, so people see who passed whom.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "ranking-chart.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { RankingChart } from \"@/components/ui/ranking-chart\"\n\nexport function Example() {\n  return <RankingChart label=\"Hours this month\" rows={[{ name: \"Aya\", value: 42 }, { name: \"Tomas\", value: 38 }, { name: \"Ines\", value: 51 }]} />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What decides the place."
+      },
+      {
+        "name": "rows",
+        "type": "{ name: string; value: number }[]",
+        "description": "In any order, with different names. Zero or more."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "How to write the numbers, such as { style: \"currency\", currency: \"EUR\" }."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers."
+      },
+      {
+        "name": "empty",
+        "type": "string",
+        "default": "\"No data yet\"",
+        "description": "In place of the rows when there are none."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "The order matters, and it changes while people look or when they choose another period."
+    ],
+    "whenNotToUse": [
+      "The order is fixed or values are below zero. Use bar-chart.",
+      "Ranking people by output can do harm. Ask the owner first."
+    ],
+    "notes": [
+      "Keep the same component mounted and change rows. A new key starts again without motion.",
+      "Names are the identity of a row and must be different. A long name is cut, so keep names short."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Motion",
+    "keywords": [
+      "chart",
+      "ranking",
+      "leaderboard",
+      "race",
+      "bar",
+      "motion",
+      "animated"
+    ],
+    "states": [
+      "rows",
+      "changed order",
+      "empty"
+    ],
+    "checks": [
+      "Change a value so that two rows swap, and confirm that both move.",
+      "With a screen reader, confirm that the list is in the new order.",
+      "Turn on reduced motion in the system. Everything is in place at once."
+    ]
+  }
+}

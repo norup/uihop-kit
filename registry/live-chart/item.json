@@ -1,0 +1,115 @@
+{
+  "name": "live-chart",
+  "title": "Live chart",
+  "type": "registry:ui",
+  "description": "Values as they arrive. The line glides to the left, and a button stops it for reading.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button",
+    "@uihop/line-chart"
+  ],
+  "files": [
+    {
+      "path": "live-chart.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { LiveChart } from \"@/components/ui/live-chart\"\n\nexport function Wind({ points }: { points: { at: number; value: number | null }[] }) {\n  return <LiveChart label=\"Wind at the pier\" points={points} every={1000} range={[0, 20]} />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What is measured."
+      },
+      {
+        "name": "points",
+        "type": "{ at: string | number; value: number | null }[]",
+        "description": "Oldest first, at equal steps. at must be different for each, such as a time."
+      },
+      {
+        "name": "every",
+        "type": "number",
+        "description": "Milliseconds between two values. The line glides for this long."
+      },
+      {
+        "name": "size",
+        "type": "number",
+        "default": "30",
+        "description": "How many values are visible."
+      },
+      {
+        "name": "range",
+        "type": "[number, number]",
+        "description": "The ends of the scale. Without them it follows the visible values, and can jump."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "How to write the numbers, such as { style: \"currency\", currency: \"EUR\" }."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ pause, play, empty, lowest, highest, missing }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Enter or Space",
+        "action": "On the button: stops or goes on."
+      }
+    ],
+    "whenToUse": [
+      "A value changes every second or so, and people watch it."
+    ],
+    "whenNotToUse": [
+      "Values that change once an hour. Use line-chart."
+    ],
+    "notes": [
+      "Keep at least size + 1 points, and remove older ones, or the list grows without end.",
+      "Add a null point when a value did not arrive. Do not repeat the last one.",
+      "Do not remove the stop button. People must be able to stop moving content.",
+      "Values are not announced while they arrive. Announce only a limit that was passed."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Motion",
+    "keywords": [
+      "chart",
+      "live",
+      "realtime",
+      "stream",
+      "monitor",
+      "motion",
+      "animated"
+    ],
+    "states": [
+      "running",
+      "stopped",
+      "missing values",
+      "waiting"
+    ],
+    "checks": [
+      "Press the stop button and confirm that the line and the number stand still.",
+      "Press it again. The newest value is back.",
+      "Turn on reduced motion in the system. The line jumps to each new value and does not glide."
+    ]
+  }
+}

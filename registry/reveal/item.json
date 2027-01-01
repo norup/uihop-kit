@@ -1,0 +1,65 @@
+{
+  "name": "reveal",
+  "title": "Reveal",
+  "type": "registry:ui",
+  "description": "Its content rises into place the first time it is scrolled into view. Always visible without JavaScript and in print.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "reveal.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Reveal } from \"@/components/ui/reveal\"\n\nexport function Example() {\n  return <Reveal><h2>How the yard works in winter</h2></Reveal>\n}\n",
+    "props": [
+      {
+        "name": "delay",
+        "type": "number",
+        "default": "0",
+        "description": "Milliseconds to wait, for things that arrive one after another."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"div\">",
+        "description": "Go to the div."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "A long page that tells a story, such as a landing page."
+    ],
+    "whenNotToUse": [
+      "Work screens, tables and forms. People come for the content, not for its arrival."
+    ],
+    "notes": [
+      "Use it for two or three things on a page, not for everything.",
+      "What is visible when the page opens does not move."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Motion",
+    "keywords": [
+      "scroll",
+      "reveal",
+      "appear",
+      "landing",
+      "animated",
+      "motion"
+    ],
+    "states": [
+      "before",
+      "after"
+    ],
+    "checks": [
+      "Scroll down and up again. It moves only the first time.",
+      "Turn off JavaScript. Everything is visible.",
+      "Turn on reduced motion in the system. Everything is in place at once."
+    ]
+  }
+}

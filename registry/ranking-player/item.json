@@ -1,0 +1,112 @@
+{
+  "name": "ranking-player",
+  "title": "Ranking player",
+  "type": "registry:ui",
+  "description": "A ranking over time. Play it to watch who passes whom, or slide to one period.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button",
+    "@uihop/ranking-chart"
+  ],
+  "files": [
+    {
+      "path": "ranking-player.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { RankingPlayer } from \"@/components/ui/ranking-player\"\n\nexport function Example() {\n  return <RankingPlayer label=\"Lifts per yard\" periods={[{ name: \"2025\", rows: [{ name: \"North\", value: 40 }, { name: \"South\", value: 52 }] }, { name: \"2026\", rows: [{ name: \"North\", value: 61 }, { name: \"South\", value: 55 }] }]} />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What decides the place."
+      },
+      {
+        "name": "periods",
+        "type": "{ name: string; rows: { name: string; value: number }[] }[]",
+        "description": "Oldest first, with the same names in every period. It opens at the newest."
+      },
+      {
+        "name": "every",
+        "type": "number",
+        "default": "1200",
+        "description": "Milliseconds for each period."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "How to write the numbers, such as { style: \"currency\", currency: \"EUR\" }."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ play, pause, again, period }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "empty",
+        "type": "string",
+        "description": "In place of the rows when there are none."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Enter or Space",
+        "action": "On the button: plays or stops."
+      },
+      {
+        "keys": "Arrow keys",
+        "action": "On the slider: one period back or forward."
+      }
+    ],
+    "whenToUse": [
+      "Tell the story of how an order came to be, in a report or a presentation."
+    ],
+    "whenNotToUse": [
+      "People need the exact values of all periods. Use a table.",
+      "Two periods. Use column-chart."
+    ],
+    "notes": [
+      "It never starts by itself. Do not add that: moving content needs a person who asked for it.",
+      "Keep it under about ten rows, so that all of them are visible while it plays."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Motion",
+    "keywords": [
+      "chart",
+      "ranking",
+      "bar chart race",
+      "play",
+      "history",
+      "animated",
+      "motion"
+    ],
+    "states": [
+      "newest",
+      "playing",
+      "stopped"
+    ],
+    "checks": [
+      "Press play and then the slider. It stops and stays at the chosen period.",
+      "Use only the keyboard to play, stop and choose a period.",
+      "Turn on reduced motion in the system. Rows change places without gliding."
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "step-slide",
+  "title": "Step slide",
+  "type": "registry:ui",
+  "description": "Steps that come from the side they belong to, so people feel if they go on or back.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "step-slide.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { useState } from \"react\"\nimport { StepSlide } from \"@/components/ui/step-slide\"\n\nexport function Steps() {\n  const [step, setStep] = useState(0)\n  return (\n    <>\n      <StepSlide step={step}>{[\"Boat\", \"Berth\", \"Dates\"][step]}</StepSlide>\n      <button type=\"button\" onClick={() => setStep(Math.min(step + 1, 2))}>Next</button>\n    </>\n  )\n}\n",
+    "props": [
+      {
+        "name": "step",
+        "type": "number",
+        "description": "The number of the step. A higher number comes from the end side."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "The content of this step."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "A short process where one step takes the place of another."
+    ],
+    "whenNotToUse": [
+      "Tabs. People switch them often, so they must change at once."
+    ],
+    "notes": [
+      "Each step is mounted again. Keep typed values in the parent, not in the step.",
+      "After a change, move the focus to the heading of the new step.",
+      "It cuts off what leaves it at the sides. Give fields with a focus ring a little room inside."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Motion",
+    "keywords": [
+      "steps",
+      "wizard",
+      "slide",
+      "onboarding",
+      "animated",
+      "motion"
+    ],
+    "states": [
+      "first",
+      "next",
+      "back"
+    ],
+    "checks": [
+      "Go on and back. The content comes from opposite sides.",
+      "Type something, go on and come back. The text is still there.",
+      "Turn on reduced motion in the system. Everything is in place at once."
+    ]
+  }
+}

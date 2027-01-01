@@ -1,0 +1,72 @@
+{
+  "name": "swap",
+  "title": "Swap",
+  "type": "registry:ui",
+  "description": "One text or icon takes the place of another, such as Copy and Copied. Nothing around it moves.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "swap.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { Swap } from \"@/components/ui/swap\"\n\nexport function CopyLabel({ copied }: { copied: boolean }) {\n  return <Swap show={copied ? \"done\" : \"copy\"} options={{ copy: \"Copy\", done: \"Copied\" }} />\n}\n",
+    "props": [
+      {
+        "name": "options",
+        "type": "Record<Name, ReactNode>",
+        "description": "Everything that can stand here, by name, in the order of the process."
+      },
+      {
+        "name": "show",
+        "type": "Name",
+        "description": "The name of the one to show."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "A button or a label has two or three short states."
+    ],
+    "whenNotToUse": [
+      "Large content or pages. Use step-slide.",
+      "Texts of very different length, because the room is always as large as the largest."
+    ],
+    "notes": [
+      "It does not announce the change. Put important changes in a status region as well.",
+      "It works in server components."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Motion",
+    "keywords": [
+      "swap",
+      "text",
+      "icon",
+      "label",
+      "animated",
+      "transition",
+      "motion"
+    ],
+    "states": [
+      "first",
+      "second",
+      "third"
+    ],
+    "checks": [
+      "Change it and confirm that the button around it keeps its width.",
+      "With a screen reader, only the visible text is read.",
+      "Turn on reduced motion in the system. Everything is in place at once."
+    ]
+  }
+}

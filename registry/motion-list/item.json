@@ -1,0 +1,82 @@
+{
+  "name": "motion-list",
+  "title": "Motion list",
+  "type": "registry:ui",
+  "description": "A list that shows what happened to it. New items appear, removed ones fade, and the others move to their new place.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "motion-list.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { MotionList } from \"@/components/ui/motion-list\"\n\nexport function Jobs({ jobs }: { jobs: { id: string; title: string }[] }) {\n  return <MotionList items={jobs} getKey={(job) => job.id} className=\"grid gap-2\">{(job) => job.title}</MotionList>\n}\n",
+    "props": [
+      {
+        "name": "items",
+        "type": "Item[]",
+        "description": "In the order they are shown."
+      },
+      {
+        "name": "getKey",
+        "type": "(item: Item) => string",
+        "description": "The identity of an item. It must stay the same when the item moves."
+      },
+      {
+        "name": "children",
+        "type": "(item: Item, index: number) => ReactNode",
+        "description": "What is inside the li."
+      },
+      {
+        "name": "itemClassName",
+        "type": "string",
+        "description": "Classes for each li."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"ul\">",
+        "description": "Go to the ul, such as className and aria-label."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "Items are added, removed or sorted while people look, and they must not lose their place."
+    ],
+    "whenNotToUse": [
+      "Drag to sort. Use sortable-list.",
+      "Hundreds of visible rows, or filtering with every key. Use a plain list."
+    ],
+    "notes": [
+      "Never use the index as the key.",
+      "If the removed item had the focus, move the focus yourself, for example to the heading of the list.",
+      "Changes of text or height inside an item do not animate the others. Only changes of the items do."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Motion",
+    "keywords": [
+      "list",
+      "reorder",
+      "animated",
+      "transition",
+      "flip",
+      "motion"
+    ],
+    "states": [
+      "sorted",
+      "added",
+      "removed"
+    ],
+    "checks": [
+      "Sort twice quickly. No item jumps.",
+      "Remove an item and use Tab at once. The focus never goes into the item that fades.",
+      "Turn on reduced motion in the system. Everything is in place at once."
+    ]
+  }
+}
