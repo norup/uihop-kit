@@ -1,0 +1,12 @@
+name: A component is missing
+description: Tell us about the moment in your product
+labels: [request]
+body:
+  - type: textarea
+    id: moment
+    attributes:
+      label: What is the person trying to do, and what goes wrong today?
+    validations: { required: true }
+  - type: textarea
+    id: now
+    attributes: { label: What do you use instead? }

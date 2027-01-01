@@ -1,0 +1,20 @@
+name: Something is broken
+description: A component looks or behaves wrong
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes: { label: Component, placeholder: date-picker }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Steps or a small example help most. Use invented data.
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Browser and device, placeholder: Safari 26 on an iPhone }
+  - type: input
+    id: versions
+    attributes: { label: React, Tailwind CSS and framework versions }
