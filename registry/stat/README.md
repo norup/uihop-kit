@@ -14,12 +14,12 @@ One number, its change and what the change means in words. Two bars show then an
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/stat.json
 ```
 
-Adds `components/ui/stat.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/stat.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { Stat } from "@/components/ui/stat"
+import { Stat } from "@/components/uihop/stat"
 
 export function Unpaid() {
   return (

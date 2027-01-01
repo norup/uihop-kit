@@ -14,12 +14,12 @@ Copies and says so. When the browser refuses, it opens the text already selected
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/copy-button.json
 ```
 
-Adds `components/ui/copy-button.tsx` to your app. Brings along [Button](../button), [Popover](../popover). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/copy-button.tsx` to your app. Brings along [Button](../button), [Popover](../popover). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { CopyButton } from "@/components/ui/copy-button"
+import { CopyButton } from "@/components/uihop/copy-button"
 
 export function BookingLink() {
   return <CopyButton value="https://yard.example.com/book" label="Copy link" />

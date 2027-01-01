@@ -14,13 +14,13 @@ A text input with room for an icon, a currency or a unit.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/input.json
 ```
 
-Adds `components/ui/input.tsx` to your app. Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/input.tsx` to your app. Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
 ```tsx
-import { Field } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
+import { Field } from "@/components/uihop/field"
+import { Input } from "@/components/uihop/input"
 
 export function RateField() {
   return (

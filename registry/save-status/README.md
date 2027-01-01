@@ -14,14 +14,14 @@ Tells if the text is safe: a key that is up while something is not saved and dow
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/save-status.json
 ```
 
-Adds `components/ui/save-status.tsx`, `hooks/use-autosave.ts`, `lib/autosave.ts` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/save-status.tsx`, `hooks/use-autosave.ts`, `lib/autosave.ts` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
 import { useState } from "react"
-import { SaveStatus } from "@/components/ui/save-status"
+import { SaveStatus } from "@/components/uihop/save-status"
 import { useAutosave } from "@/hooks/use-autosave"
 
 export function Notes({ start, save }: { start: string; save: (text: string) => Promise<void> }) {

@@ -14,12 +14,12 @@ The shape of a trend in one table cell. A missing value leaves a gap, and screen
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/sparkline.json
 ```
 
-Adds `components/ui/sparkline.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/sparkline.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { Sparkline } from "@/components/ui/sparkline"
+import { Sparkline } from "@/components/uihop/sparkline"
 
 export function Trend({ hours }: { hours: (number | null)[] }) {
   return <Sparkline label="Hours per week" values={hours} />

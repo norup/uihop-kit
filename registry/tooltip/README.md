@@ -14,15 +14,15 @@ A short extra note for a control, shown on hover and on keyboard focus.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/tooltip.json
 ```
 
-Adds `components/ui/tooltip.tsx` to your app. Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/tooltip.tsx` to your app. Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
 ```tsx
 import { Printer } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
-import { Tooltip } from "@/components/ui/tooltip"
+import { Button } from "@/components/uihop/button"
+import { Tooltip } from "@/components/uihop/tooltip"
 
 export function PrintButton() {
   return (

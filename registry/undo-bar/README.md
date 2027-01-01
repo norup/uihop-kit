@@ -14,14 +14,14 @@ Time to change your mind. The Undo key sinks as the time runs out and waits whil
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/undo-bar.json
 ```
 
-Adds `components/ui/undo-bar.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/undo-bar.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
 import { useState } from "react"
-import { UndoBar } from "@/components/ui/undo-bar"
+import { UndoBar } from "@/components/uihop/undo-bar"
 
 type Archived = { id: string; label: string }
 

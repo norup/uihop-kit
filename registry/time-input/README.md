@@ -14,13 +14,13 @@ A typed time that reads 9, 930 and 9:30 pm, and shows what it understood.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/time-input.json
 ```
 
-Adds `components/ui/time-input.tsx` to your app. Brings along [Input](../input). Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/time-input.tsx` to your app. Brings along [Input](../input). Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { Field } from "@/components/ui/field"
-import { TimeInput } from "@/components/ui/time-input"
+import { Field } from "@/components/uihop/field"
+import { TimeInput } from "@/components/uihop/time-input"
 
 export function LiftTime() {
   return (

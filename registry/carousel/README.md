@@ -14,12 +14,12 @@ A row of slides that people swipe. The next slide looks in, so everybody sees th
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/carousel.json
 ```
 
-Adds `components/ui/carousel.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/carousel.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { Carousel } from "@/components/ui/carousel"
+import { Carousel } from "@/components/uihop/carousel"
 
 export function Photos({ photos }: { photos: { src: string; alt: string }[] }) {
   return (

@@ -14,13 +14,13 @@ Edit text in its place. A save that fails keeps what people typed.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/inline-edit.json
 ```
 
-Adds `components/ui/inline-edit.tsx` to your app. Brings along [Button](../button), [Input](../input), [Textarea](../textarea). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/inline-edit.tsx` to your app. Brings along [Button](../button), [Input](../input), [Textarea](../textarea). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { InlineEdit } from "@/components/ui/inline-edit"
+import { InlineEdit } from "@/components/uihop/inline-edit"
 import { renameBoat } from "./actions" // Yours: (name) => Promise. It throws when it fails.
 
 export function BoatName({ name }: { name: string }) {

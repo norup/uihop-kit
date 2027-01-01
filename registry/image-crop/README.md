@@ -14,13 +14,13 @@ Choose the part of a photo for a profile picture: move, zoom and rotate. Gives y
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/image-crop.json
 ```
 
-Adds `components/ui/image-crop.tsx` to your app. Brings along [Button](../button). Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
+Adds `components/uihop/image-crop.tsx` to your app. Brings along [Button](../button). Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { ImageCrop } from "@/components/ui/image-crop"
+import { ImageCrop } from "@/components/uihop/image-crop"
 
 export function ProfilePhoto({ upload }: { upload: (form: FormData) => Promise<void> }) {
   return (

@@ -14,14 +14,14 @@ A list of languages, each with its own name, so everyone finds theirs even when 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/language-picker.json
 ```
 
-Adds `components/ui/language-picker.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
+Adds `components/uihop/language-picker.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
 import { usePathname, useRouter } from "next/navigation"
-import { LanguagePicker } from "@/components/ui/language-picker"
+import { LanguagePicker } from "@/components/uihop/language-picker"
 
 const languages = [
   { code: "en", name: "English" },

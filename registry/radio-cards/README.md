@@ -14,12 +14,12 @@ One choice from a few options that need a title and an explanation.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/radio-cards.json
 ```
 
-Adds `components/ui/radio-cards.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/radio-cards.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { RadioCards } from "@/components/ui/radio-cards"
+import { RadioCards } from "@/components/uihop/radio-cards"
 
 export function StorageChoice() {
   return (

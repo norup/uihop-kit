@@ -14,12 +14,12 @@ A ranking over time. Play it to watch who passes whom, or slide to one period.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/ranking-player.json
 ```
 
-Adds `components/ui/ranking-player.tsx` to your app. Brings along [Button](../button), [Ranking chart](../ranking-chart). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/ranking-player.tsx` to your app. Brings along [Button](../button), [Ranking chart](../ranking-chart). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { RankingPlayer } from "@/components/ui/ranking-player"
+import { RankingPlayer } from "@/components/uihop/ranking-player"
 
 export function Example() {
   return <RankingPlayer label="Lifts per yard" periods={[{ name: "2025", rows: [{ name: "North", value: 40 }, { name: "South", value: 52 }] }, { name: "2026", rows: [{ name: "North", value: 61 }, { name: "South", value: 55 }] }]} />

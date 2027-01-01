@@ -14,12 +14,12 @@ A text field that can also listen. While the key is down, the microphone is on.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/voice-input.json
 ```
 
-Adds `components/ui/voice-input.tsx` to your app. Brings along [Field](../field), [Textarea](../textarea). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/voice-input.tsx` to your app. Brings along [Field](../field), [Textarea](../textarea). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { VoiceInput } from "@/components/ui/voice-input"
+import { VoiceInput } from "@/components/uihop/voice-input"
 
 export function Report() {
   return <VoiceInput label="What did you do today?" name="report" hint="Your browser may send the sound to its maker to turn it into text." />

@@ -14,13 +14,13 @@ The top of a page: its title, where it belongs and one main action. Includes a l
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/top-bar.json
 ```
 
-Adds `components/ui/top-bar.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/top-bar.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { Button } from "@/components/ui/button"
-import { TopBar } from "@/components/ui/top-bar"
+import { Button } from "@/components/uihop/button"
+import { TopBar } from "@/components/uihop/top-bar"
 
 export function BoatsPage() {
   return (

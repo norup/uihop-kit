@@ -14,12 +14,12 @@ Two numbers for each thing. Shows if they go together and who stands apart. Ever
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/scatter-chart.json
 ```
 
-Adds `components/ui/scatter-chart.tsx` to your app. Brings along [Line chart](../line-chart). Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/scatter-chart.tsx` to your app. Brings along [Line chart](../line-chart). Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { ScatterChart } from "@/components/ui/scatter-chart"
+import { ScatterChart } from "@/components/uihop/scatter-chart"
 
 export function Example() {
   return <ScatterChart label="Do longer boats take longer?" x={{ label: "Length, metres" }} y={{ label: "Hours" }} points={[{ name: "Kestrel", x: 11.2, y: 38 }, { name: "Cora", x: 7.4, y: 12 }]} />

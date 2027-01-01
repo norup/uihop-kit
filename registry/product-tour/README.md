@@ -14,15 +14,15 @@ A short tour that points at the real page, one sentence at a time. People can go
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/product-tour.json
 ```
 
-Adds `components/ui/product-tour.tsx` to your app. Brings along [Button](../button). Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/product-tour.tsx` to your app. Brings along [Button](../button). Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
 ```tsx
 "use client"
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { ProductTour } from "@/components/ui/product-tour"
+import { Button } from "@/components/uihop/button"
+import { ProductTour } from "@/components/uihop/product-tour"
 
 const steps = [
   { target: "#new-booking", text: "Start a booking here." },

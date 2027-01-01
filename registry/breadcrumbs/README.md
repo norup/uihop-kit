@@ -14,14 +14,14 @@ The way back up from this page. On a phone the nearest two levels stay and a but
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/breadcrumbs.json
 ```
 
-Adds `components/ui/breadcrumbs.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/breadcrumbs.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 import Link from "next/link"
 
-import { Breadcrumbs } from "@/components/ui/breadcrumbs"
+import { Breadcrumbs } from "@/components/uihop/breadcrumbs"
 
 export function Path() {
   return (

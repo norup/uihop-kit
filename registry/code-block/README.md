@@ -14,12 +14,12 @@ Code to read and take, with a copy button and marked lines. No highlighting libr
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/code-block.json
 ```
 
-Adds `components/ui/code-block.tsx` to your app. Brings along [Copy button](../copy-button). Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/code-block.tsx` to your app. Brings along [Copy button](../copy-button). Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { CodeBlock } from "@/components/ui/code-block"
+import { CodeBlock } from "@/components/uihop/code-block"
 
 export function Install() {
   return <CodeBlock title="Terminal" code="npm install" />

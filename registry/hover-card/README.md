@@ -14,12 +14,12 @@ A preview of the person or thing behind a link. Opens on hover and on keyboard f
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/hover-card.json
 ```
 
-Adds `components/ui/hover-card.tsx` to your app. Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/hover-card.tsx` to your app. Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
 ```tsx
-import { HoverCard } from "@/components/ui/hover-card"
+import { HoverCard } from "@/components/uihop/hover-card"
 
 export function Engineer() {
   return (

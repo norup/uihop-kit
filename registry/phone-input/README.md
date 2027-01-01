@@ -14,12 +14,12 @@ A phone number with its country. Paste it in any style, and it finds the country
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/phone-input.json
 ```
 
-Adds `components/ui/phone-input.tsx` to your app. Brings along [Input](../input), [Select](../select). Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/phone-input.tsx` to your app. Brings along [Input](../input), [Select](../select). Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { PhoneInput } from "@/components/ui/phone-input"
+import { PhoneInput } from "@/components/uihop/phone-input"
 
 const countries = [
   { code: "NO", name: "Norway", dial: "47", example: "406 12 345" },

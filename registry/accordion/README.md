@@ -14,12 +14,12 @@ Rows that open for more detail. A closed row can already show the short answer.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/accordion.json
 ```
 
-Adds `components/ui/accordion.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/accordion.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { Accordion, AccordionItem } from "@/components/ui/accordion"
+import { Accordion, AccordionItem } from "@/components/uihop/accordion"
 
 export function Storage() {
   return (

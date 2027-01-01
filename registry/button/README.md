@@ -14,7 +14,7 @@ Four styles, text and icon sizes, and a pending state that keeps its width.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json
 ```
 
-Adds `components/ui/button.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/button.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
@@ -22,7 +22,7 @@ Adds `components/ui/button.tsx` to your app. Needs no npm package beyond React a
 "use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/uihop/button"
 
 export function SaveButton({ save }: { save: () => Promise<void> }) {
   const [pending, setPending] = useState(false)

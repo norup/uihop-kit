@@ -14,14 +14,14 @@ Put rows in order by dragging, tapping or with the keyboard. An order that was n
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/sortable-list.json
 ```
 
-Adds `components/ui/sortable-list.tsx` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/sortable-list.tsx` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
 import { useState } from "react"
-import { SortableList } from "@/components/ui/sortable-list"
+import { SortableList } from "@/components/uihop/sortable-list"
 
 export function WorkOrder({ jobs, saveOrder }: { jobs: { id: string; label: string }[]; saveOrder: (ids: string[]) => Promise<void> }) {
   const [items, setItems] = useState(jobs)

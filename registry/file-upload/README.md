@@ -14,13 +14,13 @@ Drop or choose files. Each one has its own progress, failure and second try, and
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/file-upload.json
 ```
 
-Adds `components/ui/file-upload.tsx` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/file-upload.tsx` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { FileUpload } from "@/components/ui/file-upload"
+import { FileUpload } from "@/components/uihop/file-upload"
 import { sendFile } from "./send-file" // Yours: (file, { signal, onProgress }) => Promise<string>
 
 export function Papers() {

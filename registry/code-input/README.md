@@ -14,13 +14,13 @@ A one-time code typed on keys that stay down. Paste and phone autofill work, bec
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/code-input.json
 ```
 
-Adds `components/ui/code-input.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/code-input.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
 "use client"
-import { CodeInput } from "@/components/ui/code-input"
+import { CodeInput } from "@/components/uihop/code-input"
 
 export function ConfirmCode({ check }: { check: (code: string) => void }) {
   return <CodeInput name="code" autoFocus onComplete={check} />

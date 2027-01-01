@@ -14,12 +14,12 @@ Shows which source supports each sentence of an answer. The line under a sentenc
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/sources.json
 ```
 
-Adds `components/ui/sources.tsx`, `components/ui/source-rules.ts` to your app. Brings along [Button](../button), [Popover](../popover). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/sources.tsx`, `components/uihop/source-rules.ts` to your app. Brings along [Button](../button), [Popover](../popover). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { Sources, type AnswerPart, type Source } from "@/components/ui/sources"
+import { Sources, type AnswerPart, type Source } from "@/components/uihop/sources"
 
 const sources: Source[] = [{ id: "prices", title: "Slip prices", url: "https://harbour.example/prices" }]
 const answer: AnswerPart[] = [

@@ -14,12 +14,12 @@ How a whole splits into parts. One part has the colour and the centre, small par
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/donut-chart.json
 ```
 
-Adds `components/ui/donut-chart.tsx`, `components/ui/donut-parts.ts` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/donut-chart.tsx`, `components/uihop/donut-parts.ts` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { DonutChart } from "@/components/ui/donut-chart"
+import { DonutChart } from "@/components/uihop/donut-chart"
 
 export function Income() {
   return (

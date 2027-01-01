@@ -14,17 +14,17 @@ A few extra controls next to the button they belong to. Fits near every screen e
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/popover.json
 ```
 
-Adds `components/ui/popover.tsx` to your app. Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/popover.tsx` to your app. Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
 ```tsx
 "use client"
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Field } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { Popover, PopoverClose, PopoverContent, PopoverFooter, PopoverTrigger } from "@/components/ui/popover"
+import { Button } from "@/components/uihop/button"
+import { Field } from "@/components/uihop/field"
+import { Input } from "@/components/uihop/input"
+import { Popover, PopoverClose, PopoverContent, PopoverFooter, PopoverTrigger } from "@/components/uihop/popover"
 
 export function BerthNote({ note, save }: { note: string; save: (note: string) => Promise<void> }) {
   const [open, setOpen] = useState(false)

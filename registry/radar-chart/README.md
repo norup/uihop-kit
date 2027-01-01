@@ -14,12 +14,12 @@ A profile of three to eight qualities on one scale, alone or against another. A 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/radar-chart.json
 ```
 
-Adds `components/ui/radar-chart.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/radar-chart.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { RadarChart } from "@/components/ui/radar-chart"
+import { RadarChart } from "@/components/uihop/radar-chart"
 
 export function Example() {
   return <RadarChart label="Hull survey" max={5} axes={["Hull", "Rigging", "Engine", "Sails"]} shapes={[{ name: "Now", values: [4, 3, 5, 2] }]} />

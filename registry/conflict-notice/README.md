@@ -14,13 +14,13 @@ Someone else saved a change first. Compares both versions word by word and lets 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/conflict-notice.json
 ```
 
-Adds `components/ui/conflict-notice.tsx`, `lib/compare-words.ts` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/conflict-notice.tsx`, `lib/compare-words.ts` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { ConflictNotice, type ConflictField } from "@/components/ui/conflict-notice"
+import { ConflictNotice, type ConflictField } from "@/components/uihop/conflict-notice"
 
 export function BookingConflict({ fields, save }: { fields: ConflictField[]; save: (values: Record<string, string>) => Promise<void> }) {
   return <ConflictNotice person="Aya" when="4 minutes ago" fields={fields} onSave={save} />

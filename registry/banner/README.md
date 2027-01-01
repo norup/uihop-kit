@@ -14,12 +14,12 @@ One important message about the whole page: a note, a problem, or maintenance wi
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/banner.json
 ```
 
-Adds `components/ui/banner.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/banner.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { Banner } from "@/components/ui/banner"
+import { Banner } from "@/components/uihop/banner"
 
 export function Maintenance() {
   return (

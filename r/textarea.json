@@ -17,6 +17,7 @@
     {
       "path": "textarea.tsx",
       "type": "registry:ui",
+      "target": "components/uihop/textarea.tsx",
       "content": "\"use client\"\n\nimport type { ComponentProps } from \"react\"\nimport { Field } from \"@base-ui/react/field\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type TextareaProps = ComponentProps<\"textarea\"> & {\n  /** Grows with the text from `rows` up to 20rem, then scrolls. Older browsers keep the `rows` height. */\n  autoGrow?: boolean\n}\n\nexport function Textarea({ autoGrow = false, rows = 3, className, style, ...props }: TextareaProps) {\n  return (\n    <Field.Control\n      {...(props as Field.Control.Props)}\n      render={<textarea rows={rows} />}\n      // One line height per row, plus the padding and the border.\n      style={autoGrow ? { minHeight: `calc(${rows}lh + 1.25rem + 2px)`, ...style } : style}\n      className={cn(\n        \"block w-full min-w-0 rounded-lg border border-input bg-background px-3 py-2.5 text-base leading-normal text-foreground transition-colors duration-100 outline-none placeholder:text-muted-foreground sm:pointer-fine:text-sm sm:leading-normal\",\n        \"hover:border-foreground/60 focus:border-ring focus:ring-1 focus:ring-ring\",\n        \"aria-invalid:border-destructive aria-invalid:focus:ring-destructive\",\n        \"read-only:bg-muted disabled:pointer-events-none disabled:bg-muted disabled:opacity-60\",\n        autoGrow ? \"field-sizing-content max-h-80 resize-none\" : \"resize-y\",\n        className\n      )}\n    />\n  )\n}\n"
     }
   ],

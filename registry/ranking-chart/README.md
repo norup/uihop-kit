@@ -14,12 +14,12 @@ Who is ahead. Rows move to their new place when the numbers change, so people se
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/ranking-chart.json
 ```
 
-Adds `components/ui/ranking-chart.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/ranking-chart.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { RankingChart } from "@/components/ui/ranking-chart"
+import { RankingChart } from "@/components/uihop/ranking-chart"
 
 export function Example() {
   return <RankingChart label="Hours this month" rows={[{ name: "Aya", value: 42 }, { name: "Tomas", value: 38 }, { name: "Ines", value: 51 }]} />

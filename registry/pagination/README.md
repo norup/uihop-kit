@@ -14,7 +14,7 @@ Goes to any page of a long list, or shows more of it below. Slow and failed page
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/pagination.json
 ```
 
-Adds `components/ui/pagination.tsx` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/pagination.tsx` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
 
 ## Example
 
@@ -23,7 +23,7 @@ Adds `components/ui/pagination.tsx` to your app. Brings along [Button](../button
 
 import { usePathname, useRouter } from "next/navigation"
 
-import { Pagination } from "@/components/ui/pagination"
+import { Pagination } from "@/components/uihop/pagination"
 
 export function InvoicePages({ page, pages }: { page: number; pages: number }) {
   const router = useRouter()

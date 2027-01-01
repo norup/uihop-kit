@@ -14,15 +14,15 @@ A text field that suggests while people type and accepts anything they write. Ol
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/autocomplete.json
 ```
 
-Adds `components/ui/autocomplete.tsx`, `components/ui/text-match.ts` to your app. Brings along [Input](../input). Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/autocomplete.tsx`, `components/uihop/text-match.ts` to your app. Brings along [Input](../input). Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
 ```tsx
 "use client"
 import { useState } from "react"
-import { Autocomplete } from "@/components/ui/autocomplete"
-import { Field } from "@/components/ui/field"
+import { Autocomplete } from "@/components/uihop/autocomplete"
+import { Field } from "@/components/uihop/field"
 
 export function HomePort() {
   const [port, setPort] = useState("")

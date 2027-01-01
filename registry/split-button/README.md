@@ -14,14 +14,14 @@ One usual action, and a menu with other ways to do the same thing.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/split-button.json
 ```
 
-Adds `components/ui/split-button.tsx` to your app. Brings along [Button](../button), [Menu](../menu). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/split-button.tsx` to your app. Brings along [Button](../button), [Menu](../menu). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { MenuItem } from "@/components/ui/menu"
-import { SplitButton } from "@/components/ui/split-button"
+import { MenuItem } from "@/components/uihop/menu"
+import { SplitButton } from "@/components/uihop/split-button"
 
 export function Send({ send }: { send: (when: "now" | "monday") => void }) {
   return (

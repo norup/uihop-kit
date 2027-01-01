@@ -14,12 +14,12 @@ Shows a keyboard shortcut as it is printed on this computer: ⌘ on a Mac, Ctrl 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/shortcut-key.json
 ```
 
-Adds `components/ui/shortcut-key.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/shortcut-key.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { ShortcutKey } from "@/components/ui/shortcut-key"
+import { ShortcutKey } from "@/components/uihop/shortcut-key"
 
 export function SearchHint() {
   return <p>Search <ShortcutKey keys="mod+k" /></p>

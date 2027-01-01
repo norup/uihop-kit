@@ -14,12 +14,12 @@ Turn a pasted list into editable tags. Correct one value without starting over.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/tag-input.json
 ```
 
-Adds `components/ui/tag-input.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/tag-input.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { TagInput } from "@/components/ui/tag-input"
+import { TagInput } from "@/components/uihop/tag-input"
 
 export function Jobs() {
   return <TagInput label="Jobs" name="jobs" defaultTags={["Hull paint"]} hint="Press Enter to add a job." />

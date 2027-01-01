@@ -14,7 +14,7 @@ A word that people gave to a thing. Plain, removable, or a key that filters.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/tag.json
 ```
 
-Adds `components/ui/tag.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/tag.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
@@ -22,7 +22,7 @@ Adds `components/ui/tag.tsx` to your app. Installs `lucide-react@1.96.0`.
 "use client"
 
 import { useState } from "react"
-import { Tag } from "@/components/ui/tag"
+import { Tag } from "@/components/uihop/tag"
 
 export function WoodenOnly() {
   const [wooden, setWooden] = useState(false)

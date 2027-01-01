@@ -14,13 +14,13 @@ Accept a proposed text part by part. Both versions of each change stand in the t
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/diff-view.json
 ```
 
-Adds `components/ui/diff-view.tsx`, `components/ui/diff-rules.ts` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/diff-view.tsx`, `components/uihop/diff-rules.ts` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { DiffView } from "@/components/ui/diff-view"
+import { DiffView } from "@/components/uihop/diff-view"
 
 export function NoteProposal({ note, proposal, writing, save }: { note: string; proposal: string; writing: boolean; save: (text: string) => Promise<void> }) {
   return <DiffView before={note} after={proposal} status={writing ? "writing" : "ready"} onApply={save} />

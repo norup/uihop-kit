@@ -14,13 +14,13 @@ Why a page is closed for this person, who can open it, and a bell to ask each of
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/permission-notice.json
 ```
 
-Adds `components/ui/permission-notice.tsx` to your app. Brings along [Field](../field), [Textarea](../textarea). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/permission-notice.tsx` to your app. Brings along [Field](../field), [Textarea](../textarea). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { PermissionNotice, type PermissionHelper } from "@/components/ui/permission-notice"
+import { PermissionNotice, type PermissionHelper } from "@/components/uihop/permission-notice"
 
 export function InvoicesClosed({ owners, ask }: { owners: PermissionHelper[]; ask: (id: string, reason: string) => Promise<void> }) {
   return (

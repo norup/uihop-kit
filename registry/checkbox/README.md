@@ -14,7 +14,7 @@ A native checkbox with a label, a description and a dash for partly selected lis
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/checkbox.json
 ```
 
-Adds `components/ui/checkbox.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/checkbox.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
@@ -22,7 +22,7 @@ Adds `components/ui/checkbox.tsx` to your app. Installs `lucide-react@1.96.0`.
 "use client"
 
 import { useState } from "react"
-import { Checkbox } from "@/components/ui/checkbox"
+import { Checkbox } from "@/components/uihop/checkbox"
 
 const boats = ["Sleipner", "Marlin", "Tove"]
 

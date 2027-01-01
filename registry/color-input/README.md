@@ -14,12 +14,12 @@ Pick a swatch, use the device picker or paste a hex value. See which text colour
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/color-input.json
 ```
 
-Adds `components/ui/color-input.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/color-input.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { ColorInput } from "@/components/ui/color-input"
+import { ColorInput } from "@/components/uihop/color-input"
 
 export function HullColour() {
   return <ColorInput label="Hull colour" name="hull" defaultValue="#2347D9" />

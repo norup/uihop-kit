@@ -15,6 +15,7 @@
     {
       "path": "reveal.tsx",
       "type": "registry:ui",
+      "target": "components/uihop/reveal.tsx",
       "content": "\"use client\"\n\nimport { useEffect, useRef, type ComponentProps } from \"react\"\n\nexport type RevealProps = Omit<ComponentProps<\"div\">, \"ref\"> & {\n  /** Milliseconds to wait, for things that arrive one after another. Keep the sum under 200. */\n  delay?: number\n}\n\n/** Its content rises into place the first time it is scrolled into view. Without JavaScript it is simply there. */\nexport function Reveal({ delay = 0, ...props }: RevealProps) {\n  const box = useRef<HTMLDivElement>(null)\n  useEffect(() => {\n    const node = box.current\n    if (!node || matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return\n    let first = true\n    const watch = new IntersectionObserver(([entry]) => {\n      // What is visible at the start stays still. It must not disappear under somebody's eyes.\n      if (entry?.isIntersecting) {\n        watch.disconnect()\n        if (!first) node.animate({ opacity: [0, 1], translate: [\"0 16px\", \"0 0\"] }, { duration: 400, delay, easing: \"cubic-bezier(.2,0,0,1)\", fill: \"backwards\" })\n      }\n      first = false\n    })\n    watch.observe(node)\n    return () => watch.disconnect()\n  }, [delay])\n  return <div {...props} ref={box} />\n}\n"
     }
   ],

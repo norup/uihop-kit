@@ -14,12 +14,12 @@ One text or icon takes the place of another, such as Copy and Copied. Nothing ar
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/swap.json
 ```
 
-Adds `components/ui/swap.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/swap.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { Swap } from "@/components/ui/swap"
+import { Swap } from "@/components/uihop/swap"
 
 export function CopyLabel({ copied }: { copied: boolean }) {
   return <Swap show={copied ? "done" : "copy"} options={{ copy: "Copy", done: "Copied" }} />

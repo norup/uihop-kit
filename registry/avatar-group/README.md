@@ -14,12 +14,12 @@ Overlapping people with initials, a dashed ring for invited ones and a count for
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/avatar-group.json
 ```
 
-Adds `components/ui/avatar-group.tsx` to your app. Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/avatar-group.tsx` to your app. Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
 ```tsx
-import { Avatar, AvatarGroup } from "@/components/ui/avatar-group"
+import { Avatar, AvatarGroup } from "@/components/uihop/avatar-group"
 
 const people = [
   { name: "Ines Halden" },

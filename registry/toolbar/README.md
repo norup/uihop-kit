@@ -14,7 +14,7 @@ Tools in groups. One Tab stop, then the arrow keys. A tool that is on stays down
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/toolbar.json
 ```
 
-Adds `components/ui/toolbar.tsx` to your app. Brings along [Tooltip](../tooltip). Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/toolbar.tsx` to your app. Brings along [Tooltip](../tooltip). Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
@@ -24,7 +24,7 @@ Adds `components/ui/toolbar.tsx` to your app. Brings along [Tooltip](../tooltip)
 import { useState } from "react"
 import { Bold, Undo2 } from "lucide-react"
 
-import { Toolbar, ToolbarButton, ToolbarGroup } from "@/components/ui/toolbar"
+import { Toolbar, ToolbarButton, ToolbarGroup } from "@/components/uihop/toolbar"
 
 export function SignTools({ onUndo }: { onUndo?: () => void }) {
   const [bold, setBold] = useState(false)

@@ -14,12 +14,12 @@ Steps people go through and where they leave. The largest loss is said in words 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/funnel-chart.json
 ```
 
-Adds `components/ui/funnel-chart.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/funnel-chart.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { FunnelChart } from "@/components/ui/funnel-chart"
+import { FunnelChart } from "@/components/uihop/funnel-chart"
 
 export function Bookings() {
   return (

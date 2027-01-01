@@ -14,14 +14,14 @@ A dialog with a fixed header and footer around a scrolling body. On phones it be
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/dialog.json
 ```
 
-Adds `components/ui/dialog.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
+Adds `components/uihop/dialog.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { Button } from "@/components/ui/button"
-import { Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger } from "@/components/ui/dialog"
+import { Button } from "@/components/uihop/button"
+import { Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger } from "@/components/uihop/dialog"
 
 export function RemoveBoat({ onRemove }: { onRemove: () => void }) {
   return (

@@ -14,12 +14,12 @@ Its content rises into place the first time it is scrolled into view. Always vis
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/reveal.json
 ```
 
-Adds `components/ui/reveal.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/reveal.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { Reveal } from "@/components/ui/reveal"
+import { Reveal } from "@/components/uihop/reveal"
 
 export function Example() {
   return <Reveal><h2>How the yard works in winter</h2></Reveal>

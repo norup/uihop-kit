@@ -14,12 +14,12 @@ How far one task is, with words for what is happening. For a known and an unknow
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/progress.json
 ```
 
-Adds `components/ui/progress.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
+Adds `components/uihop/progress.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { Progress } from "@/components/ui/progress"
+import { Progress } from "@/components/uihop/progress"
 
 export function Upload({ sent, total }: { sent: number; total: number }) {
   return <Progress label={sent < total ? "Sending photos" : "Photos sent"} value={sent} max={total} detail={`${sent} of ${total} photos`} />

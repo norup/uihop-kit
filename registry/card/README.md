@@ -14,12 +14,12 @@ One thing that people can recognise, open or act on. The whole card opens it, an
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/card.json
 ```
 
-Adds `components/ui/card.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/card.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { Card } from "@/components/ui/card"
+import { Card } from "@/components/uihop/card"
 
 export function BoatCard() {
   return (

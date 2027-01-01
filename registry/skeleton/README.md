@@ -14,12 +14,12 @@ The shape of what is coming. Text lines take exactly the height of the real text
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/skeleton.json
 ```
 
-Adds `components/ui/skeleton.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/skeleton.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { Skeleton, SkeletonGroup, SkeletonText } from "@/components/ui/skeleton"
+import { Skeleton, SkeletonGroup, SkeletonText } from "@/components/uihop/skeleton"
 
 export function BoatsLoading() {
   return (

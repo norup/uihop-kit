@@ -14,13 +14,13 @@ A limit is reached. Shows what stopped, what still works, and the ways on with t
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/limit-notice.json
 ```
 
-Adds `components/ui/limit-notice.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/limit-notice.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
 "use client"
-import { LimitNotice } from "@/components/ui/limit-notice"
+import { LimitNotice } from "@/components/uihop/limit-notice"
 
 export function PlacesFull({ addPlaces }: { addPlaces: () => Promise<void> }) {
   return (

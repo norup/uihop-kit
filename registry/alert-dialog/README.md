@@ -14,14 +14,14 @@ For something that cannot be undone. Says exactly what is lost, can ask to type 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/alert-dialog.json
 ```
 
-Adds `components/ui/alert-dialog.tsx` to your app. Brings along [Button](../button). Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
+Adds `components/uihop/alert-dialog.tsx` to your app. Brings along [Button](../button). Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { AlertDialog } from "@/components/ui/alert-dialog"
-import { Button } from "@/components/ui/button"
+import { AlertDialog } from "@/components/uihop/alert-dialog"
+import { Button } from "@/components/uihop/button"
 
 type Boat = { name: string; workOrders: number; photos: number }
 

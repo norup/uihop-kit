@@ -14,7 +14,7 @@ Find and do anything from the keyboard: groups, recent commands, search results 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/command-menu.json
 ```
 
-Adds `components/ui/command-menu.tsx`, `components/ui/command-search.ts` to your app. Brings along [Button](../button). Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
+Adds `components/uihop/command-menu.tsx`, `components/uihop/command-search.ts` to your app. Brings along [Button](../button). Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
 
 ## Example
 
@@ -22,7 +22,7 @@ Adds `components/ui/command-menu.tsx`, `components/ui/command-search.ts` to your
 "use client"
 import { useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
-import { CommandMenu, CommandMenuTrigger, type CommandGroup } from "@/components/ui/command-menu"
+import { CommandMenu, CommandMenuTrigger, type CommandGroup } from "@/components/uihop/command-menu"
 
 type Boat = { id: string; name: string; berth: string }
 

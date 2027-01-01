@@ -14,12 +14,12 @@ Text in which personal data is covered. Each bar says what kind of thing is unde
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/private-text.json
 ```
 
-Adds `components/ui/private-text.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/private-text.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { PrivateText } from "@/components/ui/private-text"
+import { PrivateText } from "@/components/uihop/private-text"
 
 export function Message() {
   return <PrivateText text={["Call ", { hidden: "name" }, " at ", { hidden: "phone" }, " before noon."]} />

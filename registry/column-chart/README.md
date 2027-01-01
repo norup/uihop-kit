@@ -14,12 +14,12 @@ Compares up to three things in each group, side by side or stacked. Values below
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/column-chart.json
 ```
 
-Adds `components/ui/column-chart.tsx` to your app. Brings along [Line chart](../line-chart). Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/column-chart.tsx` to your app. Brings along [Line chart](../line-chart). Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { ColumnChart } from "@/components/ui/column-chart"
+import { ColumnChart } from "@/components/uihop/column-chart"
 
 export function Example() {
   return <ColumnChart label="Lifts per quarter" groups={["Q1", "Q2", "Q3", "Q4"]} series={[{ name: "2026", values: [48, 131, 96, 72] }, { name: "2025", values: [41, 118, 102, 60] }]} />

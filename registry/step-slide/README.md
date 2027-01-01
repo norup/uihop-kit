@@ -14,14 +14,14 @@ Steps that come from the side they belong to, so people feel if they go on or ba
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/step-slide.json
 ```
 
-Adds `components/ui/step-slide.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/step-slide.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
 "use client"
 import { useState } from "react"
-import { StepSlide } from "@/components/ui/step-slide"
+import { StepSlide } from "@/components/uihop/step-slide"
 
 export function Steps() {
   const [step, setStep] = useState(0)

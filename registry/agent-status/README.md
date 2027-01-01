@@ -14,12 +14,12 @@ What an agent is doing now: working, waiting for you, stuck, done or stopped. Th
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/agent-status.json
 ```
 
-Adds `components/ui/agent-status.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/agent-status.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { AgentStatus } from "@/components/ui/agent-status"
+import { AgentStatus } from "@/components/uihop/agent-status"
 
 export function Row() {
   return (

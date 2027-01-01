@@ -14,12 +14,12 @@ How much of a limit is used. It says what happens at the end before the end is r
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/meter.json
 ```
 
-Adds `components/ui/meter.tsx` to your app. Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/meter.tsx` to your app. Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
 ```tsx
-import { Meter } from "@/components/ui/meter"
+import { Meter } from "@/components/uihop/meter"
 
 export function Storage({ used }: { used: number }) {
   return (

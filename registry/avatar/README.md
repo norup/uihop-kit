@@ -14,12 +14,12 @@ One person or one company. Initials stand in for a picture that is loading, miss
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/avatar.json
 ```
 
-Adds `components/ui/avatar.tsx` to your app. Brings along [Avatar group](../avatar-group). Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/avatar.tsx` to your app. Brings along [Avatar group](../avatar-group). Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { Avatar } from "@/components/ui/avatar"
+import { Avatar } from "@/components/uihop/avatar"
 
 export function Owner() {
   return (

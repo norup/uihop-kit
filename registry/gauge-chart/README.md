@@ -14,12 +14,12 @@ One value on a dial. The needle turns to each new value, and words say if it is 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/gauge-chart.json
 ```
 
-Adds `components/ui/gauge-chart.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/gauge-chart.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { GaugeChart } from "@/components/ui/gauge-chart"
+import { GaugeChart } from "@/components/uihop/gauge-chart"
 
 export function Example() {
   return <GaugeChart label="North hall" value={6.5} min={-10} max={20} good={[4, 12]} format={{ style: "unit", unit: "celsius" }} />

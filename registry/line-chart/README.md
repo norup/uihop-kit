@@ -14,12 +14,12 @@ Change over time for one to three lines. Missing days are gaps, an unfinished da
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/line-chart.json
 ```
 
-Adds `components/ui/line-chart.tsx`, `components/ui/chart-scale.ts` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/line-chart.tsx`, `components/uihop/chart-scale.ts` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { LineChart } from "@/components/ui/line-chart"
+import { LineChart } from "@/components/uihop/line-chart"
 
 export function Lifts() {
   return (

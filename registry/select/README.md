@@ -14,13 +14,13 @@ One choice from a list, with descriptions and full keyboard support.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/select.json
 ```
 
-Adds `components/ui/select.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
+Adds `components/uihop/select.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { Field } from "@/components/ui/field"
-import { Select } from "@/components/ui/select"
+import { Field } from "@/components/uihop/field"
+import { Select } from "@/components/uihop/select"
 
 const halls = [
   { value: "a", label: "Hall A", description: "Heated, up to 9 m" },

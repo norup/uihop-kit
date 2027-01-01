@@ -14,12 +14,12 @@ What happened, when and by whom, grouped by day. Quiet times show as a break in 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/timeline.json
 ```
 
-Adds `components/ui/timeline.tsx` to your app. Brings along [Avatar group](../avatar-group). Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/timeline.tsx` to your app. Brings along [Avatar group](../avatar-group). Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { Timeline } from "@/components/ui/timeline"
+import { Timeline } from "@/components/uihop/timeline"
 
 export function History() {
   return (

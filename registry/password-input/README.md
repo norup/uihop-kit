@@ -14,12 +14,12 @@ Reveal a password briefly and show a local strength estimate for new passwords.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/password-input.json
 ```
 
-Adds `components/ui/password-input.tsx` to your app. Brings along [Input](../input). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/password-input.tsx` to your app. Brings along [Input](../input). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { PasswordInput } from "@/components/ui/password-input"
+import { PasswordInput } from "@/components/uihop/password-input"
 
 export function Password() {
   return <><label htmlFor="password">Password</label>

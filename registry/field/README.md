@@ -14,7 +14,7 @@ Connects a label, a hint and an error to one control.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/field.json
 ```
 
-Adds `components/ui/field.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
+Adds `components/uihop/field.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
 
 ## Example
 
@@ -22,8 +22,8 @@ Adds `components/ui/field.tsx` to your app. Installs `@base-ui/react@1.10.0`, `l
 "use client"
 
 import { useState } from "react"
-import { Field } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
+import { Field } from "@/components/uihop/field"
+import { Input } from "@/components/uihop/input"
 
 export function EmailField() {
   const [error, setError] = useState("")

@@ -14,12 +14,12 @@ What is left of a budget, and if the next step fits. The cost of the next step s
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/usage-meter.json
 ```
 
-Adds `components/ui/usage-meter.tsx`, `components/ui/usage-rules.ts` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/usage-meter.tsx`, `components/uihop/usage-rules.ts` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { UsageMeter } from "@/components/ui/usage-meter"
+import { UsageMeter } from "@/components/uihop/usage-meter"
 
 export function Budget({ used, limit, next }: { used: number | null; limit: number; next: number | null }) {
   return <UsageMeter label="AI budget for January" used={used} limit={limit} next={next} currency="EUR" resets="on 1 February" />

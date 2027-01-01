@@ -14,12 +14,12 @@ Activity by day over weeks. Squares grow with the number, a day without data is 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/activity-heatmap.json
 ```
 
-Adds `components/ui/activity-heatmap.tsx`, `components/ui/heatmap-days.ts` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/activity-heatmap.tsx`, `components/uihop/heatmap-days.ts` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { ActivityHeatmap } from "@/components/ui/activity-heatmap"
+import { ActivityHeatmap } from "@/components/uihop/activity-heatmap"
 
 export function Lifts() {
   return (

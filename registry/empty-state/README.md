@@ -14,13 +14,13 @@ A list before its first item, with the first step in the place of that item. Als
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/empty-state.json
 ```
 
-Adds `components/ui/empty-state.tsx` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/empty-state.tsx` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { EmptyState, NoResults, type NoResultsCondition } from "@/components/ui/empty-state"
+import { EmptyState, NoResults, type NoResultsCondition } from "@/components/uihop/empty-state"
 
 export function BoatsEmpty({ conditions, onRemove, onClear }: { conditions: NoResultsCondition[]; onRemove: (id: string) => void; onClear: () => void }) {
   if (conditions.length > 0) return <NoResults conditions={conditions} onRemove={onRemove} onClear={onClear} />

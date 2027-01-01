@@ -14,15 +14,15 @@ The actions of a row or card where the person right clicks or holds a finger.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/context-menu.json
 ```
 
-Adds `components/ui/context-menu.tsx` to your app. Brings along [Menu](../menu). Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/context-menu.tsx` to your app. Brings along [Menu](../menu). Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { ContextMenu } from "@/components/ui/context-menu"
-import { Button } from "@/components/ui/button"
-import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu"
+import { ContextMenu } from "@/components/uihop/context-menu"
+import { Button } from "@/components/uihop/button"
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/uihop/menu"
 
 export function BoatRow({ onRename }: { onRename: () => void }) {
   const items = <MenuItem onClick={onRename}>Rename</MenuItem>

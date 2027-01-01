@@ -14,13 +14,13 @@ For a short wait. Shows nothing at first, so a fast answer does not flicker.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/spinner.json
 ```
 
-Adds `components/ui/spinner.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/spinner.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
 "use client"
-import { Spinner } from "@/components/ui/spinner"
+import { Spinner } from "@/components/uihop/spinner"
 
 export function Tide({ height }: { height?: string }) {
   return <p>High tide: {height ?? <Spinner label="Checking the tide" />}</p>

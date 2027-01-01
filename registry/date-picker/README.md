@@ -14,7 +14,7 @@ Type a date in your own way or pick it. A calendar page shows the day that was u
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/date-picker.json
 ```
 
-Adds `components/ui/date-picker.tsx`, `components/ui/date-box.tsx`, `components/ui/calendar-grid.tsx`, `components/ui/date-reading.ts` to your app. Brings along [Button](../button), [Popover](../popover), [Drawer](../drawer). Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
+Adds `components/uihop/date-picker.tsx`, `components/uihop/date-box.tsx`, `components/uihop/calendar-grid.tsx`, `components/uihop/date-reading.ts` to your app. Brings along [Button](../button), [Popover](../popover), [Drawer](../drawer). Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
 
 ## Example
 
@@ -22,8 +22,8 @@ Adds `components/ui/date-picker.tsx`, `components/ui/date-box.tsx`, `components/
 "use client"
 
 import { useState } from "react"
-import { DatePicker } from "@/components/ui/date-picker"
-import { Field } from "@/components/ui/field"
+import { DatePicker } from "@/components/uihop/date-picker"
+import { Field } from "@/components/uihop/field"
 
 export function LiftField({ booked, today }: { booked: Record<string, string>; today: string }) {
   const [day, setDay] = useState<string | null>(null)

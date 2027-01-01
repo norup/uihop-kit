@@ -14,13 +14,13 @@ Two panels with a handle between them. Remembers the size, works with the keyboa
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/resizable-panels.json
 ```
 
-Adds `components/ui/resizable-panels.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/resizable-panels.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
 "use client"
-import { ResizablePanels } from "@/components/ui/resizable-panels"
+import { ResizablePanels } from "@/components/uihop/resizable-panels"
 
 export function Yard() {
   return <ResizablePanels className="h-96" label="Width of the boat list" saveAs="boats" defaultSize={35} first={<p>Boats</p>} second={<p>Kestrel</p>} />

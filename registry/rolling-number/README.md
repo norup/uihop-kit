@@ -14,12 +14,12 @@ A number that rolls to its new value like a counter. Works with currencies, unit
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/rolling-number.json
 ```
 
-Adds `components/ui/rolling-number.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/rolling-number.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { RollingNumber } from "@/components/ui/rolling-number"
+import { RollingNumber } from "@/components/uihop/rolling-number"
 
 export function Example() {
   return <p className="text-4xl font-semibold"><RollingNumber value={18400} format={{ style: "currency", currency: "EUR" }} /></p>

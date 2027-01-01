@@ -14,14 +14,14 @@ Sign in again on top of the page, without losing what was typed. Shows the perso
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/session-ended.json
 ```
 
-Adds `components/ui/session-ended.tsx` to your app. Brings along [Button](../button), [Dialog](../dialog), [Field](../field), [Password input](../password-input). Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/session-ended.tsx` to your app. Brings along [Button](../button), [Dialog](../dialog), [Field](../field), [Password input](../password-input). Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
 "use client"
 import { useState } from "react"
-import { SessionEnded } from "@/components/ui/session-ended"
+import { SessionEnded } from "@/components/uihop/session-ended"
 
 export function Notes({ account, save, signIn }: { account: string; save: (text: string) => Promise<{ signedOut: boolean }>; signIn: (password: string) => Promise<void> }) {
   const [text, setText] = useState("")

@@ -19,6 +19,7 @@ UIHop is a free, MIT-licensed set of React components. They are copied into the 
 4. Never pass `--overwrite` without asking. The user may have changed a file with the same name.
 
 ## Use
+- Components are in `components/uihop/`. Those in `components/ui/` belong to shadcn/ui: leave them as they are, and mind which button you import.
 - Start from the example on the page. Do not invent props.
 - Match the brand with shadcn variables such as `--primary` in the global CSS, not in the component files.
 - Connect real data and real errors. The components show failures, but the app must report them.

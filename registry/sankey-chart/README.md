@@ -14,12 +14,12 @@ Where something comes from and where it goes. Press a name on either side to fol
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/sankey-chart.json
 ```
 
-Adds `components/ui/sankey-chart.tsx`, `components/ui/sankey-layout.ts` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/sankey-chart.tsx`, `components/uihop/sankey-layout.ts` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { SankeyChart } from "@/components/ui/sankey-chart"
+import { SankeyChart } from "@/components/uihop/sankey-chart"
 
 export function Example() {
   return <SankeyChart label="Where the income goes" links={[{ from: "Storage", to: "Wages", value: 5200 }, { from: "Storage", to: "Rent", value: 2100 }, { from: "Rigging", to: "Wages", value: 3900 }]} />

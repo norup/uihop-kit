@@ -14,12 +14,12 @@ A picture in a frame that has its final size from the start. A missing one says 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/picture.json
 ```
 
-Adds `components/ui/picture.tsx` to your app. Brings along [Button](../button). Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/picture.tsx` to your app. Brings along [Button](../button). Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { Picture } from "@/components/ui/picture"
+import { Picture } from "@/components/uihop/picture"
 
 export function Hull() {
   return <Picture src="/kestrel.jpg" alt="Kestrel on land, seen from the port side" width={1200} height={800} />

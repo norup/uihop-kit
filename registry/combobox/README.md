@@ -14,14 +14,14 @@ Search a list and choose one result. Closing the list keeps the previous choice.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/combobox.json
 ```
 
-Adds `components/ui/combobox.tsx` to your app. Installs `lucide-react@1.96.0`, `@base-ui/react@1.10.0`.
+Adds `components/uihop/combobox.tsx` to your app. Installs `lucide-react@1.96.0`, `@base-ui/react@1.10.0`.
 
 ## Example
 
 ```tsx
 "use client"
 import { useState } from "react"
-import { Combobox, type Choice } from "@/components/ui/combobox"
+import { Combobox, type Choice } from "@/components/uihop/combobox"
 
 export function Boat() {
   const [boat, choose] = useState<Choice | null>(null)

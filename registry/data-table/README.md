@@ -14,14 +14,14 @@ Find, sort, tick and change thousands of rows. It says exactly what is selected,
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/data-table.json
 ```
 
-Adds `components/ui/data-table.tsx`, `components/ui/table-rules.ts` to your app. Brings along [Button](../button), [Checkbox](../checkbox), [Empty state](../empty-state), [Input](../input), [Load error](../load-error), [Menu](../menu), [Popover](../popover), [Table](../table). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/data-table.tsx`, `components/uihop/table-rules.ts` to your app. Brings along [Button](../button), [Checkbox](../checkbox), [Empty state](../empty-state), [Input](../input), [Load error](../load-error), [Menu](../menu), [Popover](../popover), [Table](../table). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
 
-import { DataTable, type DataColumn } from "@/components/ui/data-table"
+import { DataTable, type DataColumn } from "@/components/uihop/data-table"
 
 type Boat = { id: string; name: string; berth: string; length: number }
 const columns: DataColumn<Boat>[] = [

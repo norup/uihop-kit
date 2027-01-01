@@ -14,13 +14,13 @@ Stands where content would be when it did not load. Retries on request, and by i
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/load-error.json
 ```
 
-Adds `components/ui/load-error.tsx` to your app. Brings along [Button](../button). Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/load-error.tsx` to your app. Brings along [Button](../button). Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
 "use client"
-import { LoadError } from "@/components/ui/load-error"
+import { LoadError } from "@/components/uihop/load-error"
 
 export function OrdersError({ reload }: { reload: () => Promise<void> }) {
   return (

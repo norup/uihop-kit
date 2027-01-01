@@ -14,12 +14,12 @@ A short status in words. Each tone has its own shape as well as its colour.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/badge.json
 ```
 
-Adds `components/ui/badge.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/badge.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@/components/uihop/badge"
 
 export function InvoiceStatus({ paid }: { paid: boolean }) {
   return paid ? <Badge tone="positive">Paid</Badge> : <Badge tone="warning">Due tomorrow</Badge>

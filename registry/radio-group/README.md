@@ -14,12 +14,12 @@ One choice from a few short options. The chosen key stays down.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/radio-group.json
 ```
 
-Adds `components/ui/radio-group.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/radio-group.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { RadioGroup } from "@/components/ui/radio-group"
+import { RadioGroup } from "@/components/uihop/radio-group"
 
 export function SlotChoice() {
   return (

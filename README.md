@@ -79,15 +79,15 @@ Then install by name, several at a time:
 npx shadcn@latest add @uihop/button @uihop/dialog @uihop/sankey-chart
 ```
 
-Everything a component needs comes along with it. Use it like any file of yours:
+Everything a component needs comes along with it. The files go to `components/uihop/`, beside your `components/ui/`. Use it like any file of yours:
 
 ```tsx
-import { LoadError } from "@/components/ui/load-error"
+import { LoadError } from "@/components/uihop/load-error"
 
 <LoadError title="Today's orders did not load" onRetry={loadOrders} />
 ```
 
-Prefer to copy? Open a component in [`registry`](registry) and take its files. `registryDependencies` in its `item.json` names the others it needs.
+Prefer to copy? Open a component in [`registry`](registry) and take its files. `registryDependencies` in its `item.json` names the others it needs. Change `@/components/ui/` in the imports to the folder where you put them.
 
 ## See it move
 
@@ -366,8 +366,8 @@ Yes. Everything in this repository is under the MIT licence, for personal, clien
 **How is it different from shadcn/ui?**
 It works with shadcn, not instead of it. The same command installs it and the same variables colour it. UIHop adds components that shadcn/ui does not aim at: lost connections, edit conflicts, ended sessions, undo, advanced charts, motion, and interfaces for AI products.
 
-**Will it overwrite my components?**
-Some names are the same as in shadcn/ui, such as `button` and `dialog`. The shadcn tool asks before it replaces a file. Commit first, then compare.
+**Will it overwrite my shadcn/ui components?**
+No. UIHop has its own folder, `components/uihop/`, so its button and yours live side by side. When you install a component again, the shadcn tool asks before it replaces a file.
 
 **Which packages does it add?**
 Many components add none. The others use [Base UI](https://base-ui.com) for difficult behaviour and [Lucide](https://lucide.dev) for icons. Each page lists the exact versions. The charts use no chart library.

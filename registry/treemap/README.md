@@ -14,12 +14,12 @@ Many parts of a whole, by area. Press any box to read its name, value and share.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/treemap.json
 ```
 
-Adds `components/ui/treemap.tsx`, `components/ui/treemap-layout.ts` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/treemap.tsx`, `components/uihop/treemap-layout.ts` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { Treemap } from "@/components/ui/treemap"
+import { Treemap } from "@/components/uihop/treemap"
 
 export function Example() {
   return <Treemap label="Storage by folder" parts={[{ name: "Photos", value: 28 }, { name: "Surveys", value: 9 }, { name: "Invoices", value: 2 }]} format={{ style: "unit", unit: "gigabyte" }} />

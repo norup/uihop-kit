@@ -14,7 +14,7 @@ Items inside items. What is inside loads when it is opened, and a failed load ca
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/tree.json
 ```
 
-Adds `components/ui/tree.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/tree.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
@@ -23,7 +23,7 @@ Adds `components/ui/tree.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 import { useState } from "react"
 
-import { Tree, type TreeItem } from "@/components/ui/tree"
+import { Tree, type TreeItem } from "@/components/uihop/tree"
 
 const items: TreeItem[] = [
   { id: "contract", label: "Contract" },

@@ -14,13 +14,13 @@ What the agent can see with the next message. Each entry can be removed, and an 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/context-list.json
 ```
 
-Adds `components/ui/context-list.tsx` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/context-list.tsx` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { ContextList, type ContextItem } from "@/components/ui/context-list"
+import { ContextList, type ContextItem } from "@/components/uihop/context-list"
 
 export function BeforeSending({ items, remove }: { items: ContextItem[]; remove: (id: string) => void }) {
   return <ContextList items={items} onRemove={remove} />

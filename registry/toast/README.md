@@ -14,14 +14,14 @@ Short messages in the corner, with an optional action. Errors stay until they ar
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/toast.json
 ```
 
-Adds `components/ui/toast.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
+Adds `components/uihop/toast.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { Button } from "@/components/ui/button"
-import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/uihop/button"
+import { toast } from "@/components/uihop/toast"
 
 // Once, around the app: <ToastProvider>{children}</ToastProvider>
 export function ArchiveButton({ archive, restore }: { archive: () => Promise<void>; restore: () => void }) {

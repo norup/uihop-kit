@@ -14,7 +14,7 @@ An amount with its currency always in view. Reads both decimal styles, and asks 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/money-input.json
 ```
 
-Adds `components/ui/money-input.tsx` to your app. Brings along [Button](../button). Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/money-input.tsx` to your app. Brings along [Button](../button). Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
@@ -22,8 +22,8 @@ Adds `components/ui/money-input.tsx` to your app. Brings along [Button](../butto
 "use client"
 
 import { useState } from "react"
-import { Field } from "@/components/ui/field"
-import { MoneyInput } from "@/components/ui/money-input"
+import { Field } from "@/components/uihop/field"
+import { MoneyInput } from "@/components/uihop/money-input"
 
 export function DepositField() {
   const [amount, setAmount] = useState<number | null>(310)

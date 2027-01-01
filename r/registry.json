@@ -20,7 +20,8 @@
       "files": [
         {
           "path": "accordion.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/accordion.tsx"
         }
       ],
       "meta": {
@@ -43,11 +44,13 @@
       "files": [
         {
           "path": "activity-heatmap.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/activity-heatmap.tsx"
         },
         {
           "path": "heatmap-days.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/heatmap-days.ts"
         }
       ],
       "meta": {
@@ -72,7 +75,8 @@
       "files": [
         {
           "path": "agent-status.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/agent-status.tsx"
         }
       ],
       "meta": {
@@ -99,7 +103,8 @@
       "files": [
         {
           "path": "alert-dialog.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/alert-dialog.tsx"
         }
       ],
       "meta": {
@@ -127,7 +132,8 @@
       "files": [
         {
           "path": "answer-feedback.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/answer-feedback.tsx"
         }
       ],
       "meta": {
@@ -151,7 +157,8 @@
       "files": [
         {
           "path": "area-chart.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/area-chart.tsx"
         }
       ],
       "meta": {
@@ -176,11 +183,13 @@
       "files": [
         {
           "path": "autocomplete.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/autocomplete.tsx"
         },
         {
           "path": "text-match.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/text-match.ts"
         }
       ],
       "meta": {
@@ -204,7 +213,8 @@
       "files": [
         {
           "path": "avatar.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/avatar.tsx"
         }
       ],
       "meta": {
@@ -229,7 +239,8 @@
       "files": [
         {
           "path": "avatar-group.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/avatar-group.tsx"
         }
       ],
       "meta": {
@@ -252,7 +263,8 @@
       "files": [
         {
           "path": "badge.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/badge.tsx"
         }
       ],
       "meta": {
@@ -277,7 +289,8 @@
       "files": [
         {
           "path": "banner.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/banner.tsx"
         }
       ],
       "meta": {
@@ -300,7 +313,8 @@
       "files": [
         {
           "path": "bar-chart.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/bar-chart.tsx"
         }
       ],
       "meta": {
@@ -325,7 +339,8 @@
       "files": [
         {
           "path": "breadcrumbs.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/breadcrumbs.tsx"
         }
       ],
       "meta": {
@@ -348,7 +363,8 @@
       "files": [
         {
           "path": "button.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/button.tsx"
         }
       ],
       "meta": {
@@ -375,15 +391,18 @@
       "files": [
         {
           "path": "calendar.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/calendar.tsx"
         },
         {
           "path": "calendar-views.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/calendar-views.tsx"
         },
         {
           "path": "calendar-rules.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/calendar-rules.ts"
         }
       ],
       "meta": {
@@ -406,7 +425,8 @@
       "files": [
         {
           "path": "card.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/card.tsx"
         }
       ],
       "meta": {
@@ -431,7 +451,8 @@
       "files": [
         {
           "path": "carousel.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/carousel.tsx"
         }
       ],
       "meta": {
@@ -456,7 +477,8 @@
       "files": [
         {
           "path": "checkbox.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/checkbox.tsx"
         }
       ],
       "meta": {
@@ -480,7 +502,8 @@
       "files": [
         {
           "path": "code-block.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/code-block.tsx"
         }
       ],
       "meta": {
@@ -503,7 +526,8 @@
       "files": [
         {
           "path": "code-input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/code-input.tsx"
         }
       ],
       "meta": {
@@ -528,7 +552,8 @@
       "files": [
         {
           "path": "color-input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/color-input.tsx"
         }
       ],
       "meta": {
@@ -552,7 +577,8 @@
       "files": [
         {
           "path": "column-chart.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/column-chart.tsx"
         }
       ],
       "meta": {
@@ -578,7 +604,8 @@
       "files": [
         {
           "path": "combobox.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/combobox.tsx"
         }
       ],
       "meta": {
@@ -605,11 +632,13 @@
       "files": [
         {
           "path": "command-menu.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/command-menu.tsx"
         },
         {
           "path": "command-search.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/command-search.ts"
         }
       ],
       "meta": {
@@ -635,7 +664,8 @@
       "files": [
         {
           "path": "conflict-notice.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/conflict-notice.tsx"
         },
         {
           "path": "compare-words.ts",
@@ -666,7 +696,8 @@
       "files": [
         {
           "path": "context-list.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/context-list.tsx"
         }
       ],
       "meta": {
@@ -692,7 +723,8 @@
       "files": [
         {
           "path": "context-menu.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/context-menu.tsx"
         }
       ],
       "meta": {
@@ -719,7 +751,8 @@
       "files": [
         {
           "path": "copy-button.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/copy-button.tsx"
         }
       ],
       "meta": {
@@ -752,11 +785,13 @@
       "files": [
         {
           "path": "data-table.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/data-table.tsx"
         },
         {
           "path": "table-rules.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/table-rules.ts"
         }
       ],
       "meta": {
@@ -785,19 +820,23 @@
       "files": [
         {
           "path": "date-picker.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/date-picker.tsx"
         },
         {
           "path": "date-box.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/date-box.tsx"
         },
         {
           "path": "calendar-grid.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/calendar-grid.tsx"
         },
         {
           "path": "date-reading.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/date-reading.ts"
         }
       ],
       "meta": {
@@ -824,11 +863,13 @@
       "files": [
         {
           "path": "date-range.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/date-range.tsx"
         },
         {
           "path": "range-rules.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/range-rules.ts"
         }
       ],
       "meta": {
@@ -852,7 +893,8 @@
       "files": [
         {
           "path": "details-list.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/details-list.tsx"
         }
       ],
       "meta": {
@@ -878,7 +920,8 @@
       "files": [
         {
           "path": "dialog.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/dialog.tsx"
         }
       ],
       "meta": {
@@ -904,11 +947,13 @@
       "files": [
         {
           "path": "diff-view.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/diff-view.tsx"
         },
         {
           "path": "diff-rules.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/diff-rules.ts"
         }
       ],
       "meta": {
@@ -931,11 +976,13 @@
       "files": [
         {
           "path": "donut-chart.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/donut-chart.tsx"
         },
         {
           "path": "donut-parts.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/donut-parts.ts"
         }
       ],
       "meta": {
@@ -962,7 +1009,8 @@
       "files": [
         {
           "path": "drawer.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/drawer.tsx"
         }
       ],
       "meta": {
@@ -988,7 +1036,8 @@
       "files": [
         {
           "path": "empty-state.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/empty-state.tsx"
         }
       ],
       "meta": {
@@ -1014,7 +1063,8 @@
       "files": [
         {
           "path": "field.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/field.tsx"
         }
       ],
       "meta": {
@@ -1040,7 +1090,8 @@
       "files": [
         {
           "path": "file-upload.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/file-upload.tsx"
         }
       ],
       "meta": {
@@ -1063,7 +1114,8 @@
       "files": [
         {
           "path": "funnel-chart.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/funnel-chart.tsx"
         }
       ],
       "meta": {
@@ -1086,7 +1138,8 @@
       "files": [
         {
           "path": "gauge-chart.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/gauge-chart.tsx"
         }
       ],
       "meta": {
@@ -1111,7 +1164,8 @@
       "files": [
         {
           "path": "hover-card.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/hover-card.tsx"
         }
       ],
       "meta": {
@@ -1138,7 +1192,8 @@
       "files": [
         {
           "path": "image-crop.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/image-crop.tsx"
         }
       ],
       "meta": {
@@ -1166,7 +1221,8 @@
       "files": [
         {
           "path": "inline-edit.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/inline-edit.tsx"
         }
       ],
       "meta": {
@@ -1191,7 +1247,8 @@
       "files": [
         {
           "path": "input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/input.tsx"
         }
       ],
       "meta": {
@@ -1217,7 +1274,8 @@
       "files": [
         {
           "path": "language-picker.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/language-picker.tsx"
         }
       ],
       "meta": {
@@ -1240,7 +1298,8 @@
       "files": [
         {
           "path": "limit-notice.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/limit-notice.tsx"
         }
       ],
       "meta": {
@@ -1263,11 +1322,13 @@
       "files": [
         {
           "path": "line-chart.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/line-chart.tsx"
         },
         {
           "path": "chart-scale.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/chart-scale.ts"
         }
       ],
       "meta": {
@@ -1294,7 +1355,8 @@
       "files": [
         {
           "path": "list.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/list.tsx"
         }
       ],
       "meta": {
@@ -1321,7 +1383,8 @@
       "files": [
         {
           "path": "live-chart.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/live-chart.tsx"
         }
       ],
       "meta": {
@@ -1345,7 +1408,8 @@
       "files": [
         {
           "path": "load-error.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/load-error.tsx"
         }
       ],
       "meta": {
@@ -1370,7 +1434,8 @@
       "files": [
         {
           "path": "menu.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/menu.tsx"
         }
       ],
       "meta": {
@@ -1397,7 +1462,8 @@
       "files": [
         {
           "path": "message.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/message.tsx"
         }
       ],
       "meta": {
@@ -1422,7 +1488,8 @@
       "files": [
         {
           "path": "meter.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/meter.tsx"
         }
       ],
       "meta": {
@@ -1448,7 +1515,8 @@
       "files": [
         {
           "path": "money-input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/money-input.tsx"
         }
       ],
       "meta": {
@@ -1474,7 +1542,8 @@
       "files": [
         {
           "path": "month-picker.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/month-picker.tsx"
         }
       ],
       "meta": {
@@ -1497,7 +1566,8 @@
       "files": [
         {
           "path": "motion-list.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/motion-list.tsx"
         }
       ],
       "meta": {
@@ -1523,7 +1593,8 @@
       "files": [
         {
           "path": "multi-select.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/multi-select.tsx"
         }
       ],
       "meta": {
@@ -1547,7 +1618,8 @@
       "files": [
         {
           "path": "no-results.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/no-results.tsx"
         },
         {
           "path": "close-words.ts",
@@ -1578,7 +1650,8 @@
       "files": [
         {
           "path": "number-input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/number-input.tsx"
         }
       ],
       "meta": {
@@ -1602,11 +1675,13 @@
       "files": [
         {
           "path": "offline-bar.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/offline-bar.tsx"
         },
         {
           "path": "use-online.ts",
-          "type": "registry:hook"
+          "type": "registry:hook",
+          "target": "hooks/use-online.ts"
         }
       ],
       "meta": {
@@ -1632,7 +1707,8 @@
       "files": [
         {
           "path": "pagination.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/pagination.tsx"
         }
       ],
       "meta": {
@@ -1658,7 +1734,8 @@
       "files": [
         {
           "path": "password-input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/password-input.tsx"
         }
       ],
       "meta": {
@@ -1685,7 +1762,8 @@
       "files": [
         {
           "path": "permission-notice.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/permission-notice.tsx"
         }
       ],
       "meta": {
@@ -1710,7 +1788,8 @@
       "files": [
         {
           "path": "phone-input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/phone-input.tsx"
         }
       ],
       "meta": {
@@ -1734,7 +1813,8 @@
       "files": [
         {
           "path": "picture.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/picture.tsx"
         }
       ],
       "meta": {
@@ -1759,7 +1839,8 @@
       "files": [
         {
           "path": "popover.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/popover.tsx"
         }
       ],
       "meta": {
@@ -1782,7 +1863,8 @@
       "files": [
         {
           "path": "private-text.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/private-text.tsx"
         }
       ],
       "meta": {
@@ -1808,7 +1890,8 @@
       "files": [
         {
           "path": "product-tour.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/product-tour.tsx"
         }
       ],
       "meta": {
@@ -1834,7 +1917,8 @@
       "files": [
         {
           "path": "progress.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/progress.tsx"
         }
       ],
       "meta": {
@@ -1857,7 +1941,8 @@
       "files": [
         {
           "path": "radar-chart.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/radar-chart.tsx"
         }
       ],
       "meta": {
@@ -1882,7 +1967,8 @@
       "files": [
         {
           "path": "radio-cards.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/radio-cards.tsx"
         }
       ],
       "meta": {
@@ -1907,7 +1993,8 @@
       "files": [
         {
           "path": "radio-group.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/radio-group.tsx"
         }
       ],
       "meta": {
@@ -1930,7 +2017,8 @@
       "files": [
         {
           "path": "ranking-chart.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/ranking-chart.tsx"
         }
       ],
       "meta": {
@@ -1957,7 +2045,8 @@
       "files": [
         {
           "path": "ranking-player.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/ranking-player.tsx"
         }
       ],
       "meta": {
@@ -1980,7 +2069,8 @@
       "files": [
         {
           "path": "resizable-panels.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/resizable-panels.tsx"
         }
       ],
       "meta": {
@@ -2003,7 +2093,8 @@
       "files": [
         {
           "path": "reveal.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/reveal.tsx"
         }
       ],
       "meta": {
@@ -2026,7 +2117,8 @@
       "files": [
         {
           "path": "rolling-number.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/rolling-number.tsx"
         }
       ],
       "meta": {
@@ -2049,11 +2141,13 @@
       "files": [
         {
           "path": "sankey-chart.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/sankey-chart.tsx"
         },
         {
           "path": "sankey-layout.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/sankey-layout.ts"
         }
       ],
       "meta": {
@@ -2079,7 +2173,8 @@
       "files": [
         {
           "path": "save-status.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/save-status.tsx"
         },
         {
           "path": "use-autosave.ts",
@@ -2113,7 +2208,8 @@
       "files": [
         {
           "path": "scatter-chart.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/scatter-chart.tsx"
         }
       ],
       "meta": {
@@ -2139,7 +2235,8 @@
       "files": [
         {
           "path": "search-input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/search-input.tsx"
         }
       ],
       "meta": {
@@ -2162,7 +2259,8 @@
       "files": [
         {
           "path": "segmented-control.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/segmented-control.tsx"
         }
       ],
       "meta": {
@@ -2188,7 +2286,8 @@
       "files": [
         {
           "path": "select.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/select.tsx"
         }
       ],
       "meta": {
@@ -2215,7 +2314,8 @@
       "files": [
         {
           "path": "session-ended.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/session-ended.tsx"
         }
       ],
       "meta": {
@@ -2238,7 +2338,8 @@
       "files": [
         {
           "path": "shortcut-key.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/shortcut-key.tsx"
         }
       ],
       "meta": {
@@ -2266,7 +2367,8 @@
       "files": [
         {
           "path": "sidebar.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/sidebar.tsx"
         }
       ],
       "meta": {
@@ -2322,7 +2424,8 @@
       "files": [
         {
           "path": "skeleton.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/skeleton.tsx"
         }
       ],
       "meta": {
@@ -2348,7 +2451,8 @@
       "files": [
         {
           "path": "slider.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/slider.tsx"
         }
       ],
       "meta": {
@@ -2374,7 +2478,8 @@
       "files": [
         {
           "path": "sortable-list.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/sortable-list.tsx"
         }
       ],
       "meta": {
@@ -2401,11 +2506,13 @@
       "files": [
         {
           "path": "sources.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/sources.tsx"
         },
         {
           "path": "source-rules.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/source-rules.ts"
         }
       ],
       "meta": {
@@ -2428,7 +2535,8 @@
       "files": [
         {
           "path": "sparkline.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/sparkline.tsx"
         }
       ],
       "meta": {
@@ -2451,7 +2559,8 @@
       "files": [
         {
           "path": "spinner.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/spinner.tsx"
         }
       ],
       "meta": {
@@ -2478,7 +2587,8 @@
       "files": [
         {
           "path": "split-button.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/split-button.tsx"
         }
       ],
       "meta": {
@@ -2501,7 +2611,8 @@
       "files": [
         {
           "path": "stat.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/stat.tsx"
         }
       ],
       "meta": {
@@ -2524,7 +2635,8 @@
       "files": [
         {
           "path": "step-slide.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/step-slide.tsx"
         }
       ],
       "meta": {
@@ -2549,7 +2661,8 @@
       "files": [
         {
           "path": "stepper.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/stepper.tsx"
         }
       ],
       "meta": {
@@ -2572,7 +2685,8 @@
       "files": [
         {
           "path": "success-mark.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/success-mark.tsx"
         }
       ],
       "meta": {
@@ -2595,7 +2709,8 @@
       "files": [
         {
           "path": "suggestions.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/suggestions.tsx"
         }
       ],
       "meta": {
@@ -2618,7 +2733,8 @@
       "files": [
         {
           "path": "swap.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/swap.tsx"
         }
       ],
       "meta": {
@@ -2641,7 +2757,8 @@
       "files": [
         {
           "path": "switch.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/switch.tsx"
         }
       ],
       "meta": {
@@ -2666,7 +2783,8 @@
       "files": [
         {
           "path": "table.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/table.tsx"
         }
       ],
       "meta": {
@@ -2691,7 +2809,8 @@
       "files": [
         {
           "path": "tabs.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/tabs.tsx"
         }
       ],
       "meta": {
@@ -2716,7 +2835,8 @@
       "files": [
         {
           "path": "tag.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/tag.tsx"
         }
       ],
       "meta": {
@@ -2741,7 +2861,8 @@
       "files": [
         {
           "path": "tag-input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/tag-input.tsx"
         }
       ],
       "meta": {
@@ -2766,7 +2887,8 @@
       "files": [
         {
           "path": "textarea.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/textarea.tsx"
         }
       ],
       "meta": {
@@ -2791,11 +2913,13 @@
       "files": [
         {
           "path": "theme-switch.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/theme-switch.tsx"
         },
         {
           "path": "theme-script.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/theme-script.tsx"
         }
       ],
       "meta": {
@@ -2819,7 +2943,8 @@
       "files": [
         {
           "path": "time-input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/time-input.tsx"
         }
       ],
       "meta": {
@@ -2843,7 +2968,8 @@
       "files": [
         {
           "path": "timeline.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/timeline.tsx"
         }
       ],
       "meta": {
@@ -2869,7 +2995,8 @@
       "files": [
         {
           "path": "toast.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/toast.tsx"
         }
       ],
       "meta": {
@@ -2895,7 +3022,8 @@
       "files": [
         {
           "path": "toolbar.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/toolbar.tsx"
         }
       ],
       "meta": {
@@ -2920,7 +3048,8 @@
       "files": [
         {
           "path": "tooltip.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/tooltip.tsx"
         }
       ],
       "meta": {
@@ -2943,7 +3072,8 @@
       "files": [
         {
           "path": "top-bar.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/top-bar.tsx"
         }
       ],
       "meta": {
@@ -2968,7 +3098,8 @@
       "files": [
         {
           "path": "tree.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/tree.tsx"
         }
       ],
       "meta": {
@@ -2991,11 +3122,13 @@
       "files": [
         {
           "path": "treemap.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/treemap.tsx"
         },
         {
           "path": "treemap-layout.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/treemap-layout.ts"
         }
       ],
       "meta": {
@@ -3020,7 +3153,8 @@
       "files": [
         {
           "path": "undo-bar.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/undo-bar.tsx"
         }
       ],
       "meta": {
@@ -3043,11 +3177,13 @@
       "files": [
         {
           "path": "usage-meter.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/usage-meter.tsx"
         },
         {
           "path": "usage-rules.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/usage-rules.ts"
         }
       ],
       "meta": {
@@ -3074,7 +3210,8 @@
       "files": [
         {
           "path": "voice-input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "components/uihop/voice-input.tsx"
         }
       ],
       "meta": {

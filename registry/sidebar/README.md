@@ -14,7 +14,7 @@ Main navigation: a column that collapses to icons, a menu on phones, counts, nes
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/sidebar.json
 ```
 
-Adds `components/ui/sidebar.tsx` to your app. Brings along [Menu](../menu), [Tooltip](../tooltip). Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
+Adds `components/uihop/sidebar.tsx` to your app. Brings along [Menu](../menu), [Tooltip](../tooltip). Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
 
 ## Example
 
@@ -24,7 +24,7 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { CalendarDays, ClipboardList, MessageSquare } from "lucide-react"
 import type { ReactNode } from "react"
-import { Sidebar } from "@/components/ui/sidebar"
+import { Sidebar } from "@/components/uihop/sidebar"
 
 export function AppShell({ children, unread, collapsed }: { children: ReactNode; unread: number; collapsed: boolean }) {
   const path = usePathname()

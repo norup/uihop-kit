@@ -14,13 +14,13 @@ A list that shows what happened to it. New items appear, removed ones fade, and 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/motion-list.json
 ```
 
-Adds `components/ui/motion-list.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/motion-list.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
 "use client"
-import { MotionList } from "@/components/ui/motion-list"
+import { MotionList } from "@/components/uihop/motion-list"
 
 export function Jobs({ jobs }: { jobs: { id: string; title: string }[] }) {
   return <MotionList items={jobs} getKey={(job) => job.id} className="grid gap-2">{(job) => job.title}</MotionList>

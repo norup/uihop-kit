@@ -14,15 +14,15 @@ Light, dark, or the same as the computer. No extra package, and the page never s
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/theme-switch.json
 ```
 
-Adds `components/ui/theme-switch.tsx`, `components/ui/theme-script.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/theme-switch.tsx`, `components/uihop/theme-script.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 // app/layout.tsx
 import type { ReactNode } from "react"
-import { ThemeScript } from "@/components/ui/theme-script"
-import { ThemeSwitch } from "@/components/ui/theme-switch"
+import { ThemeScript } from "@/components/uihop/theme-script"
+import { ThemeSwitch } from "@/components/uihop/theme-switch"
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (

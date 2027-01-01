@@ -14,14 +14,14 @@ Choose several from a list. Every choice stays in view and can be removed on its
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/multi-select.json
 ```
 
-Adds `components/ui/multi-select.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
+Adds `components/uihop/multi-select.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
 import { useState } from "react"
-import { MultiSelect, type Choice } from "@/components/ui/multi-select"
+import { MultiSelect, type Choice } from "@/components/uihop/multi-select"
 
 const crew: Choice[] = [{ value: "ines", label: "Ines Dahl" }, { value: "tomas", label: "Tomas Vik" }]
 

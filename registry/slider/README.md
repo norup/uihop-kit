@@ -14,12 +14,12 @@ Drag for about the right value, or type the exact one in the field beside it.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/slider.json
 ```
 
-Adds `components/ui/slider.tsx` to your app. Brings along [Input](../input). Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/slider.tsx` to your app. Brings along [Input](../input). Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
 ```tsx
-import { Slider } from "@/components/ui/slider"
+import { Slider } from "@/components/uihop/slider"
 
 export function PaintLeft() {
   return <Slider label="Paint left in the tank" name="paint" defaultValue={40} step={5} unit="%" />

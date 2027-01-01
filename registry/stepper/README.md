@@ -14,15 +14,15 @@ Shows where a person is in a task with several steps, what needs a fix and the w
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/stepper.json
 ```
 
-Adds `components/ui/stepper.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/stepper.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Stepper, type Step } from "@/components/ui/stepper"
+import { Button } from "@/components/uihop/button"
+import { Stepper, type Step } from "@/components/uihop/stepper"
 
 const order = [["boat", "Boat"], ["owner", "Owner"], ["photos", "Photos"], ["berth", "Berth"]] as const
 

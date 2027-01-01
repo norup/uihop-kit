@@ -14,12 +14,12 @@ A check that draws itself once, for the end of something that mattered.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/success-mark.json
 ```
 
-Adds `components/ui/success-mark.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/success-mark.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { SuccessMark } from "@/components/ui/success-mark"
+import { SuccessMark } from "@/components/uihop/success-mark"
 
 export function Example() {
   return <div className="text-center"><SuccessMark className="mx-auto size-16" /><h2>Your berth is booked</h2></div>

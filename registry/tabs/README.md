@@ -14,12 +14,12 @@ Tabs with an indicator that slides to the selected one. The row scrolls sideways
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/tabs.json
 ```
 
-Adds `components/ui/tabs.tsx` to your app. Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/tabs.tsx` to your app. Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
 ```tsx
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs"
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/uihop/tabs"
 
 export function BoatTabs() {
   return (

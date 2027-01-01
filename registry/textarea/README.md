@@ -14,13 +14,13 @@ Longer text, with an option to grow while typing.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/textarea.json
 ```
 
-Adds `components/ui/textarea.tsx` to your app. Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/textarea.tsx` to your app. Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
 ```tsx
-import { Field } from "@/components/ui/field"
-import { Textarea } from "@/components/ui/textarea"
+import { Field } from "@/components/uihop/field"
+import { Textarea } from "@/components/uihop/textarea"
 
 export function NoteField() {
   return (

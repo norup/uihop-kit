@@ -14,7 +14,7 @@ A list of actions behind a button, with icons, a destructive style and disabled 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/menu.json
 ```
 
-Adds `components/ui/menu.tsx` to your app. Installs `@base-ui/react@1.10.0`.
+Adds `components/uihop/menu.tsx` to your app. Installs `@base-ui/react@1.10.0`.
 
 ## Example
 
@@ -22,8 +22,8 @@ Adds `components/ui/menu.tsx` to your app. Installs `@base-ui/react@1.10.0`.
 "use client"
 import { Ellipsis, Pencil, Trash2 } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
-import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@/components/ui/menu"
+import { Button } from "@/components/uihop/button"
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@/components/uihop/menu"
 
 export function BoatMenu({ onEdit, onDelete }: { onEdit: () => void; onDelete: () => void }) {
   return (

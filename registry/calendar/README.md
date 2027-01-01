@@ -14,14 +14,14 @@ Events by month or week, and a list of days on phones. Events can last for days,
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/calendar.json
 ```
 
-Adds `components/ui/calendar.tsx`, `components/ui/calendar-views.tsx`, `components/ui/calendar-rules.ts` to your app. Brings along [Button](../button), [Date picker](../date-picker). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/calendar.tsx`, `components/uihop/calendar-views.tsx`, `components/uihop/calendar-rules.ts` to your app. Brings along [Button](../button), [Date picker](../date-picker). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
 
-import { Calendar, type CalendarEvent } from "@/components/ui/calendar"
+import { Calendar, type CalendarEvent } from "@/components/uihop/calendar"
 
 const events: CalendarEvent[] = [
   { id: "1", title: "Crane on hire", start: "2027-01-12", end: "2027-01-15" },

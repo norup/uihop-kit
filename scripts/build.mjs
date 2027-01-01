@@ -12,8 +12,13 @@ const repo = "https://github.com/norup/uihop-kit"
 const raw = "https://raw.githubusercontent.com/norup/uihop-kit/main"
 // To serve a copy of your own: REGISTRY_URL=https://example.com/r npm run build
 const origin = (process.env.REGISTRY_URL ?? `${raw}/r`).replace(/\/$/, "")
-const folders = { "registry:ui": "components/ui", "registry:lib": "lib", "registry:hook": "hooks", "registry:component": "components" }
+// In an app, our components live beside those of shadcn/ui and never replace them: both have a button and a dialog.
+// The source here keeps the usual "@/components/ui", and this changes it in everything that is made.
+const folder = "components/uihop"
+const moved = (text) => text.replaceAll("components/ui/", `${folder}/`)
+const folders = { "registry:ui": folder, "registry:lib": "lib", "registry:hook": "hooks", "registry:component": "components" }
 const order = ["Actions", "Forms", "Charts", "Motion", "Data display", "Navigation", "Overlays", "Feedback", "AI workspace", "Account"]
+const place = (file) => moved(file.target ?? `${folders[file.type] ?? "components"}/${file.path}`)
 const put = (path, text) => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), text) }
 
 const items = readdirSync(join(root, "registry"), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map(({ name }) => {
@@ -39,11 +44,11 @@ const index = items.map(({ docs: _, meta, group, files, registryDependencies, ..
     ...item,
     registryDependencies: registryDependencies.map((one) => one.replace(/^@uihop\/(.+)$/, `${origin}/$1.json`)),
     categories: [group.toLowerCase().replaceAll(" ", "-")],
-    files: files.map((file) => ({ ...file, content: readFileSync(join(root, "registry", item.name, file.path), "utf8") })),
+    files: files.map((file) => ({ ...file, target: place(file), content: moved(readFileSync(join(root, "registry", item.name, file.path), "utf8")) })),
     meta: { version: meta.version, kind: meta.kind },
   }
   put(`r/${item.name}.json`, `${JSON.stringify(out, null, 2)}\n`)
-  for (const file of out.files) put(`dist/src/${file.target ?? `${folders[file.type] ?? "components"}/${file.path}`}`, file.content)
+  for (const file of out.files) put(`dist/src/${file.target}`, file.content)
   const { $schema: __, ...rest } = out
   return { ...rest, files: out.files.map(({ content: ___, ...file }) => file) }
 })
@@ -58,9 +63,9 @@ const code = (text) => `\`${text}\``
 const picture = (path, alt, up = "") => `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${up}.github/assets/${path}-dark.webp">\n  <img alt="${alt.replaceAll('"', "&quot;")}" src="${up}.github/assets/${path}-light.webp" width="100%">\n</picture>`
 for (const item of items) {
   const { docs, meta } = item, needs = own(item)
-  put(`dist/src/examples/${item.name}.tsx`, docs.usage)
+  put(`dist/src/examples/${item.name}.tsx`, moved(docs.usage))
   if (!existsSync(join(root, `.github/assets/components/${item.name}-light.webp`))) throw new Error(`.github/assets/components: no picture of ${item.name}`)
-  put(`registry/${item.name}/README.md`, `<!-- Made by scripts/build.mjs from item.json. Change that file. -->
+  put(`registry/${item.name}/README.md`, moved(`<!-- Made by scripts/build.mjs from item.json. Change that file. -->
 # ${item.title}
 
 ${item.description}
@@ -73,7 +78,7 @@ ${picture(`components/${item.name}`, `${item.title}, a React component: ${item.d
 ${add(item.name)}
 \`\`\`
 
-${[`Adds ${item.files.map((file) => code(file.target ?? `${folders[file.type] ?? "components"}/${file.path}`)).join(", ")} to your app.`,
+${[`Adds ${item.files.map((file) => code(place(file))).join(", ")} to your app.`,
     needs.length && `Brings along ${needs.map((one) => `[${one.title}](../${one.name})`).join(", ")}.`,
     item.dependencies.length ? `Installs ${item.dependencies.map(code).join(", ")}.` : "Needs no npm package beyond React and the shadcn setup."].filter(Boolean).join(" ")}
 
@@ -86,7 +91,7 @@ ${docs.usage.trim()}
 ${table("Props", ["Prop", "Type", "Default", "What it does"], docs.props?.map((prop) => [code(prop.name), code(prop.type), prop.default ? code(prop.default) : "", prop.description]))}${table("Keyboard", ["Keys", "What happens"], docs.keyboard?.map((one) => [one.keys, one.action]))}${list("When to use it", docs.whenToUse)}${list("When not to use it", docs.whenNotToUse)}${list("Good to know", docs.notes)}${list("Check after installing", meta.checks)}---
 
 [All components](../../README.md#components) · Group: ${item.group} · Version ${meta.version} · [Source](.)
-`)
+`))
 }
 
 // The lists
@@ -104,6 +109,7 @@ How to use this file: find a component by its description, read its page, show t
 - Page with example, props, keyboard, and when not to use it: ${raw}/registry/<name>/README.md
 - Everything as JSON: ${origin}/registry.json
 - Needs: components.json from shadcn, React 19, Tailwind CSS 4. Without components.json, ask the user before \`npx shadcn@latest init\`.
+- Files go to \`components/uihop/\`, beside \`components/ui/\`, so they do not replace components of shadcn/ui.
 - Never replace a file that the user has changed without asking.
 - Colours come from shadcn variables such as --primary. Change those, not the component files.
 

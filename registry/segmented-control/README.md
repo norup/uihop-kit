@@ -14,7 +14,7 @@ Switches between two to four views of the same thing. The chosen key stays down.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/segmented-control.json
 ```
 
-Adds `components/ui/segmented-control.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/segmented-control.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
@@ -23,7 +23,7 @@ Adds `components/ui/segmented-control.tsx` to your app. Needs no npm package bey
 
 import { useState } from "react"
 
-import { SegmentedControl } from "@/components/ui/segmented-control"
+import { SegmentedControl } from "@/components/uihop/segmented-control"
 
 export function BerthView() {
   const [view, setView] = useState<"plan" | "list">("plan")

@@ -14,13 +14,13 @@ One question or answer. A small key at the end is down when the answer is comple
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/message.json
 ```
 
-Adds `components/ui/message.tsx` to your app. Brings along [Button](../button), [Textarea](../textarea). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/message.tsx` to your app. Brings along [Button](../button), [Textarea](../textarea). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { Message } from "@/components/ui/message"
+import { Message } from "@/components/uihop/message"
 
 type Answer = { text: string; status: "writing" | "done" | "stopped" | "failed"; error?: string }
 

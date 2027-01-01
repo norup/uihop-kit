@@ -14,13 +14,13 @@ A quantity between two keys, with steps, limits and a unit. Typed numbers are ne
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/number-input.json
 ```
 
-Adds `components/ui/number-input.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
+Adds `components/uihop/number-input.tsx` to your app. Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { Field } from "@/components/ui/field"
-import { NumberInput } from "@/components/ui/number-input"
+import { Field } from "@/components/uihop/field"
+import { NumberInput } from "@/components/uihop/number-input"
 
 export function CoatsField() {
   return (

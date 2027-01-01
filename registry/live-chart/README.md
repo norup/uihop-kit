@@ -14,13 +14,13 @@ Values as they arrive. The line glides to the left, and a button stops it for re
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/live-chart.json
 ```
 
-Adds `components/ui/live-chart.tsx` to your app. Brings along [Button](../button), [Line chart](../line-chart). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/live-chart.tsx` to your app. Brings along [Button](../button), [Line chart](../line-chart). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { LiveChart } from "@/components/ui/live-chart"
+import { LiveChart } from "@/components/uihop/live-chart"
 
 export function Wind({ points }: { points: { at: number; value: number | null }[] }) {
   return <LiveChart label="Wind at the pier" points={points} every={1000} range={[0, 20]} />

@@ -14,12 +14,12 @@ Compares values with bars and numbers. Long names stay complete, values can go b
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/bar-chart.json
 ```
 
-Adds `components/ui/bar-chart.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/bar-chart.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { BarChart } from "@/components/ui/bar-chart"
+import { BarChart } from "@/components/uihop/bar-chart"
 
 export function Hours() {
   return <BarChart label="Hours by job" rows={[{ name: "Rigging", value: 142 }, { name: "Hull paint", value: 118 }]} />

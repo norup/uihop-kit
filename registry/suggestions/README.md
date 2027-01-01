@@ -14,14 +14,14 @@ Good first questions for someone in front of an empty message field.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/suggestions.json
 ```
 
-Adds `components/ui/suggestions.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/suggestions.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
 "use client"
 import { useState } from "react"
-import { Suggestions } from "@/components/ui/suggestions"
+import { Suggestions } from "@/components/uihop/suggestions"
 
 export function FirstQuestion() {
   const [text, setText] = useState("")

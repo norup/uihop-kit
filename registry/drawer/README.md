@@ -14,17 +14,17 @@ Details beside the page on wide screens and a bottom sheet on phones. Asks befor
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/drawer.json
 ```
 
-Adds `components/ui/drawer.tsx` to your app. Brings along [Button](../button). Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
+Adds `components/uihop/drawer.tsx` to your app. Brings along [Button](../button). Installs `@base-ui/react@1.10.0`, `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
 import { useRef, useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Drawer, DrawerBody, DrawerContent, DrawerFooter, type DrawerActions } from "@/components/ui/drawer"
-import { Field } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
+import { Button } from "@/components/uihop/button"
+import { Drawer, DrawerBody, DrawerContent, DrawerFooter, type DrawerActions } from "@/components/uihop/drawer"
+import { Field } from "@/components/uihop/field"
+import { Input } from "@/components/uihop/input"
 
 type Boat = { id: string; name: string; owner: string }
 

@@ -14,13 +14,13 @@ A search that found nothing. Offers the likely spelling first, then shows which 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/no-results.json
 ```
 
-Adds `components/ui/no-results.tsx`, `lib/close-words.ts` to your app. Brings along [Empty state](../empty-state). Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/no-results.tsx`, `lib/close-words.ts` to your app. Brings along [Empty state](../empty-state). Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
 "use client"
-import { SearchNoResults } from "@/components/ui/no-results"
+import { SearchNoResults } from "@/components/uihop/no-results"
 
 export function BoatsNotFound({ search, hall, names, setSearch, setHall }: { search: string; hall: string; names: string[]; setSearch: (text: string) => void; setHall: (hall: string) => void }) {
   const conditions = [{ id: "text", label: `“${search}”` }, ...(hall ? [{ id: "hall", label: hall }] : [])]

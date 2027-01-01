@@ -14,7 +14,7 @@ A start and an end joined by the number of days between them. Type both, press t
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/date-range.json
 ```
 
-Adds `components/ui/date-range.tsx`, `components/ui/range-rules.ts` to your app. Brings along [Button](../button), [Date picker](../date-picker). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/date-range.tsx`, `components/uihop/range-rules.ts` to your app. Brings along [Button](../button), [Date picker](../date-picker). Installs `lucide-react@1.96.0`.
 
 ## Example
 
@@ -22,8 +22,8 @@ Adds `components/ui/date-range.tsx`, `components/ui/range-rules.ts` to your app.
 "use client"
 
 import { useState } from "react"
-import { DateRange, type DateRangeValue } from "@/components/ui/date-range"
-import { addDays, addMonths, endOfMonth, startOfMonth } from "@/components/ui/date-reading"
+import { DateRange, type DateRangeValue } from "@/components/uihop/date-range"
+import { addDays, addMonths, endOfMonth, startOfMonth } from "@/components/uihop/date-reading"
 
 export function ReportDates({ today, onChange }: { today: string; onChange: (range: DateRangeValue) => void }) {
   const lastMonth = addMonths(today, -1)

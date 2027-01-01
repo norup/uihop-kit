@@ -14,13 +14,13 @@ Helpful or not, in one press. Only a bad answer asks why, right under it and wit
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/answer-feedback.json
 ```
 
-Adds `components/ui/answer-feedback.tsx` to your app. Brings along [Button](../button), [Field](../field), [Textarea](../textarea). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/answer-feedback.tsx` to your app. Brings along [Button](../button), [Field](../field), [Textarea](../textarea). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
-import { AnswerFeedback, type AnswerFeedbackValue } from "@/components/ui/answer-feedback"
+import { AnswerFeedback, type AnswerFeedbackValue } from "@/components/uihop/answer-feedback"
 
 export function Rate({ save }: { save: (value: AnswerFeedbackValue) => Promise<void> }) {
   return <AnswerFeedback onSend={save} />

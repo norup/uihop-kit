@@ -14,12 +14,12 @@ Names and values of one thing, with a copy button where people need it. Missing 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/details-list.json
 ```
 
-Adds `components/ui/details-list.tsx` to your app. Brings along [Copy button](../copy-button). Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/details-list.tsx` to your app. Brings along [Copy button](../copy-button). Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { DetailsList } from "@/components/ui/details-list"
+import { DetailsList } from "@/components/uihop/details-list"
 
 export function BoatDetails() {
   return (

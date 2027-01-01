@@ -14,14 +14,14 @@ Rows with a title, a detail and actions. The whole row opens, and the other acti
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/list.json
 ```
 
-Adds `components/ui/list.tsx` to your app. Brings along [Button](../button), [Menu](../menu). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/list.tsx` to your app. Brings along [Button](../button), [Menu](../menu). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
 
-import { List, ListItem } from "@/components/ui/list"
+import { List, ListItem } from "@/components/uihop/list"
 
 export function Boats({ archive }: { archive: (id: string) => Promise<void> }) {
   return (

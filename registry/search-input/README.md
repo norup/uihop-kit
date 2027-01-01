@@ -14,14 +14,14 @@ A search field that empties with one press, takes a shortcut and shows quietly t
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/search-input.json
 ```
 
-Adds `components/ui/search-input.tsx` to your app. Brings along [Input](../input). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/search-input.tsx` to your app. Brings along [Input](../input). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
 "use client"
 import { useState } from "react"
-import { SearchInput } from "@/components/ui/search-input"
+import { SearchInput } from "@/components/uihop/search-input"
 
 export function BoatSearch() {
   const [text, setText] = useState("")

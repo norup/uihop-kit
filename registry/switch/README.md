@@ -14,7 +14,7 @@ Turns a setting on or off at once.
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/switch.json
 ```
 
-Adds `components/ui/switch.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/switch.tsx` to your app. Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
@@ -22,7 +22,7 @@ Adds `components/ui/switch.tsx` to your app. Needs no npm package beyond React a
 "use client"
 
 import { useState } from "react"
-import { Switch } from "@/components/ui/switch"
+import { Switch } from "@/components/uihop/switch"
 
 export function ReminderSetting({ save }: { save: (on: boolean) => Promise<void> }) {
   const [on, setOn] = useState(true)

@@ -14,13 +14,13 @@ Says what still works without a connection, shows each change that waits, and le
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/offline-bar.json
 ```
 
-Adds `components/ui/offline-bar.tsx`, `hooks/use-online.ts` to your app. Brings along [Button](../button). Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/offline-bar.tsx`, `hooks/use-online.ts` to your app. Brings along [Button](../button). Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
 "use client"
-import { OfflineBar } from "@/components/ui/offline-bar"
+import { OfflineBar } from "@/components/uihop/offline-bar"
 import { useOnline } from "@/hooks/use-online"
 
 export function Connection({ waiting }: { waiting: number }) {

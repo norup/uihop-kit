@@ -14,12 +14,12 @@ How a total is made up over time. Read the total and each part for any date, by 
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/area-chart.json
 ```
 
-Adds `components/ui/area-chart.tsx` to your app. Brings along [Line chart](../line-chart). Needs no npm package beyond React and the shadcn setup.
+Adds `components/uihop/area-chart.tsx` to your app. Brings along [Line chart](../line-chart). Needs no npm package beyond React and the shadcn setup.
 
 ## Example
 
 ```tsx
-import { AreaChart } from "@/components/ui/area-chart"
+import { AreaChart } from "@/components/uihop/area-chart"
 
 export function Example() {
   return <AreaChart label="Hours by job" dates={["2026-10", "2026-11", "2026-12"]} dateFormat={{ month: "short" }} parts={[{ name: "Rigging", values: [90, 110, 142] }, { name: "Paint", values: [60, 84, 118] }]} />

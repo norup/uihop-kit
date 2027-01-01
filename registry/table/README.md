@@ -14,7 +14,7 @@ Plain table parts with 52px rows and sortable headers. In a narrow space it scro
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/table.json
 ```
 
-Adds `components/ui/table.tsx` to your app. Installs `lucide-react@1.96.0`.
+Adds `components/uihop/table.tsx` to your app. Installs `lucide-react@1.96.0`.
 
 ## Example
 
@@ -22,7 +22,7 @@ Adds `components/ui/table.tsx` to your app. Installs `lucide-react@1.96.0`.
 "use client"
 import { useState } from "react"
 
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableSortHead, type TableSort } from "@/components/ui/table"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableSortHead, type TableSort } from "@/components/uihop/table"
 
 export function Boats({ boats }: { boats: { id: string; name: string; berth: string }[] }) {
   const [sort, setSort] = useState<TableSort>({ column: "name", direction: "ascending" })

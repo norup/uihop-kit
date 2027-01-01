@@ -14,12 +14,12 @@ Choose a month of a year, for a report, an invoice or a card. Months outside the
 npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/month-picker.json
 ```
 
-Adds `components/ui/month-picker.tsx` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
+Adds `components/uihop/month-picker.tsx` to your app. Brings along [Button](../button). Installs `lucide-react@1.96.0`.
 
 ## Example
 
 ```tsx
-import { MonthPicker } from "@/components/ui/month-picker"
+import { MonthPicker } from "@/components/uihop/month-picker"
 
 export function Example() {
   return <MonthPicker label="Report for" name="month" defaultYear={2027} max="2027-01" />
