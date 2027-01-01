@@ -1,0 +1,25 @@
+{
+  "name": "uihop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free React components for real products: forms, charts, motion, overlays and the moments when something goes wrong.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test registry/*.test.ts",
+    "typecheck": "node scripts/build.mjs && tsc --noEmit"
+  },
+  "devDependencies": {
+    "@base-ui/react": "1.10.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "typescript": "7.1.2"
+  }
+}
