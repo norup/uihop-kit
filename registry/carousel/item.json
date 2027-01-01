@@ -16,7 +16,7 @@
     }
   ],
   "docs": {
-    "usage": "import { Carousel } from \"@/components/ui/carousel\"\n\nexport function Photos({ photos }) {\n  return (\n    <Carousel label=\"Photos of Kestrel\">\n      {photos.map((photo) => <img key={photo.src} src={photo.src} alt={photo.alt} width={1200} height={800} className=\"rounded-xl\" />)}\n    </Carousel>\n  )\n}",
+    "usage": "import { Carousel } from \"@/components/ui/carousel\"\n\nexport function Photos({ photos }: { photos: { src: string; alt: string }[] }) {\n  return (\n    <Carousel label=\"Photos of Kestrel\">\n      {photos.map((photo) => <img key={photo.src} src={photo.src} alt={photo.alt} width={1200} height={800} className=\"rounded-xl\" />)}\n    </Carousel>\n  )\n}",
     "props": [
       {
         "name": "label",

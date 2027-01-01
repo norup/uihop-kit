@@ -17,7 +17,7 @@
     }
   ],
   "docs": {
-    "usage": "import { useState } from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { ProductTour } from \"@/components/ui/product-tour\"\n\nconst steps = [\n  { target: \"#new-booking\", text: \"Start a booking here.\" },\n  { target: \"#berths\", text: \"Free berths are at the top of this list.\" },\n]\n\nexport function Help() {\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <Button variant=\"secondary\" onClick={() => setOpen(true)}>Show me around</Button>\n      <ProductTour steps={steps} open={open} onOpenChange={setOpen} />\n    </>\n  )\n}",
+    "usage": "\"use client\"\nimport { useState } from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { ProductTour } from \"@/components/ui/product-tour\"\n\nconst steps = [\n  { target: \"#new-booking\", text: \"Start a booking here.\" },\n  { target: \"#berths\", text: \"Free berths are at the top of this list.\" },\n]\n\nexport function Help() {\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <Button variant=\"secondary\" onClick={() => setOpen(true)}>Show me around</Button>\n      <ProductTour steps={steps} open={open} onOpenChange={setOpen} />\n    </>\n  )\n}",
     "props": [
       {
         "name": "steps",

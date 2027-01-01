@@ -17,7 +17,7 @@
     }
   ],
   "docs": {
-    "usage": "import { useState } from \"react\"\nimport { SortableList } from \"@/components/ui/sortable-list\"\n\nexport function WorkOrder({ jobs, saveOrder }) {\n  const [items, setItems] = useState(jobs) // { id, label }[]\n  return (\n    <SortableList\n      label=\"Work order\"\n      items={items}\n      onReorder={async (next) => {\n        await saveOrder(next.map((job) => job.id))\n        setItems(next)\n      }}\n    />\n  )\n}",
+    "usage": "\"use client\"\nimport { useState } from \"react\"\nimport { SortableList } from \"@/components/ui/sortable-list\"\n\nexport function WorkOrder({ jobs, saveOrder }: { jobs: { id: string; label: string }[]; saveOrder: (ids: string[]) => Promise<void> }) {\n  const [items, setItems] = useState(jobs)\n  return (\n    <SortableList\n      label=\"Work order\"\n      items={items}\n      onReorder={async (next) => {\n        await saveOrder(next.map((job) => job.id))\n        setItems(next)\n      }}\n    />\n  )\n}",
     "props": [
       {
         "name": "label",

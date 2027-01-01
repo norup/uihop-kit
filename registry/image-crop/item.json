@@ -18,7 +18,7 @@
     }
   ],
   "docs": {
-    "usage": "import { ImageCrop } from \"@/components/ui/image-crop\"\n\nexport function ProfilePhoto({ upload }) {\n  return (\n    <ImageCrop\n      onSave={async (photo) => {\n        const form = new FormData()\n        form.append(\"photo\", photo, \"photo.jpg\")\n        await upload(form)\n      }}\n    />\n  )\n}",
+    "usage": "\"use client\"\nimport { ImageCrop } from \"@/components/ui/image-crop\"\n\nexport function ProfilePhoto({ upload }: { upload: (form: FormData) => Promise<void> }) {\n  return (\n    <ImageCrop\n      onSave={async (photo) => {\n        const form = new FormData()\n        form.append(\"photo\", photo, \"photo.jpg\")\n        await upload(form)\n      }}\n    />\n  )\n}",
     "props": [
       {
         "name": "onSave",

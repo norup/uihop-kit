@@ -17,7 +17,7 @@
     }
   ],
   "docs": {
-    "usage": "import { Button } from \"@/components/ui/button\"\nimport { Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger } from \"@/components/ui/dialog\"\n\nexport function RemoveBoat({ onRemove }: { onRemove: () => void }) {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"secondary\">Remove boat</Button>} />\n      <DialogContent size=\"sm\" title=\"Remove Kestrel?\" description=\"Her work orders are removed too.\">\n        <DialogFooter>\n          <DialogClose render={<Button variant=\"secondary\">Keep her</Button>} />\n          <DialogClose render={<Button variant=\"destructive\" onClick={onRemove}>Remove</Button>} />\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  )\n}\n",
+    "usage": "\"use client\"\nimport { Button } from \"@/components/ui/button\"\nimport { Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger } from \"@/components/ui/dialog\"\n\nexport function RemoveBoat({ onRemove }: { onRemove: () => void }) {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"secondary\">Remove boat</Button>} />\n      <DialogContent size=\"sm\" title=\"Remove Kestrel?\" description=\"Her work orders are removed too.\">\n        <DialogFooter>\n          <DialogClose render={<Button variant=\"secondary\">Keep her</Button>} />\n          <DialogClose render={<Button variant=\"destructive\" onClick={onRemove}>Remove</Button>} />\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  )\n}\n",
     "props": [
       {
         "name": "Dialog: open, onOpenChange",

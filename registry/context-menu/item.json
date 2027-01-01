@@ -17,7 +17,7 @@
     }
   ],
   "docs": {
-    "usage": "import { ContextMenu } from \"@/components/ui/context-menu\"\nimport { Button } from \"@/components/ui/button\"\nimport { Menu, MenuContent, MenuItem, MenuTrigger } from \"@/components/ui/menu\"\n\nexport function BoatRow({ onRename }: { onRename: () => void }) {\n  const items = <MenuItem onClick={onRename}>Rename</MenuItem>\n  return (\n    <ContextMenu items={items}>\n      <div className=\"flex items-center justify-between data-popup-open:bg-muted\">\n        Kestrel\n        <Menu>\n          <MenuTrigger render={<Button variant=\"ghost\">Actions</Button>} />\n          <MenuContent>{items}</MenuContent>\n        </Menu>\n      </div>\n    </ContextMenu>\n  )\n}\n",
+    "usage": "\"use client\"\nimport { ContextMenu } from \"@/components/ui/context-menu\"\nimport { Button } from \"@/components/ui/button\"\nimport { Menu, MenuContent, MenuItem, MenuTrigger } from \"@/components/ui/menu\"\n\nexport function BoatRow({ onRename }: { onRename: () => void }) {\n  const items = <MenuItem onClick={onRename}>Rename</MenuItem>\n  return (\n    <ContextMenu items={items}>\n      <div className=\"flex items-center justify-between data-popup-open:bg-muted\">\n        Kestrel\n        <Menu>\n          <MenuTrigger render={<Button variant=\"ghost\">Actions</Button>} />\n          <MenuContent>{items}</MenuContent>\n        </Menu>\n      </div>\n    </ContextMenu>\n  )\n}\n",
     "props": [
       {
         "name": "items",
