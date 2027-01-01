@@ -54,4 +54,4 @@ export function Example() {
 
 ---
 
-[All components](../../README.md#components) · Group: Motion · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/reveal) · [All components](../../README.md#components) · Group: Motion · Version 0.1.0 · [Source](.)

@@ -83,4 +83,4 @@ export function SaveButton({ save }: { save: () => Promise<void> }) {
 
 ---
 
-[All components](../../README.md#components) · Group: Actions · Version 0.2.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/button) · [All components](../../README.md#components) · Group: Actions · Version 0.2.0 · [Source](.)

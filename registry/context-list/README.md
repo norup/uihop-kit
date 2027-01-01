@@ -65,4 +65,4 @@ export function BeforeSending({ items, remove }: { items: ContextItem[]; remove:
 
 ---
 
-[All components](../../README.md#components) · Group: AI workspace · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/context-list) · [All components](../../README.md#components) · Group: AI workspace · Version 0.1.0 · [Source](.)

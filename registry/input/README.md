@@ -65,4 +65,4 @@ export function RateField() {
 
 ---
 
-[All components](../../README.md#components) · Group: Forms · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/input) · [All components](../../README.md#components) · Group: Forms · Version 0.1.0 · [Source](.)

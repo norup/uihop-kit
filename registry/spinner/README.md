@@ -57,4 +57,4 @@ export function Tide({ height }: { height?: string }) {
 
 ---
 
-[All components](../../README.md#components) · Group: Feedback · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/spinner) · [All components](../../README.md#components) · Group: Feedback · Version 0.1.0 · [Source](.)

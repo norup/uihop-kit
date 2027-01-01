@@ -66,4 +66,4 @@ export function Rate({ save }: { save: (value: AnswerFeedbackValue) => Promise<v
 
 ---
 
-[All components](../../README.md#components) · Group: AI workspace · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/answer-feedback) · [All components](../../README.md#components) · Group: AI workspace · Version 0.1.0 · [Source](.)

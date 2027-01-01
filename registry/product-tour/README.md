@@ -82,4 +82,4 @@ export function Help() {
 
 ---
 
-[All components](../../README.md#components) · Group: Overlays · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/product-tour) · [All components](../../README.md#components) · Group: Overlays · Version 0.1.0 · [Source](.)

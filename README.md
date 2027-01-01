@@ -17,6 +17,7 @@
 </p>
 
 <p align="center">
+  <a href="https://uihop.com"><b>uihop.com</b></a> &nbsp;·&nbsp;
   <a href="#use-it-with-your-coding-agent"><b>Agents</b></a> &nbsp;·&nbsp;
   <a href="#install-it-yourself"><b>Install</b></a> &nbsp;·&nbsp;
   <a href="#see-it-move"><b>See it move</b></a> &nbsp;·&nbsp;
@@ -25,7 +26,7 @@
   <a href="#questions"><b>Questions</b></a>
 </p>
 
-UIHop is a free, open source library of 119 React components for shadcn and Tailwind CSS. They install into your app with the shadcn command line tool, take on your colours, and already know what to do when the network fails, a session ends or two people edit the same thing.
+UIHop is a free, open source library of 119 React components for shadcn and Tailwind CSS. They install into your app with the shadcn command line tool, take on your colours, and already know what to do when the network fails, a session ends or two people edit the same thing. [Try them all live at uihop.com](https://uihop.com/components).
 
 - **You own the source.** Each component is copied into your project. There is no UIHop package to update or remove.
 - **Ready for bad days.** Loading, empty, failed, offline and "someone else changed this" are built in, not left to you.
@@ -50,6 +51,14 @@ Then install them, use our existing colours, and run the checks on each componen
 | [`registry/<name>/README.md`](registry/button) | Example, props, keyboard, when not to use it, and checks to run |
 | [`r/registry.json`](r/registry.json) | The whole catalogue as JSON, in the shadcn registry format |
 | [`skills/uihop`](skills/uihop/SKILL.md) | A skill that teaches an agent to choose, install and check. Copy the folder into your agent's skills folder |
+
+**With the UIHop MCP server**, your agent can search the catalogue, plan an install and check it. It reads no files of your project. In Claude Code:
+
+```bash
+claude mcp add --transport http uihop https://uihop.com/mcp
+```
+
+For Cursor, Codex and others, see [the setup for each agent](https://uihop.com/docs/agents).
 
 **With the shadcn MCP server**, add the registry from the next section to `components.json`, then ask for a component by what it should do.
 

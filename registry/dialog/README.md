@@ -85,4 +85,4 @@ export function RemoveBoat({ onRemove }: { onRemove: () => void }) {
 
 ---
 
-[All components](../../README.md#components) · Group: Overlays · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/dialog) · [All components](../../README.md#components) · Group: Overlays · Version 0.1.0 · [Source](.)

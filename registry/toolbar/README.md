@@ -83,4 +83,4 @@ export function SignTools({ onUndo }: { onUndo?: () => void }) {
 
 ---
 
-[All components](../../README.md#components) · Group: Actions · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/toolbar) · [All components](../../README.md#components) · Group: Actions · Version 0.1.0 · [Source](.)

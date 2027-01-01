@@ -66,4 +66,4 @@ export function ConfirmCode({ check }: { check: (code: string) => void }) {
 
 ---
 
-[All components](../../README.md#components) · Group: Forms · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/code-input) · [All components](../../README.md#components) · Group: Forms · Version 0.1.0 · [Source](.)

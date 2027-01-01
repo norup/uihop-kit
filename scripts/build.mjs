@@ -90,7 +90,7 @@ ${docs.usage.trim()}
 
 ${table("Props", ["Prop", "Type", "Default", "What it does"], docs.props?.map((prop) => [code(prop.name), code(prop.type), prop.default ? code(prop.default) : "", prop.description]))}${table("Keyboard", ["Keys", "What happens"], docs.keyboard?.map((one) => [one.keys, one.action]))}${list("When to use it", docs.whenToUse)}${list("When not to use it", docs.whenNotToUse)}${list("Good to know", docs.notes)}${list("Check after installing", meta.checks)}---
 
-[All components](../../README.md#components) · Group: ${item.group} · Version ${meta.version} · [Source](.)
+[**Try it live**](https://uihop.com/components/${item.name}) · [All components](../../README.md#components) · Group: ${item.group} · Version ${meta.version} · [Source](.)
 `))
 }
 
@@ -107,6 +107,8 @@ How to use this file: find a component by its description, read its page, show t
 
 - Install: \`npx shadcn@latest add ${origin}/<name>.json\`
 - Page with example, props, keyboard, and when not to use it: ${raw}/registry/<name>/README.md
+- Live demo: https://uihop.com/components/<name>
+- MCP server (HTTP): https://uihop.com/mcp
 - Everything as JSON: ${origin}/registry.json
 - Needs: components.json from shadcn, React 19, Tailwind CSS 4. Without components.json, ask the user before \`npx shadcn@latest init\`.
 - Files go to \`components/uihop/\`, beside \`components/ui/\`, so they do not replace components of shadcn/ui.

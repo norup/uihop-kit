@@ -70,4 +70,4 @@ export function Wind({ points }: { points: { at: number; value: number | null }[
 
 ---
 
-[All components](../../README.md#components) · Group: Motion · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/live-chart) · [All components](../../README.md#components) · Group: Motion · Version 0.1.0 · [Source](.)

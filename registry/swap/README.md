@@ -56,4 +56,4 @@ export function CopyLabel({ copied }: { copied: boolean }) {
 
 ---
 
-[All components](../../README.md#components) · Group: Motion · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/swap) · [All components](../../README.md#components) · Group: Motion · Version 0.1.0 · [Source](.)

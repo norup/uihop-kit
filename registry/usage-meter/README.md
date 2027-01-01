@@ -68,4 +68,4 @@ export function Budget({ used, limit, next }: { used: number | null; limit: numb
 
 ---
 
-[All components](../../README.md#components) · Group: AI workspace · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/usage-meter) · [All components](../../README.md#components) · Group: AI workspace · Version 0.1.0 · [Source](.)

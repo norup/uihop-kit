@@ -79,4 +79,4 @@ export function Crew() {
 
 ---
 
-[All components](../../README.md#components) · Group: Forms · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/multi-select) · [All components](../../README.md#components) · Group: Forms · Version 0.1.0 · [Source](.)

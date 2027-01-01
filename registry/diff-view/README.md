@@ -74,4 +74,4 @@ export function NoteProposal({ note, proposal, writing, save }: { note: string; 
 
 ---
 
-[All components](../../README.md#components) · Group: AI workspace · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/diff-view) · [All components](../../README.md#components) · Group: AI workspace · Version 0.1.0 · [Source](.)

@@ -89,4 +89,4 @@ export function BoatMenu({ onEdit, onDelete }: { onEdit: () => void; onDelete: (
 
 ---
 
-[All components](../../README.md#components) · Group: Overlays · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/menu) · [All components](../../README.md#components) · Group: Overlays · Version 0.1.0 · [Source](.)

@@ -54,4 +54,4 @@ export function InvoiceStatus({ paid }: { paid: boolean }) {
 
 ---
 
-[All components](../../README.md#components) · Group: Data display · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/badge) · [All components](../../README.md#components) · Group: Data display · Version 0.1.0 · [Source](.)

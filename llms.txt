@@ -6,6 +6,8 @@ How to use this file: find a component by its description, read its page, show t
 
 - Install: `npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/<name>.json`
 - Page with example, props, keyboard, and when not to use it: https://raw.githubusercontent.com/norup/uihop-kit/main/registry/<name>/README.md
+- Live demo: https://uihop.com/components/<name>
+- MCP server (HTTP): https://uihop.com/mcp
 - Everything as JSON: https://raw.githubusercontent.com/norup/uihop-kit/main/r/registry.json
 - Needs: components.json from shadcn, React 19, Tailwind CSS 4. Without components.json, ask the user before `npx shadcn@latest init`.
 - Files go to `components/uihop/`, beside `components/ui/`, so they do not replace components of shadcn/ui.

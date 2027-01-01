@@ -74,4 +74,4 @@ export function Maintenance() {
 
 ---
 
-[All components](../../README.md#components) · Group: Feedback · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/banner) · [All components](../../README.md#components) · Group: Feedback · Version 0.1.0 · [Source](.)

@@ -96,4 +96,4 @@ export function LiftField({ booked, today }: { booked: Record<string, string>; t
 
 ---
 
-[All components](../../README.md#components) · Group: Forms · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/date-picker) · [All components](../../README.md#components) · Group: Forms · Version 0.1.0 · [Source](.)

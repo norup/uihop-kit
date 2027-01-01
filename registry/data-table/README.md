@@ -117,4 +117,4 @@ export function Boats({ boats, archive }: { boats: Boat[]; archive: (ids: string
 
 ---
 
-[All components](../../README.md#components) · Group: Data display · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/data-table) · [All components](../../README.md#components) · Group: Data display · Version 0.1.0 · [Source](.)

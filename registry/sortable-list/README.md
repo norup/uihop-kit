@@ -83,4 +83,4 @@ export function WorkOrder({ jobs, saveOrder }: { jobs: { id: string; label: stri
 
 ---
 
-[All components](../../README.md#components) · Group: Data display · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/sortable-list) · [All components](../../README.md#components) · Group: Data display · Version 0.1.0 · [Source](.)

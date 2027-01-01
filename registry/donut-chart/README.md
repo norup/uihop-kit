@@ -82,4 +82,4 @@ export function Income() {
 
 ---
 
-[All components](../../README.md#components) · Group: Charts · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/donut-chart) · [All components](../../README.md#components) · Group: Charts · Version 0.1.0 · [Source](.)

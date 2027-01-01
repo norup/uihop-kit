@@ -70,4 +70,4 @@ export function Engineer() {
 
 ---
 
-[All components](../../README.md#components) · Group: Overlays · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/hover-card) · [All components](../../README.md#components) · Group: Overlays · Version 0.1.0 · [Source](.)

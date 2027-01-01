@@ -83,4 +83,4 @@ export function BoatsNotFound({ search, hall, names, setSearch, setHall }: { sea
 
 ---
 
-[All components](../../README.md#components) · Group: Feedback · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/no-results) · [All components](../../README.md#components) · Group: Feedback · Version 0.1.0 · [Source](.)

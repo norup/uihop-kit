@@ -88,4 +88,4 @@ export function DepositField() {
 
 ---
 
-[All components](../../README.md#components) · Group: Forms · Version 0.1.0 · [Source](.)
+[**Try it live**](https://uihop.com/components/money-input) · [All components](../../README.md#components) · Group: Forms · Version 0.1.0 · [Source](.)

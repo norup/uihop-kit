@@ -4,7 +4,7 @@
   "private": true,
   "description": "119 free, open source React components for shadcn and Tailwind CSS: forms, charts, motion, overlays, and the moments when something goes wrong.",
   "license": "MIT",
-  "homepage": "https://github.com/norup/uihop-kit#readme",
+  "homepage": "https://uihop.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/norup/uihop-kit.git"
