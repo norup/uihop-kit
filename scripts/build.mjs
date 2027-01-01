@@ -90,7 +90,7 @@ ${docs.usage.trim()}
 
 ${table("Props", ["Prop", "Type", "Default", "What it does"], docs.props?.map((prop) => [code(prop.name), code(prop.type), prop.default ? code(prop.default) : "", prop.description]))}${table("Keyboard", ["Keys", "What happens"], docs.keyboard?.map((one) => [one.keys, one.action]))}${list("When to use it", docs.whenToUse)}${list("When not to use it", docs.whenNotToUse)}${list("Good to know", docs.notes)}${list("Check after installing", meta.checks)}---
 
-[**Try it live**](https://uihop.com/components/${item.name}) · [All components](../../README.md#components) · Group: ${item.group} · Version ${meta.version} · [Source](.)
+[**Try it live**](https://uihop.com/${meta.kind === "component" ? "components" : "screens"}/${item.name}) · [All components](../../README.md#components) · Group: ${item.group} · Version ${meta.version} · [Source](.)
 `))
 }
 
