@@ -33,15 +33,18 @@ export type NumberInputProps = Omit<ComponentProps<"input">, "value" | "defaultV
   messages?: Partial<typeof english>
 }
 
+/** Arabic, Persian, Hindi and Bengali write their own digits and marks. Hidden direction signs go away. */
+const latin = (text: string) => text.replace(/\p{Cf}/gu, "").replace(/[٠-٩۰-۹०-९০-৯]/g, (digit) => String((digit.charCodeAt(0) & 15) - (digit < "\u0900" ? 0 : 6))).replace(/٫/g, ".").replace(/٬/g, ",")
+
 /** Reads "1,5", "1.5" and "1,200". Returns null when it is not a number. */
 function readNumber(text: string, locale: string) {
-  let s = text.replace(/[\s'’]/g, "").replace(/^[−–]/, "-")
+  let s = latin(text).replace(/[\s'’]/g, "").replace(/^[−–]/, "-")
   const dot = s.lastIndexOf("."), comma = s.lastIndexOf(",")
   const mark = dot > comma ? "." : ","
   const at = Math.max(dot, comma)
   if (at >= 0) {
-    const group = new Intl.NumberFormat(locale).formatToParts(12345).find((p) => p.type === "group")?.value
-    const thousands = s.split(mark).length > 2 || (mark === group && s.length - at - 1 === 3 && Math.min(dot, comma) < 0)
+    const group = new Intl.NumberFormat(locale).formatToParts(12345).find((p) => p.type === "group")?.value ?? ""
+    const thousands = s.split(mark).length > 2 || (mark === latin(group) && s.length - at - 1 === 3 && Math.min(dot, comma) < 0)
     s = thousands ? s.replace(/[.,]/g, "") : `${s.slice(0, at).replace(/[.,]/g, "")}.${s.slice(at + 1)}`
   }
   return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : null
@@ -66,7 +69,7 @@ export function NumberInput({ value, defaultValue = null, onValueChange, min, ma
   const [focused, setFocused] = useState(false)
 
   // A new number from the parent replaces the text. Our own number coming back does not.
-  if (value !== undefined && value !== sent) {
+  if (value !== undefined && !Object.is(value, sent)) {
     setSent(value)
     setText(value == null ? "" : write(value))
   }

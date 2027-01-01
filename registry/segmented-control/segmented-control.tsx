@@ -41,7 +41,7 @@ export function SegmentedControl<Value extends string>({ label, options, value, 
             "relative flex min-h-8 max-w-full flex-auto cursor-pointer items-center justify-center gap-2 rounded-lg border border-input bg-background px-2.5 py-1 text-center text-foreground select-none pointer-coarse:min-h-11",
             "shadow-[0_3px_0_color-mix(in_oklab,var(--input)_55%,var(--background))] transition-[translate,box-shadow,background-color] duration-100 motion-reduce:transition-none",
             "hover:border-foreground/60 active:translate-y-0.5 active:shadow-[0_1px_0_color-mix(in_oklab,var(--input)_55%,var(--background))]",
-            "has-checked:translate-y-0.5 has-checked:border-[color-mix(in_oklab,var(--primary)_72%,black)] has-checked:bg-primary has-checked:text-primary-foreground has-checked:shadow-[0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)]",
+            "has-checked:translate-y-0.5 has-checked:border-[color-mix(in_oklab,var(--primary)_72%,black)] has-checked:bg-primary has-checked:text-primary-foreground forced-colors:has-checked:border-[Highlight] has-checked:shadow-[0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)]",
             "has-focus-visible:z-10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring",
             "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]"
           )}

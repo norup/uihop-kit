@@ -54,7 +54,7 @@ export function Picture({ src, alt, width, height, caption, onRetry, messages, c
         ref={frame}
         tabIndex={-1}
         style={{ aspectRatio: `${width} / ${height}` }}
-        className={cn("relative grid w-full place-items-center rounded-xl bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring", src && load.status === "loading" && "motion-safe:animate-pulse")}
+        className={cn("relative grid w-full place-items-center rounded-xl bg-muted outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring", src && load.status === "loading" && "motion-safe:animate-pulse")}
       >
         {src && !failed && (
           <img

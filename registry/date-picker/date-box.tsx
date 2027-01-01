@@ -128,7 +128,7 @@ export type CalendarButtonProps = Omit<ComponentProps<"button">, "children"> & {
 /** Opens the calendar from inside a compact field. */
 export function CalendarButton({ label, className, ...props }: CalendarButtonProps) {
   return (
-    <button type="button" {...props} className={cn("-me-2 grid h-full w-10 shrink-0 place-items-center rounded-[calc(var(--radius-lg)-1px)] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none aria-expanded:text-foreground pointer-coarse:w-11", className)}>
+    <button type="button" {...props} className={cn("-me-2 grid h-full w-10 shrink-0 place-items-center rounded-[calc(var(--radius-lg)-1px)] text-muted-foreground outline-none focus-visible:outline-hidden hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none aria-expanded:text-foreground pointer-coarse:w-11", className)}>
       <CalendarDays aria-hidden className="size-4 stroke-[1.75]" />
       <span className="sr-only">{label}</span>
     </button>
@@ -263,7 +263,7 @@ export function DateBox({ value, onValueChange, version = 0, leaf, compact = fal
               if (problem && (event.key === "Enter" || event.key === "Tab")) flushSync(() => setAsked(true))
               if (event.key === "Enter" && day) setText(write(day))
             }}
-            className={cn("h-full w-full min-w-0 flex-1 bg-transparent tabular-nums outline-none placeholder:font-normal placeholder:text-muted-foreground", compact ? "ps-3 pe-2 text-base sm:text-sm" : "ps-3.5 pe-2 text-lg font-medium tracking-[-0.01em]")}
+            className={cn("h-full w-full min-w-0 flex-1 bg-transparent tabular-nums outline-none placeholder:font-normal placeholder:text-muted-foreground", compact ? "ps-3 pe-2 text-base sm:pointer-fine:text-sm" : "ps-3.5 pe-2 text-lg font-medium tracking-[-0.01em]")}
           />
           {/* How it was read. Once the text itself says so, only the weekday is left. */}
           {shown && (

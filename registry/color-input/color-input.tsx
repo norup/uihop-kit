@@ -69,7 +69,7 @@ export function ColorInput({
               title={p.label}
               aria-label={p.label}
               aria-pressed={picked}
-              className={cn(key, "shadow-[inset_0_-3px_rgb(0_0_0/.16),inset_0_1px_rgb(255_255_255/.22)]")}
+              className={cn(key, "forced-color-adjust-none shadow-[inset_0_-3px_rgb(0_0_0/.16),inset_0_1px_rgb(255_255_255/.22)]")}
               style={{ backgroundColor: swatch.hex, color: swatch.ink }}
               onClick={() => change(swatch.hex)}
             >
@@ -79,7 +79,7 @@ export function ColorInput({
         })}
         <label
           title="Choose a custom colour"
-          className={cn(key, "overflow-hidden border-input bg-background has-focus-visible:outline-2 has-focus-visible:outline-ring")}
+          className={cn(key, "overflow-hidden border-input bg-background has-focus-visible:outline-2 has-focus-visible:outline-ring", custom && "forced-color-adjust-none")}
           style={custom ? { backgroundColor: color.hex, color: color.ink } : undefined}
         >
           <Pipette aria-hidden className="size-4" strokeWidth={1.75} />
@@ -97,7 +97,7 @@ export function ColorInput({
           aria-label="Hex colour"
           aria-invalid={invalid || undefined}
           aria-describedby={id + "-result"}
-          className="h-11 w-[6.75rem] rounded-lg border border-input bg-background px-3 font-mono text-base outline-none focus:border-ring focus:ring-1 focus:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive sm:text-sm"
+          className="h-11 w-[6.75rem] rounded-lg border border-input bg-background px-3 font-mono text-base outline-none focus:border-ring focus:ring-1 focus:ring-ring aria-invalid:border-destructive aria-invalid:ring-destructive sm:pointer-fine:text-sm"
           type="text"
           required
           autoComplete="off"
@@ -114,7 +114,7 @@ export function ColorInput({
         <div id={id + "-result"} role="status" className="flex min-w-0 flex-1 items-center gap-1.5 text-sm leading-5 text-muted-foreground">
           {color ? (
             <>
-              <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-md border border-black/10 font-medium" style={{ backgroundColor: color.hex, color: color.ink }}>Aa</span>
+              <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-md border border-black/10 font-medium forced-color-adjust-none" style={{ backgroundColor: color.hex, color: color.ink }}>Aa</span>
               <span>{color.ink === "#000000" ? "Black" : "White"} text <span className="whitespace-nowrap tabular-nums">{color.ratio.toFixed(1)}:1</span></span>
             </>
           ) : invalid ? <span className="text-destructive">Use 3 or 6 hex digits, like #FC0.</span> : "Hex colour"}

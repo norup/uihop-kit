@@ -50,6 +50,12 @@
         "description": "In place of the bars when there are no rows."
       },
       {
+        "name": "animate",
+        "type": "boolean",
+        "default": "false",
+        "description": "The bars grow once from the zero line. Off with reduced motion."
+      },
+      {
         "name": "className",
         "type": "string",
         "description": "Added to the outer element."
@@ -73,7 +79,7 @@
   "meta": {
     "version": "0.1.0",
     "kind": "component",
-    "group": "Data display",
+    "group": "Charts",
     "keywords": [
       "chart",
       "bar",

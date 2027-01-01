@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 const sizes = { sm: "size-6 text-[9px]", md: "size-8 text-[11px]", lg: "size-10 text-[13px]" }
 const counts = { sm: "h-6 min-w-6 text-[9px]", md: "h-8 min-w-8 text-[11px]", lg: "h-10 min-w-10 text-[13px]" }
-const overlaps = { sm: "-ml-1", md: "-ml-1", lg: "-ml-1.5" }
+const overlaps = { sm: "-ms-1", md: "-ms-1", lg: "-ms-1.5" }
 
 /* Solid mixes of the theme colours. Overlapping circles must not show through each other. */
 const tones = [
@@ -101,7 +101,7 @@ export function AvatarGroup({
               counts[size]
             )}
           >
-            <span aria-hidden>+{rest}</span>
+            <span aria-hidden dir="ltr">+{rest}</span>
             <span className="sr-only">
               {`${rest} more${hidden.length > 0 ? `: ${hidden.join(", ")}` : ""}`}
             </span>

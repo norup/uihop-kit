@@ -35,6 +35,7 @@ const keyStyle =
   "grid min-h-14 place-items-center rounded-lg border border-input bg-background px-1 py-1.5 text-center text-foreground transition-[translate,box-shadow,background-color] duration-100 motion-reduce:transition-none " +
   "shadow-[0_5px_0_color-mix(in_oklab,var(--input)_55%,var(--background))] hover:border-foreground/60 active:translate-y-[3px] active:shadow-[0_2px_0_color-mix(in_oklab,var(--input)_55%,var(--background))] " +
   "has-checked:translate-y-[3px] has-checked:border-[color-mix(in_oklab,var(--primary)_72%,black)] has-checked:bg-primary has-checked:text-primary-foreground has-checked:shadow-[0_2px_0_color-mix(in_oklab,var(--primary)_72%,black)] " +
+  "forced-colors:has-checked:bg-[Highlight] forced-colors:has-checked:text-[HighlightText] forced-colors:has-checked:forced-color-adjust-none " +
   "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring " +
   // A key that cannot be pressed has no height.
   "has-disabled:translate-y-[3px] has-disabled:border-dashed has-disabled:bg-transparent has-disabled:text-muted-foreground has-disabled:shadow-none has-disabled:hover:border-input"
@@ -43,7 +44,7 @@ const rowStyle =
   "flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-foreground hover:bg-muted has-disabled:text-muted-foreground has-disabled:hover:bg-transparent"
 
 const dotStyle =
-  "relative size-[18px] shrink-0 cursor-[inherit] appearance-none rounded-full border border-input bg-background before:absolute before:inset-1 before:rounded-full before:bg-primary-foreground before:opacity-0 checked:border-[color-mix(in_oklab,var(--primary)_72%,black)] checked:bg-primary checked:before:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:bg-muted"
+  "relative size-[18px] shrink-0 cursor-[inherit] appearance-none rounded-full border border-input bg-background before:absolute before:inset-1 before:rounded-full before:bg-primary-foreground forced-colors:before:bg-[CanvasText] before:opacity-0 checked:border-[color-mix(in_oklab,var(--primary)_72%,black)] checked:bg-primary checked:before:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:bg-muted"
 
 /** One choice from a few short options. The chosen key stays down. Uses native radio buttons. */
 export function RadioGroup({

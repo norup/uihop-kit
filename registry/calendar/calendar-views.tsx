@@ -19,15 +19,21 @@ export type ViewProps = {
 
 const full = { weekday: "long", day: "numeric", month: "long" } as const
 const daysFrom = (first: Day, last: Day) => Array.from({ length: daysBetween(first, last) + 1 }, (_, i) => addDays(first, i))
-// Browsers and servers use different narrow spaces here.
-const plain = (text: string) => text.replace(/[\u2009\u202f]/g, " ")
+// Browsers and servers use different spaces here, and write 11–17 or 11 – 17.
+const plain = (text: string) => text.replace(/[\u00a0\u2009\u202f]/g, " ").replace(/ ?([–—]) ?/g, " $1 ")
 
 /** "11 – 17 January 2027", in the order of the language. */
 export function writeSpan(first: Day, last: Day, locale: string, year = false) {
   const format = new Intl.DateTimeFormat(locale, { day: "numeric", month: year ? "long" : "short", ...(year && { year: "numeric" }), timeZone: "UTC" })
   return plain(format.formatRange(Date.parse(first), Date.parse(last)))
 }
-const writeTime = (minutes: number, locale: string) => plain(new Intl.DateTimeFormat(locale, { timeStyle: "short", timeZone: "UTC" }).format((minutes % 1440) * 60_000))
+// Making a format is slow, and a full month writes hundreds of times.
+const clocks = new Map<string, Intl.DateTimeFormat>()
+function writeTime(minutes: number, locale: string) {
+  let clock = clocks.get(locale)
+  if (!clock) clocks.set(locale, (clock = new Intl.DateTimeFormat(locale, { timeStyle: "short", timeZone: "UTC" })))
+  return plain(clock.format((minutes % 1440) * 60_000))
+}
 
 /** "09:00 – 10:30", or the days of an event that goes on for days. */
 function writeWhen({ first, last, whole, from, to }: PlacedEvent, locale: string, allDay: string) {
@@ -46,9 +52,11 @@ function EventKey({ one, view, className, style, children }: { one: PlacedEvent;
     <Tag
       {...(view.onChoose && { type: "button" as const, onClick: () => view.onChoose?.(event) })}
       title={`${event.title}, ${when}`}
+      // Node and Safari do not always shorten a month or a day alike (Sept, Sep).
+      suppressHydrationWarning
       style={style}
       className={cn(
-        "flex flex-col justify-start overflow-hidden rounded-md text-start outline-none focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
+        "flex flex-col justify-start overflow-hidden rounded-md text-start focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
         one.whole
           ? "bg-primary text-primary-foreground shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground))]"
           : "border border-input bg-background text-foreground",
@@ -56,7 +64,7 @@ function EventKey({ one, view, className, style, children }: { one: PlacedEvent;
         className
       )}
     >
-      <span className="sr-only">{event.title}, {when}</span>
+      <span className="sr-only" suppressHydrationWarning>{event.title}, {when}</span>
       <span aria-hidden className="block w-full min-w-0">{children}</span>
     </Tag>
   )
@@ -94,7 +102,7 @@ function DayNumber({ day, view, className }: { day: Day; view: ViewProps; classN
       aria-current={day === view.today ? "date" : undefined}
       className={cn("grid h-6 min-w-6 place-items-center rounded-md px-1 text-sm tabular-nums", day === view.today && "bg-foreground font-semibold text-background", className)}
     >
-      <span className="sr-only">{writeDay(day, view.locale, full)}</span>
+      <span className="sr-only" suppressHydrationWarning>{writeDay(day, view.locale, full)}</span>
       <span aria-hidden>{new Intl.NumberFormat(view.locale).format(Number(day.slice(8)))}</span>
     </time>
   )
@@ -108,7 +116,7 @@ export function CalendarMonth({ month, onMore, ...view }: ViewProps & { month: s
   return (
     <table className="w-full table-fixed border-separate border-spacing-0 border-b border-border">
       <thead>
-        <tr>{daysFrom(view.first, addDays(view.first, 6)).map((day) => <th key={day} scope="col" abbr={writeDay(day, view.locale, { weekday: "long" })} className="px-2 pb-2 text-start text-xs font-normal text-muted-foreground">{writeDay(day, view.locale, { weekday: "short" })}</th>)}</tr>
+        <tr>{daysFrom(view.first, addDays(view.first, 6)).map((day) => <th key={day} scope="col" abbr={writeDay(day, view.locale, { weekday: "long" })} className="px-2 pb-2 text-start text-xs font-normal text-muted-foreground" suppressHydrationWarning>{writeDay(day, view.locale, { weekday: "short" })}</th>)}</tr>
       </thead>
       <tbody>
         {weeks.map((week) => {
@@ -162,7 +170,7 @@ export function CalendarWeek(view: ViewProps) {
         <span />
         {days.map((day) => (
           <div key={day} className="flex items-center gap-1 px-1 pb-2 text-xs text-muted-foreground">
-            <span aria-hidden>{writeDay(day, view.locale, { weekday: "short" })}</span><DayNumber day={day} view={view} className={cn(day !== view.today && "text-foreground")} />
+            <span aria-hidden suppressHydrationWarning>{writeDay(day, view.locale, { weekday: "short" })}</span><DayNumber day={day} view={view} className={cn(day !== view.today && "text-foreground")} />
           </div>
         ))}
       </div>
@@ -227,7 +235,7 @@ export function CalendarDays({ skipEmpty, ...view }: ViewProps & { skipEmpty: bo
         if (!here.length && skipEmpty && day !== today) return null
         return (
           <li key={day} className="flex gap-3 border-t border-border py-3">
-            <div className="w-11 shrink-0 pt-1 text-xs text-muted-foreground"><span aria-hidden className="block px-1">{writeDay(day, locale, { weekday: "short" })}</span><DayNumber day={day} view={view} className={cn("mt-0.5 w-fit text-base", day !== today && "text-foreground")} /></div>
+            <div className="w-11 shrink-0 pt-1 text-xs text-muted-foreground"><span aria-hidden className="block px-1" suppressHydrationWarning>{writeDay(day, locale, { weekday: "short" })}</span><DayNumber day={day} view={view} className={cn("mt-0.5 w-fit text-base", day !== today && "text-foreground")} /></div>
             <div className="grid min-w-0 flex-1 content-start gap-1.5">
               {here.map((one) => {
                 // On its later days an event is only a reminder, so it needs one line.
@@ -235,7 +243,7 @@ export function CalendarDays({ skipEmpty, ...view }: ViewProps & { skipEmpty: bo
                 return (
                   <EventKey key={one.event.id} one={one} view={view} className={cn("w-full px-3 text-sm leading-5", again ? "py-1.5" : "min-h-12 py-1.5")}>
                     <span className="block font-medium [overflow-wrap:anywhere]">{one.event.title}</span>
-                    {!again && <span className={cn("block tabular-nums", !one.whole && "text-muted-foreground")}>{writeWhen(one, locale, messages.allDay)}</span>}
+                    {!again && <span className={cn("block tabular-nums", !one.whole && "text-muted-foreground")} suppressHydrationWarning>{writeWhen(one, locale, messages.allDay)}</span>}
                   </EventKey>
                 )
               })}

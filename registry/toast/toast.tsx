@@ -7,7 +7,7 @@ import { CircleCheck, OctagonAlert, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const actionStyle =
-  "h-7 rounded-md border border-border px-2.5 text-[13px] font-medium outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-9"
+  "h-7 rounded-md border border-border px-2.5 text-[13px] font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:h-9"
 
 const manager = Base.createToastManager()
 
@@ -73,7 +73,7 @@ function ToastList({ dismissLabel }: { dismissLabel: string }) {
     <Base.Root
       key={item.id}
       toast={item}
-      className="mt-2 h-(--toast-height) translate-x-(--toast-swipe-movement-x) translate-y-(--toast-swipe-movement-y) rounded-xl outline-none transition-[height,margin,opacity,translate] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-limited:hidden data-starting-style:translate-y-3 data-starting-style:opacity-0 data-swiping:transition-none motion-reduce:transition-none"
+      className="mt-2 h-(--toast-height) translate-x-(--toast-swipe-movement-x) translate-y-(--toast-swipe-movement-y) rounded-xl transition-[height,margin,opacity,translate] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-ring data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-limited:hidden data-starting-style:translate-y-3 data-starting-style:opacity-0 data-swiping:transition-none motion-reduce:transition-none"
     >
       <Base.Content className="flex items-start gap-3 rounded-xl border border-border bg-popover py-2.5 pr-2 pl-4 text-sm leading-5 text-popover-foreground shadow-lg">
         {item.type === "positive" && <CircleCheck aria-hidden className="mt-1.5 size-4 shrink-0" strokeWidth={1.75} />}
@@ -90,7 +90,7 @@ function ToastList({ dismissLabel }: { dismissLabel: string }) {
           aria-label={dismissLabel}
           // Every message is fully visible here, so its button is never hidden from screen readers.
           aria-hidden={false}
-          className="-ml-1.5 grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-9"
+          className="-ml-1.5 grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:size-9"
         >
           <X aria-hidden className="size-4" strokeWidth={1.75} />
         </Base.Close>

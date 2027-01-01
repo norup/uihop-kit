@@ -53,6 +53,12 @@
         "description": "Replaces any text, for example to translate it."
       },
       {
+        "name": "animate",
+        "type": "boolean",
+        "default": "false",
+        "description": "The ring turns into place once. Off with reduced motion."
+      },
+      {
         "name": "className",
         "type": "string",
         "description": "Added to the outer element."
@@ -91,7 +97,7 @@
   "meta": {
     "version": "0.1.0",
     "kind": "component",
-    "group": "Data display",
+    "group": "Charts",
     "keywords": [
       "chart",
       "donut",

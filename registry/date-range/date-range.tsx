@@ -241,7 +241,7 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
                   "min-h-9 rounded-lg border px-3 py-1.5 text-start text-sm leading-5 font-medium [overflow-wrap:anywhere] transition-[translate,box-shadow] duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none pointer-coarse:min-h-11",
                   "disabled:translate-y-[2px] disabled:border-dashed disabled:text-muted-foreground disabled:shadow-none",
                   chosen
-                    ? "translate-y-[2px] border-[color-mix(in_oklab,var(--primary)_72%,black)] bg-primary text-primary-foreground shadow-[0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)]"
+                    ? "translate-y-[2px] border-[color-mix(in_oklab,var(--primary)_72%,black)] bg-primary text-primary-foreground shadow-[0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none"
                     : "border-input bg-background text-foreground shadow-[0_3px_0_color-mix(in_oklab,var(--input)_55%,var(--background))] hover:border-foreground/60 active:translate-y-[2px] active:shadow-[0_1px_0_color-mix(in_oklab,var(--input)_55%,var(--background))]"
                 )}
               >
@@ -296,7 +296,7 @@ export function DateRange({ label, hint, error, value, defaultValue = null, onVa
               disabled={disabled || readOnly}
               aria-labelledby={`${id}-label ${id}-value`}
               aria-describedby={hint || error ? `${id}-message` : undefined}
-              className="flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 text-start text-base text-foreground transition-colors duration-100 outline-none select-none hover:border-foreground/60 focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring aria-expanded:border-ring aria-expanded:ring-1 aria-expanded:ring-ring sm:text-sm pointer-coarse:h-11"
+              className="flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 text-start text-base text-foreground transition-colors duration-100 outline-none select-none hover:border-foreground/60 focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring aria-expanded:border-ring aria-expanded:ring-1 aria-expanded:ring-ring sm:pointer-fine:text-sm pointer-coarse:h-11"
             >
               <span id={`${id}-value`} className="min-w-0 truncate tabular-nums">{said}</span>
               <CalendarDays aria-hidden className="size-4 shrink-0 stroke-[1.75] text-muted-foreground" />

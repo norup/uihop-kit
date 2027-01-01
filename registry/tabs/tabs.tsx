@@ -55,7 +55,7 @@ export function TabsTab({ className, ...props }: Styled<ComponentProps<typeof Ba
   return (
     <Base.Tab
       className={cn(
-        "flex h-11 shrink-0 scroll-mx-10 items-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap text-muted-foreground outline-none select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-active:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
+        "flex h-11 shrink-0 scroll-mx-10 items-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap text-muted-foreground select-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 data-active:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
         className
       )}
       {...props}
@@ -66,7 +66,7 @@ export function TabsTab({ className, ...props }: Styled<ComponentProps<typeof Ba
 export function TabsPanel({ className, ...props }: Styled<ComponentProps<typeof Base.Panel>>) {
   return (
     <Base.Panel
-      className={cn("rounded-lg pt-5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
+      className={cn("rounded-lg pt-5 text-sm focus-visible:outline-2 focus-visible:outline-ring", className)}
       {...props}
     />
   )

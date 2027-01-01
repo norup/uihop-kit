@@ -45,7 +45,7 @@ export function ToolbarButton({ label, icon, pressed, className, ...props }: Too
       className={cn(
         "flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm font-medium outline-none select-none hover:bg-muted active:translate-y-px pointer-coarse:h-11 pointer-coarse:min-w-11",
         "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-disabled:cursor-default data-disabled:text-muted-foreground data-disabled:opacity-60 data-disabled:hover:bg-transparent data-disabled:active:translate-y-0",
-        "aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_72%,black),0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)]",
+        "aria-pressed:bg-primary aria-pressed:text-primary-foreground forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:forced-color-adjust-none aria-pressed:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_72%,black),0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)]",
         "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]",
         className
       )}

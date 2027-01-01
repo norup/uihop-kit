@@ -393,7 +393,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
               onChange={(event) => search(event.target.value)}
               start={<Search aria-hidden />}
               className="min-w-40 flex-1 @xl/data:max-w-xs [&_input::-webkit-search-cancel-button]:appearance-none"
-              end={query && <button type="button" aria-label={t.everything} onClick={() => search("")} className="grid size-7 place-items-center rounded-md outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"><X aria-hidden /></button>}
+              end={query && <button type="button" aria-label={t.everything} onClick={() => search("")} className="grid size-7 place-items-center rounded-md outline-none focus-visible:outline-hidden hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"><X aria-hidden /></button>}
             />
           )}
           {filters}
@@ -429,7 +429,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
       {!!error && rows.length > 0 && (
         <div role="alert" className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
           <CircleAlert aria-hidden className="size-4 shrink-0 stroke-[1.75] text-destructive" />
-          <span className="min-w-0">{t.notRefreshed}</span>
+          <span className="min-w-0 flex-[1_1_12rem] @xl/data:flex-none">{t.notRefreshed}</span>
           {onRetry && <Button variant="secondary" size="sm" pending={loading} onClick={() => void onRetry()}>{t.retry}</Button>}
         </div>
       )}
@@ -482,7 +482,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
                     return (
                       <TableHead key={column.id} align={column.align} aria-sort={canSort(column) ? (direction ?? "none") : undefined} className={cn(headCell, "text-start", column.align === "end" && "text-end")}>
                         {canSort(column) ? (
-                          <button type="button" onClick={() => sortBy(column.id)} className={cn("-mx-1.5 inline-flex h-8 max-w-[calc(100%+0.75rem)] items-center gap-1 rounded-md px-1.5 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring", direction && "text-foreground", column.align === "end" && "flex-row-reverse")}>
+                          <button type="button" onClick={() => sortBy(column.id)} className={cn("-mx-1.5 inline-flex h-8 max-w-[calc(100%+0.75rem)] items-center gap-1 rounded-md px-1.5 outline-none focus-visible:outline-hidden hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring", direction && "text-foreground", column.align === "end" && "flex-row-reverse")}>
                             <span className="truncate">{column.label}</span>
                             <Icon aria-hidden className={cn("size-3.5 shrink-0", !direction && "opacity-60")} strokeWidth={1.75} />
                           </button>
@@ -628,7 +628,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
   )
 }
 
-const linkKey = "min-h-8 text-start text-sm font-medium underline decoration-border decoration-2 underline-offset-4 outline-none hover:decoration-foreground focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring"
+const linkKey = "min-h-8 text-start text-sm font-medium underline decoration-border decoration-2 underline-offset-4 outline-none focus-visible:outline-hidden hover:decoration-foreground focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring"
 const headCell = "relative border-b border-border bg-card"
 /* Below 36rem of its own width every row is a card: the name on top, then a line for each value. */
 const rowBox = "relative border-0 @max-xl/data:block @max-xl/data:h-auto @max-xl/data:border-b @max-xl/data:py-2.5"

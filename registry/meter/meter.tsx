@@ -39,7 +39,7 @@ export function Meter({ label, used, limit, near, full, format, locale = "en", t
         {share > 0 && (
           <span
             style={{ width: `${share * 100}%` }}
-            className={cn("absolute -inset-y-px -start-px max-w-[calc(100%+2px)] min-w-1 rounded-[4px]", share >= 1 ? "w-[calc(100%+2px)]! bg-foreground" : "bg-primary shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground))]")}
+            className={cn("absolute -inset-y-px -start-px max-w-[calc(100%+2px)] min-w-1 rounded-[4px]", share >= 1 ? "w-[calc(100%+2px)]! bg-foreground forced-colors:bg-[CanvasText]" : "bg-primary forced-colors:bg-[Highlight] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground))]")}
           />
         )}
       </Base.Track>

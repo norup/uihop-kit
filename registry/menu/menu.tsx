@@ -6,7 +6,8 @@ import { Menu as Base } from "@base-ui/react/menu"
 import { cn } from "@/lib/utils"
 
 const row =
-  "flex min-h-9 cursor-default items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm leading-5 outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]"
+  // The outline is for contrast themes of Windows, which remove background colours.
+  "-outline-offset-2 forced-colors:data-highlighted:[outline:2px_solid_Highlight] flex min-h-9 cursor-default items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm leading-5 outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]"
 
 /** Holds the open state. */
 export const Menu = Base.Root

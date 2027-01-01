@@ -78,7 +78,8 @@ export function Calendar({ events, onChoose, onRangeChange, loading = false, def
     const next = month ? addMonths(startOfMonth(day), by) : addDays(day, by * 7)
     setPicked(month && today.slice(0, 7) === next.slice(0, 7) ? today : next)
   }
-  const views: ViewProps = { events: shown, first, last, today, locale, messages: t, onChoose }
+  // While days load, nobody knows yet if they are free.
+  const views: ViewProps = { events: shown, first, last, today, locale, messages: loading ? { ...t, empty: "" } : t, onChoose }
 
   return (
     <section aria-label={month ? t.month : t.week} className={cn("@container w-full min-w-0 text-foreground", className)}>

@@ -24,7 +24,7 @@ export function Input({ start, end, className, ...props }: InputProps) {
     <div
       onMouseDown={focusInput}
       className={cn(
-        "flex h-10 w-full min-w-0 cursor-text items-center gap-2 rounded-lg border border-input bg-background px-3 text-base text-foreground transition-colors duration-100 sm:text-sm pointer-coarse:h-11",
+        "flex h-10 w-full min-w-0 cursor-text items-center gap-2 rounded-lg border border-input bg-background px-3 text-base text-foreground transition-colors duration-100 sm:pointer-fine:text-sm pointer-coarse:h-11",
         "hover:border-foreground/60 has-[input:focus]:border-ring has-[input:focus]:ring-1 has-[input:focus]:ring-ring",
         "has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]:focus]:ring-destructive",
         "has-[input:disabled]:pointer-events-none has-[input:disabled]:bg-muted has-[input:disabled]:opacity-60 has-[input[readonly]]:bg-muted",

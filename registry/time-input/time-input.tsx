@@ -26,9 +26,12 @@ export type TimeInputProps = Omit<InputProps, "type" | "value" | "defaultValue" 
   messages?: Partial<typeof english>
 }
 
+/** Arabic, Persian, Hindi, Bengali and full-width keyboards have their own digits. */
+const latin = (text: string) => text.normalize("NFKC").replace(/[٠-٩۰-۹०-९০-৯]/g, (digit) => String((digit.charCodeAt(0) & 15) - (digit < "\u0900" ? 0 : 6)))
+
 /** Reads "9", "930", "9.30", "21h30" and "9:30 pm" as "HH:MM". `pm` decides only when the text does not. */
 export function parseTime(text: string, pm?: boolean | null): string | null {
-  const found = text.trim().toLowerCase().match(/^(\d{1,2})(?:\s*[:.h]?\s*(\d{2}))?\s*h?\s*(?:([ap])\.?\s?(?:m\.?)?)?$/)
+  const found = latin(text).trim().toLowerCase().match(/^(\d{1,2})(?:\s*[:.h]?\s*(\d{2}))?\s*h?\s*(?:([ap])\.?\s?(?:m\.?)?)?$/)
   if (!found) return null
   let hour = Number(found[1])
   const minute = Number(found[2] ?? 0)
@@ -105,7 +108,7 @@ export function TimeInput({ value, defaultValue = null, onValueChange, hour12 = 
                 aria-label={t.switchTo(half, isPm(time) ? t.am : t.pm)}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => change(write(time), !isPm(time))}
-                className="-me-1 h-7 min-w-10 rounded-[5px] border border-input bg-background px-1.5 text-xs font-medium text-foreground shadow-[0_2px_0_color-mix(in_oklab,var(--input)_55%,var(--background))] outline-none hover:border-foreground/60 focus-visible:ring-2 focus-visible:ring-ring active:translate-y-px active:shadow-none"
+                className="-me-1 h-7 min-w-10 rounded-[5px] border border-input bg-background px-1.5 text-xs font-medium text-foreground shadow-[0_2px_0_color-mix(in_oklab,var(--input)_55%,var(--background))] outline-none focus-visible:outline-hidden hover:border-foreground/60 focus-visible:ring-2 focus-visible:ring-ring active:translate-y-px active:shadow-none"
               >
                 {half}
               </button>

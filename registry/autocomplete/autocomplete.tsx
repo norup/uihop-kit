@@ -70,8 +70,9 @@ export function Autocomplete({ value, onValueChange, suggestions, messages, name
         // Escape closes the list. It must not empty the field.
         if (details.reason === "escape-key") return details.cancel()
         onValueChange(text)
-        if (details.reason === "item-press") request.current?.abort()
-        else ask(text)
+        if (details.reason !== "item-press") return ask(text)
+        request.current?.abort()
+        setAnswer(({ rows }) => ({ rows, state: "done" }))
       }}
       open={shown}
       onOpenChange={(next, details) => {
@@ -92,7 +93,7 @@ export function Autocomplete({ value, onValueChange, suggestions, messages, name
             {note && <p className="px-3 py-3 text-sm text-muted-foreground">{note}</p>}
             <Base.List className="p-1 empty:p-0">
               {(row: string) => (
-                <Base.Item key={row} value={row} className="flex min-h-10 cursor-default items-center rounded-lg px-2 py-1.5 text-sm leading-5 outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11">
+                <Base.Item key={row} value={row} className="flex min-h-10 cursor-default items-center rounded-lg px-2 py-1.5 text-sm leading-5 outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] forced-colors:data-highlighted:forced-color-adjust-none pointer-coarse:min-h-11">
                   <span className="min-w-0 [overflow-wrap:anywhere]"><Match text={row} typed={typed} /></span>
                 </Base.Item>
               )}

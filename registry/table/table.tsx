@@ -9,8 +9,8 @@ const list = [
   "@max-xl:[&>tbody>tr]:relative @max-xl:[&>tbody>tr]:block @max-xl:[&>tbody>tr]:h-auto @max-xl:[&>tbody>tr]:py-2.5",
   "@max-xl:[&>tbody>tr>*]:flex @max-xl:[&>tbody>tr>*]:min-h-8 @max-xl:[&>tbody>tr>*]:items-center @max-xl:[&>tbody>tr>*]:justify-between @max-xl:[&>tbody>tr>*]:gap-4 @max-xl:[&>tbody>tr>*]:py-1 @max-xl:[&>tbody>tr>*]:whitespace-normal",
   "@max-xl:[&>tbody>tr>[data-label]]:before:shrink-0 @max-xl:[&>tbody>tr>[data-label]]:before:font-normal @max-xl:[&>tbody>tr>[data-label]]:before:text-muted-foreground @max-xl:[&>tbody>tr>[data-label]]:before:content-[attr(data-label)]",
-  "@max-xl:[&>tbody>tr>*:first-child:not([data-label])]:pr-14",
-  "@max-xl:[&>tbody>tr>*:last-child:not(:first-child):not([data-label])]:absolute @max-xl:[&>tbody>tr>*:last-child:not(:first-child):not([data-label])]:top-1.5 @max-xl:[&>tbody>tr>*:last-child:not(:first-child):not([data-label])]:right-0",
+  "@max-xl:[&>tbody>tr>*:first-child:not([data-label])]:pe-14",
+  "@max-xl:[&>tbody>tr>*:last-child:not(:first-child):not([data-label])]:absolute @max-xl:[&>tbody>tr>*:last-child:not(:first-child):not([data-label])]:top-1.5 @max-xl:[&>tbody>tr>*:last-child:not(:first-child):not([data-label])]:end-0",
   // The header keeps its sort buttons, because sorting must also work here.
   "@max-xl:[&>thead]:block @max-xl:[&>thead>tr]:flex @max-xl:[&>thead>tr]:h-auto @max-xl:[&>thead>tr]:flex-wrap @max-xl:[&>thead>tr]:gap-x-4 @max-xl:[&>thead>tr]:px-4 @max-xl:[&>thead>tr]:py-1 @max-xl:[&>thead>tr>th]:h-auto @max-xl:[&>thead>tr>th]:px-0 @max-xl:[&>thead>tr>th>button]:flex-row @max-xl:[&>thead>tr>th:not(:has(button))]:sr-only @max-xl:[&>thead:not(:has(button))]:sr-only",
 ]
@@ -26,7 +26,7 @@ export function Table({ narrow = "scroll", className, "aria-label": label, ...pr
     <table
       role="table"
       aria-label={label}
-      className={cn("w-full border-collapse text-left text-sm", narrow === "list" && list, className)}
+      className={cn("w-full border-collapse text-left text-sm rtl:text-right", narrow === "list" && list, className)}
       {...props}
     />
   )
@@ -36,7 +36,7 @@ export function Table({ narrow = "scroll", className, "aria-label": label, ...pr
       role="region"
       aria-label={label}
       tabIndex={0}
-      className="relative w-full overflow-x-auto overscroll-x-contain outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+      className="relative w-full overflow-x-auto overscroll-x-contain outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
     >
       {table}
     </div>
@@ -76,7 +76,7 @@ export function TableHead({ align = "start", className, ...props }: TableHeadPro
       scope="col"
       className={cn(
         "h-10 px-4 text-[13px] font-medium whitespace-nowrap text-muted-foreground",
-        align === "end" && "text-right",
+        align === "end" && "text-end",
         className
       )}
       {...props}
@@ -103,7 +103,7 @@ export function TableSortHead({ column, sort, onSortChange, align = "start", chi
         type="button"
         onClick={() => onSortChange({ column, direction: direction === "ascending" ? "descending" : "ascending" })}
         className={cn(
-          "-mx-1.5 inline-flex h-8 items-center gap-1 rounded-md px-1.5 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+          "-mx-1.5 inline-flex h-8 items-center gap-1 rounded-md px-1.5 outline-none focus-visible:outline-hidden hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
           direction && "text-foreground",
           align === "end" && "flex-row-reverse"
         )}
@@ -130,7 +130,7 @@ export function TableCell({ align = "start", label, rowHeader = false, className
       role={rowHeader ? "rowheader" : "cell"}
       scope={rowHeader ? "row" : undefined}
       data-label={label}
-      className={cn("px-4 py-2 font-normal whitespace-nowrap", align === "end" && "text-right tabular-nums", className)}
+      className={cn("px-4 py-2 font-normal whitespace-nowrap", align === "end" && "text-end tabular-nums", className)}
       {...props}
     />
   )

@@ -14,11 +14,13 @@ export type BarChartProps = {
   missing?: string
   /** In place of the bars when there are no rows. */
   empty?: ReactNode
+  /** The bars grow once from the zero line. */
+  animate?: boolean
   className?: string
 }
 
 /** Compares values. It is a real table, so every number can be seen, read out and copied. */
-export function BarChart({ label, rows, format, locale = "en", missing = "No data", empty = "No data yet", className }: BarChartProps) {
+export function BarChart({ label, rows, format, locale = "en", missing = "No data", empty = "No data yet", animate, className }: BarChartProps) {
   const write = new Intl.NumberFormat(locale, { ...(format?.style === "currency" && { trailingZeroDisplay: "stripIfInteger" }), ...format })
   const known = rows.map((row) => row.value ?? 0)
   const low = Math.min(0, ...known), high = Math.max(0, ...known)
@@ -48,7 +50,8 @@ export function BarChart({ label, rows, format, locale = "en", missing = "No dat
                       style={{ insetInlineStart: value < 0 ? share(value - low) : zero, width: share(Math.abs(value)) }}
                       className={cn(
                         "absolute h-4 min-w-0.5 @max-md:top-1 @md:top-[calc(50%-0.5rem)]",
-                        value < 0 ? "rounded-s-[4px] bg-foreground" : "rounded-e-[4px] bg-primary shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground))]"
+                        value < 0 ? "rounded-s-[4px] bg-foreground forced-colors:bg-[CanvasText]" : "rounded-e-[4px] bg-primary forced-colors:bg-[Highlight] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground))]",
+                        animate && ["transition-[scale] duration-500 ease-out motion-reduce:transition-none starting:scale-x-0", value < 0 ? "origin-right rtl:origin-left" : "origin-left rtl:origin-right"]
                       )}
                     />
                   )}

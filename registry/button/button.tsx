@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils"
 const variants = {
   // The lower edge is a darker mix of the brand colour. Pressing moves the face down onto it.
   primary:
-    "bg-primary text-primary-foreground shadow-[inset_0_1px_rgb(255_255_255/0.3),0_var(--edge)_0_color-mix(in_oklab,var(--primary)_72%,black)] hover:brightness-[1.04] not-aria-disabled:active:translate-y-[calc(var(--edge)-1px)] not-aria-disabled:active:shadow-[inset_0_1px_rgb(255_255_255/0.3),0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)]",
+    "bg-primary text-primary-foreground forced-colors:border shadow-[inset_0_1px_rgb(255_255_255/0.3),0_var(--edge)_0_color-mix(in_oklab,var(--primary)_72%,black)] hover:brightness-[1.04] not-aria-disabled:active:translate-y-[calc(var(--edge)-1px)] not-aria-disabled:active:shadow-[inset_0_1px_rgb(255_255_255/0.3),0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)]",
   secondary: "border border-border bg-background text-foreground hover:bg-muted aria-expanded:bg-muted",
   ghost: "text-foreground hover:bg-muted aria-expanded:bg-muted",
   // The page colour stays readable on both the dark red of light themes and the light red of dark themes.
-  destructive: "bg-destructive text-background hover:bg-destructive/90",
+  destructive: "bg-destructive text-background forced-colors:border hover:bg-destructive/90",
 }
 const sizes = {
   sm: "h-8 rounded-md [--edge:2px] px-3 text-sm",

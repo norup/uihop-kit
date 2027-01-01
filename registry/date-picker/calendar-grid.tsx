@@ -30,7 +30,7 @@ export type CalendarGridProps = DateRules & {
 }
 
 const arrow = "[&_svg]:rtl:-scale-x-100"
-const pressed = "border-[color-mix(in_oklab,var(--primary)_72%,black)] bg-primary font-semibold text-primary-foreground shadow-[0_2px_0_color-mix(in_oklab,var(--primary)_72%,black)]"
+const pressed = "border-[color-mix(in_oklab,var(--primary)_72%,black)] bg-primary font-semibold text-primary-foreground shadow-[0_2px_0_color-mix(in_oklab,var(--primary)_72%,black)] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none"
 
 /** Months of days. Arrows move by day and week, Home and End by week, Page Up and Page Down by month, with Shift by year. */
 export function CalendarGrid({ locale = "en", min, max, unavailable, unreachable, today: fixed, start = null, end = null, show: showFirst, onPick, onPoint, firstDay = firstWeekday(locale), months = 1, first, messages, className }: CalendarGridProps) {
@@ -183,7 +183,7 @@ export function CalendarGrid({ locale = "en", min, max, unavailable, unreachable
                                 onBlur={() => setPointed(null)}
                                 onPointerEnter={(event) => { if (event.pointerType === "mouse") point(day) }}
                                 className={cn(
-                                  "relative grid h-10 w-full touch-manipulation place-items-center rounded-lg border border-transparent text-sm tabular-nums outline-none select-none focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring pointer-coarse:h-11",
+                                  "relative grid h-10 w-full touch-manipulation place-items-center rounded-lg border border-transparent text-sm tabular-nums select-none focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring pointer-coarse:h-11",
                                   chosen ? pressed : off ? "cursor-default text-muted-foreground" : "font-medium hover:border-input",
                                   off && !chosen && !taken && "opacity-45",
                                   taken && !chosen && "line-through decoration-1"

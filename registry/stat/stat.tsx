@@ -84,7 +84,7 @@ function ThenAndNow({ then, now }: { then: number; now: number }) {
   return (
     <span aria-hidden className="relative mb-1 h-8 w-7 shrink-0">
       <span style={place(then)} className="absolute start-0 min-h-0.5 w-3 rounded-[3px] border border-input bg-muted" />
-      <span style={place(now)} className="absolute end-0 min-h-0.5 w-3 rounded-[3px] bg-primary shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,black)]" />
+      <span style={place(now)} className="absolute end-0 min-h-0.5 w-3 rounded-[3px] bg-primary forced-colors:bg-[Highlight] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,black)]" />
       {low < 0 && <span style={{ bottom: `${(-low / span) * 100}%` }} className="absolute -inset-x-1 h-px bg-foreground" />}
     </span>
   )

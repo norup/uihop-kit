@@ -75,7 +75,7 @@ export function PopoverContent({ title, hideTitle, description, side = "bottom",
             {description && <Base.Description className={cn("leading-5 text-pretty text-muted-foreground", !hideTitle && "mt-0.5")}>{description}</Base.Description>}
             <div className={cn((!hideTitle || description) && "mt-3")}>{children}</div>
           </div>
-          <Base.Close className="sr-only rounded-md outline-none focus-visible:not-sr-only focus-visible:mx-4 focus-visible:mb-3 focus-visible:self-end focus-visible:px-2 focus-visible:py-1 focus-visible:ring-2 focus-visible:ring-ring">{closeLabel}</Base.Close>
+          <Base.Close className="sr-only rounded-md focus-visible:not-sr-only focus-visible:mx-4 focus-visible:mb-3 focus-visible:self-end focus-visible:px-2 focus-visible:py-1 focus-visible:outline-2 focus-visible:outline-ring">{closeLabel}</Base.Close>
         </Base.Popup>
       </Base.Positioner>
     </Base.Portal>

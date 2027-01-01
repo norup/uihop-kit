@@ -27,6 +27,21 @@ export type DialogContentProps = Omit<ComponentProps<typeof Base.Popup>, "title"
   className?: string
 }
 
+/** On phones the on-screen keyboard covers the page. The panel ends above it. */
+function aboveKeyboard(viewport: HTMLDivElement | null) {
+  const view = window.visualViewport
+  if (!viewport || !view) return
+  // `scale` keeps a page that was zoomed with two fingers from looking like a keyboard.
+  const fit = () => viewport.style.setProperty("--keyboard", `${Math.max(0, Math.round(viewport.offsetHeight - view.height * view.scale - view.offsetTop))}px`)
+  fit()
+  view.addEventListener("resize", fit)
+  view.addEventListener("scroll", fit)
+  return () => {
+    view.removeEventListener("resize", fit)
+    view.removeEventListener("scroll", fit)
+  }
+}
+
 /** The panel: centred on wide screens, a bottom sheet on phones. */
 export function DialogContent({
   title,
@@ -40,7 +55,7 @@ export function DialogContent({
   return (
     <Base.Portal>
       <Base.Backdrop className="fixed inset-0 z-50 bg-black/40 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none dark:bg-black/60" />
-      <Base.Viewport className="fixed inset-0 z-50 flex items-end justify-center pt-10 sm:items-center sm:p-6">
+      <Base.Viewport ref={aboveKeyboard} className="fixed inset-0 z-50 flex items-end justify-center pt-10 pb-(--keyboard) sm:items-center sm:p-6 sm:pb-[calc(1.5rem+var(--keyboard,0px))]">
         <Base.Popup
           className={cn(
             "relative flex max-h-full min-h-0 w-full flex-col rounded-t-2xl border border-b-0 border-border bg-background pb-[env(safe-area-inset-bottom)] text-foreground shadow-xl outline-none sm:rounded-2xl sm:border-b sm:pb-0",
@@ -64,7 +79,7 @@ export function DialogContent({
           {/* Last in the page order, so focus starts on the content and not on this button. */}
           <Base.Close
             aria-label={closeLabel}
-            className="absolute top-3.5 right-3.5 grid size-9 place-items-center rounded-lg text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring sm:top-4.5 sm:right-4.5"
+            className="absolute top-3.5 right-3.5 grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring sm:top-4.5 sm:right-4.5"
           >
             <X aria-hidden className="size-4" strokeWidth={1.75} />
           </Base.Close>

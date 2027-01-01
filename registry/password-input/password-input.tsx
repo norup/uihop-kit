@@ -24,7 +24,7 @@ export function PasswordInput({ strength, autoComplete, disabled, ...props }: Pa
         type={visible && !disabled ? "text" : "password"}
         end={<button type="button" disabled={disabled} aria-label={visible ? "Hide password" : "Show password"}
           onMouseDown={event => event.preventDefault()} onClick={() => setVisible(v => !v)}
-          className="-mr-2 grid size-9 place-items-center rounded-md outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
+          className="-me-2 grid size-9 place-items-center rounded-md outline-none focus-visible:outline-hidden hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
           <Icon aria-hidden />
         </button>} />
       {meter && <div id={id} role="status" className="mt-2 flex items-center gap-3 text-sm text-muted-foreground">

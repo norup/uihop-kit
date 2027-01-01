@@ -31,6 +31,9 @@ export type MoneyInputProps = Omit<ComponentProps<"input">, "value" | "defaultVa
   messages?: Partial<typeof english>
 }
 
+/** Arabic, Persian, Hindi and Bengali write their own digits and marks. Hidden direction signs go away. */
+const latin = (text: string) => text.replace(/\p{Cf}/gu, "").replace(/[٠-٩۰-۹०-९০-৯]/g, (digit) => String((digit.charCodeAt(0) & 15) - (digit < "\u0900" ? 0 : 6))).replace(/٫/g, ".").replace(/٬/g, ",")
+
 /**
  * Reads a typed or pasted amount. Returns no amounts when it cannot be read, and two when it is unclear:
  * "12.345" is twelve thousand on a German invoice and twelve and a bit in English.
@@ -38,10 +41,11 @@ export type MoneyInputProps = Omit<ComponentProps<"input">, "value" | "defaultVa
 export function parseMoney(text: string, locale = "en", currency = "EUR"): number[] {
   const style = { style: "currency", currency } as const
   const digits = new Intl.NumberFormat(locale, style).resolvedOptions().maximumFractionDigits ?? 2
-  let s = text.replace(/\p{Cf}/gu, "").trim()
+  // "310,-" and "310.–" are whole amounts in many countries, not negative ones.
+  let s = latin(text).trim().replace(/([.,])\s*[-−–—]{1,2}$/, "$1")
   const negative = /^\(.*\)$/.test(s) || /^\D*[-−–]/.test(s) || /[-−–]$/.test(s)
   for (const currencyDisplay of ["code", "symbol", "narrowSymbol"] as const) {
-    const mark = new Intl.NumberFormat(locale, { ...style, currencyDisplay }).formatToParts(1).find((p) => p.type === "currency")?.value
+    const mark = new Intl.NumberFormat(locale, { ...style, currencyDisplay }).formatToParts(1).find((p) => p.type === "currency")?.value.replace(/\p{Cf}/gu, "")
     if (mark) s = s.replace(mark, "").replace(mark.toLowerCase(), "")
   }
   s = s.replace(/^\(|\)$/g, "").replace(/^\s*[-−–+]|[-−–]\s*$/g, "").replace(/[\s'’]/g, "").replace(/[.,]$/, "")
@@ -57,7 +61,7 @@ export function parseMoney(text: string, locale = "en", currency = "EUR"): numbe
   const asDecimal = sign(`${whole || 0}.${s.slice(at + 1)}`)
   const asThousands = sign(s.replace(/[.,]/g, ""))
   if (s.split(mark).length > 2) return /^\d{1,3}([.,]\d{3})+$/.test(s) ? [asThousands] : []
-  const parts = new Intl.NumberFormat(locale).formatToParts(12345.6)
+  const parts = new Intl.NumberFormat(locale).formatToParts(12345.6).map((p) => ({ ...p, value: latin(p.value) }))
   // "1,2005" is a half-edited amount, not one and a bit.
   if (after > 3 && mark !== parts.find((p) => p.type === "decimal")?.value) return []
   if (/[.,]/.test(s.slice(0, at)) || after !== 3 || digits === 3 || !/^[1-9]\d{0,2}$/.test(whole)) return [asDecimal]
@@ -84,7 +88,7 @@ export function MoneyInput({ currency, locale = "en", value, defaultValue = null
   const [pasted, setPasted] = useState(false)
 
   // A new amount from the parent replaces the text. Our own amount coming back does not.
-  if (value !== undefined && value !== sent) {
+  if (value !== undefined && !Object.is(value, sent)) {
     setSent(value)
     setText(value == null ? "" : write(value, false, 0))
   }
@@ -131,7 +135,7 @@ export function MoneyInput({ currency, locale = "en", value, defaultValue = null
           !asking && "has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]:focus]:ring-destructive"
         )}
       >
-        <span aria-hidden className="grid h-full min-w-14 shrink-0 place-items-center border-r border-input bg-muted px-3 text-2xl font-medium">{symbol}</span>
+        <span aria-hidden className="grid h-full min-w-14 shrink-0 place-items-center border-e border-input bg-muted px-3 text-2xl font-medium">{symbol}</span>
         <Field.Control
           {...(props as Field.Control.Props)}
           ref={input}
@@ -159,7 +163,7 @@ export function MoneyInput({ currency, locale = "en", value, defaultValue = null
           onBlur={(event) => { setFocused(false); setPasted(false); onBlur?.(event as never) }}
           className="h-full w-full min-w-0 flex-1 bg-transparent px-3.5 text-2xl font-medium tracking-[-0.01em] tabular-nums outline-none"
         />
-        {symbol !== currency && <span className="shrink-0 pr-4 text-sm font-medium text-muted-foreground">{currency}</span>}
+        {symbol !== currency && <span className="shrink-0 pe-4 text-sm font-medium text-muted-foreground">{currency}</span>}
       </div>
       <p id={messageId} aria-live="polite" className={cn("text-sm leading-5", message && "mt-1.5", asking ? "font-medium text-foreground" : showProblem ? "text-destructive" : "text-muted-foreground")}>{message}</p>
       {asking && (

@@ -34,6 +34,7 @@ export function ActivityHeatmap({ label, days: given, firstDay = 1, format, loca
 
   const numbers = new Intl.NumberFormat(locale, format)
   const date = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" })
+  // Node and Safari do not always shorten a month alike (Sept, Sep), so the places that show a date allow a difference.
   const long = date({ weekday: "short", day: "numeric", month: "short", year: "numeric" })
   const month = date({ month: "short" })
   const weekday = date({ weekday: "short" })
@@ -65,7 +66,7 @@ export function ActivityHeatmap({ label, days: given, firstDay = 1, format, loca
       <figcaption className="text-sm leading-5 text-muted-foreground">{label}</figcaption>
       <p aria-hidden className="mt-1 flex flex-wrap items-baseline gap-x-2">
         <span className={cn("text-2xl leading-8 font-semibold tracking-[-0.03em]", chosen.value === null && "text-muted-foreground")}>{write(chosen.value)}</span>
-        <span className="text-sm">{long.format(chosen.time)}</span>
+        <span className="text-sm" suppressHydrationWarning>{long.format(chosen.time)}</span>
       </p>
 
       {/* Time runs from left to right in every language here, as in the line chart. */}
@@ -81,12 +82,12 @@ export function ActivityHeatmap({ label, days: given, firstDay = 1, format, loca
         >
           {Array.from({ length: 7 }, (_, i) => (
             <Place key={i} week={-1} weekday={i} className={cn("overflow-hidden text-center @lg:relative @lg:overflow-visible @lg:h-0 @lg:self-center @lg:pe-2 @lg:text-start", i % 2 && "@lg:invisible")}>
-              <span className="@lg:relative @lg:-top-2">{weekday.format((i + firstDay + 3) * 86_400_000)}</span>
+              <span className="@lg:relative @lg:-top-2" suppressHydrationWarning>{weekday.format((i + firstDay + 3) * 86_400_000)}</span>
             </Place>
           ))}
           {months.map((one) => (
             <Place key={one.date} week={one.week} weekday={-1} className="h-0 self-center pe-2 whitespace-nowrap @lg:h-5 @lg:w-0 @lg:self-auto @lg:ps-0.5">
-              <span className="relative -top-2 @lg:top-0">{month.format(one.time)}</span>
+              <span className="relative -top-2 @lg:top-0" suppressHydrationWarning>{month.format(one.time)}</span>
             </Place>
           ))}
           {days.map((one, i) => (
@@ -96,6 +97,7 @@ export function ActivityHeatmap({ label, days: given, firstDay = 1, format, loca
           ))}
         </div>
         <input
+          suppressHydrationWarning
           type="range"
           className="sr-only top-0 left-0"
           aria-label={label}
@@ -116,7 +118,7 @@ export function ActivityHeatmap({ label, days: given, firstDay = 1, format, loca
         <table>
           <caption>{label}</caption>
           <thead><tr><th scope="col">{t.date}</th><th scope="col">{label}</th></tr></thead>
-          <tbody>{days.map((one) => <tr key={one.date}><th scope="row">{long.format(one.time)}</th><td>{write(one.value)}</td></tr>)}</tbody>
+          <tbody>{days.map((one) => <tr key={one.date}><th scope="row" suppressHydrationWarning>{long.format(one.time)}</th><td>{write(one.value)}</td></tr>)}</tbody>
         </table>
       </div>
     </figure>
@@ -138,7 +140,7 @@ function Box({ value, most, className }: { value: number | null; most: number; c
   return (
     <span className={cn("[container-type:size] grid place-items-center rounded-[3px] shadow-[inset_0_0_0_1px_var(--border)]", className)}>
       {/* The area grows with the value. */}
-      {value > 0 && <span style={{ width: `max(3px, ${Math.sqrt(value / most) * 100}cqmin)` }} className="aspect-square rounded-[2px] bg-primary shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground))]" />}
+      {value > 0 && <span style={{ width: `max(3px, ${Math.sqrt(value / most) * 100}cqmin)` }} className="aspect-square rounded-[2px] bg-primary forced-colors:bg-[Highlight] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground))]" />}
     </span>
   )
 }

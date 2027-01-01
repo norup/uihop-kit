@@ -46,12 +46,14 @@ export type PhoneInputProps = {
   className?: string
 }
 
+/** Arabic, Persian, Hindi and Bengali keyboards have their own digits. */
+const latin = (text: string) => text.replace(/[٠-٩۰-۹०-९০-৯]/g, (digit) => String((digit.charCodeAt(0) & 15) - (digit < "\u0900" ? 0 : 6)))
 const digitsOf = (text: string) => text.replace(/\D/g, "")
 
 /** Reads a number in any style. A country code in the text wins over the chosen country. */
 export function readPhone(text: string, chosen: PhoneCountry, countries: readonly PhoneCountry[]) {
   // "+44 (0)20" means: dial the zero only without +44.
-  const s = text.normalize("NFKC").replace(/\p{Cf}/gu, "").trim().replace(/^tel:/i, "").replace(/(^(?:\+|00).*)\(0\)/, "$1")
+  const s = latin(text.normalize("NFKC")).replace(/\p{Cf}/gu, "").trim().replace(/^tel:/i, "").replace(/(^(?:\+|00).*)\(0\)/, "$1")
   if (!s) return { country: chosen, national: "", value: null, problem: "" as const }
   if (!/^\+?[\d\s().\-–/]+$/.test(s)) return { country: chosen, national: "", value: null, problem: "unreadable" as const }
   let national = digitsOf(s)

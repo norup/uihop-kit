@@ -171,7 +171,7 @@ export function DrawerContent({ title, description, size = "md", className, chil
           {/* Last in the page order, so focus starts on the content and not on this button. */}
           <Base.Close
             aria-label={t.close}
-            className={cn("absolute end-3.5 grid size-10 place-items-center rounded-lg text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring", sheet ? "top-3" : "top-5")}
+            className={cn("absolute end-3.5 grid size-10 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring", sheet ? "top-3" : "top-5")}
           >
             <X aria-hidden className="size-4" strokeWidth={1.75} />
           </Base.Close>

@@ -58,7 +58,7 @@ export function SearchInput({ value, onValueChange, searching = false, shortcut,
         onChange={(event) => onValueChange(event.currentTarget.value)}
         onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
           onKeyDown?.(event)
-          if (event.defaultPrevented || event.key !== "Escape" || !value || event.nativeEvent.isComposing) return
+          if (event.defaultPrevented || event.key !== "Escape" || !value || event.nativeEvent.isComposing || event.keyCode === 229) return
           // The first Escape empties the field. Only the next one closes a dialog around it.
           event.preventDefault()
           event.stopPropagation()
@@ -80,7 +80,7 @@ export function SearchInput({ value, onValueChange, searching = false, shortcut,
               aria-label={t.clear}
               onMouseDown={(event) => event.preventDefault()}
               onClick={clear}
-              className="-me-2 grid size-9 place-items-center rounded-md outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="-me-2 grid size-9 place-items-center rounded-md outline-none focus-visible:outline-hidden hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               <X aria-hidden />
             </button>

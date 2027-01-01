@@ -111,7 +111,8 @@ function Panel({ close, recent = [], whenEmpty, onLateError, messages, placehold
     here.current = true
     // On phones the on-screen keyboard covers the page. The panel ends above it.
     const view = window.visualViewport
-    const fit = () => popup.current?.style.setProperty("--keyboard", `${Math.max(0, window.innerHeight - (view?.height ?? window.innerHeight) - (view?.offsetTop ?? 0))}px`)
+    // `scale` keeps a page that was zoomed with two fingers from looking like a keyboard.
+    const fit = () => popup.current?.style.setProperty("--keyboard", `${view ? Math.max(0, window.innerHeight - view.height * view.scale - view.offsetTop) : 0}px`)
     fit()
     view?.addEventListener("resize", fit)
     view?.addEventListener("scroll", fit)
@@ -206,7 +207,7 @@ function Panel({ close, recent = [], whenEmpty, onLateError, messages, placehold
                 onClick={() => back(index)}
                 className={cn(
                   // A chosen command is a key that stays down until you let go of it. Together the keys read as a sentence.
-                  "mb-0.5 max-w-[45%] translate-y-[3px] truncate rounded-lg border border-[color-mix(in_oklab,var(--primary)_72%,black)] bg-primary px-3 py-1.5 text-sm leading-5 font-medium text-primary-foreground outline-none sm:max-w-[35%]",
+                  "mb-0.5 max-w-[45%] translate-y-[3px] truncate rounded-lg border border-[color-mix(in_oklab,var(--primary)_72%,black)] bg-primary px-3 py-1.5 text-sm leading-5 font-medium text-primary-foreground sm:max-w-[35%]",
                   "shadow-[0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)] transition-[translate,box-shadow] duration-150 ease-out motion-reduce:transition-none",
                   "hover:translate-y-0 hover:shadow-[0_4px_0_color-mix(in_oklab,var(--primary)_72%,black)] starting:translate-y-0 starting:shadow-[0_4px_0_color-mix(in_oklab,var(--primary)_72%,black)]",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
@@ -225,7 +226,7 @@ function Panel({ close, recent = [], whenEmpty, onLateError, messages, placehold
               spellCheck={false}
               className="h-11 min-w-24 flex-1 bg-transparent px-0.5 text-base text-foreground outline-none placeholder:text-muted-foreground"
             />
-            <Dialog.Close className="-mr-2 h-11 shrink-0 rounded-lg px-2 text-sm font-medium text-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring sm:sr-only sm:focus-visible:not-sr-only sm:focus-visible:h-9 sm:focus-visible:px-2">
+            <Dialog.Close className="-mr-2 h-11 shrink-0 rounded-lg px-2 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring sm:sr-only sm:focus-visible:not-sr-only sm:focus-visible:h-9 sm:focus-visible:px-2">
               {t.close}
             </Dialog.Close>
           </div>
@@ -278,7 +279,9 @@ function Row({ item, run, t, onChoose }: { item: Command; run?: { error?: string
       onClick={onChoose}
       className={cn(
         "group/row flex min-h-10 cursor-default scroll-my-2 items-start gap-2.5 rounded-lg px-2.5 py-2.5 text-sm leading-5 outline-none select-none",
-        "data-disabled:text-muted-foreground data-highlighted:bg-accent data-highlighted:not-data-disabled:text-accent-foreground pointer-coarse:min-h-12 pointer-coarse:py-3.5"
+        "data-disabled:text-muted-foreground data-highlighted:bg-accent data-highlighted:not-data-disabled:text-accent-foreground pointer-coarse:min-h-12 pointer-coarse:py-3.5",
+        // Contrast themes of Windows remove background colours.
+        "-outline-offset-2 forced-colors:data-highlighted:[outline:2px_solid_Highlight]"
       )}
     >
       {item.icon && <span aria-hidden className="flex h-5 shrink-0 items-center text-muted-foreground [&_svg]:size-4 [&_svg]:stroke-[1.75]">{item.icon}</span>}
@@ -371,7 +374,7 @@ export function CommandMenuTrigger({ hotkey = "k", className, children = english
       aria-keyshortcuts={hotkey ? `${apple ? "Meta" : "Control"}+${hotkey.toUpperCase()}` : undefined}
       {...props}
       className={cn(
-        "flex h-10 w-full min-w-0 items-center gap-2.5 rounded-lg border border-input bg-background px-3 text-left text-sm text-muted-foreground outline-none hover:border-foreground/60 focus-visible:ring-2 focus-visible:ring-ring rtl:text-right pointer-coarse:h-11",
+        "flex h-10 w-full min-w-0 items-center gap-2.5 rounded-lg border border-input bg-background px-3 text-left text-sm text-muted-foreground hover:border-foreground/60 focus-visible:outline-2 focus-visible:outline-ring rtl:text-right pointer-coarse:h-11",
         className
       )}
     >

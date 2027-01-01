@@ -13,6 +13,9 @@ export type CodeInputProps = Omit<ComponentProps<"input">, "value" | "defaultVal
   onComplete?: (code: string) => void
 }
 
+/** Arabic, Persian, Hindi, Bengali and full-width keyboards have their own digits. */
+const latin = (text: string) => text.normalize("NFKC").replace(/[٠-٩۰-۹०-९০-৯]/g, (digit) => String((digit.charCodeAt(0) & 15) - (digit < "\u0900" ? 0 : 6)))
+
 /** A one-time code. One real input lies over the keys, so paste, autofill and screen readers just work. */
 export function CodeInput({ length = 6, value, onValueChange, onComplete, className, disabled, onFocus, onBlur, onSelect, ...props }: CodeInputProps) {
   const input = useRef<HTMLInputElement>(null)
@@ -21,7 +24,7 @@ export function CodeInput({ length = 6, value, onValueChange, onComplete, classN
   const code = value ?? own
 
   function change(text: string) {
-    const next = text.replace(/\D/g, "").slice(0, length)
+    const next = latin(text).replace(/\D/g, "").slice(0, length)
     if (next === code) return
     setOwn(next)
     onValueChange?.(next)

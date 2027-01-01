@@ -21,7 +21,7 @@ export type ProgressProps = {
   className?: string
 }
 
-const motion = "@keyframes progress-walk { from { inset-inline-start: 0 } to { inset-inline-start: 72% } }"
+const motion = "@keyframes progress-walk { to { translate: var(--walk) } }"
 
 /** How far one task is, in words and as a bar. */
 export function Progress({ label, value, max = 100, detail, error, locale = "en", className }: ProgressProps) {
@@ -40,7 +40,8 @@ export function Progress({ label, value, max = 100, detail, error, locale = "en"
         {known ? (
           share > 0 && (
             <span
-              style={{ width: `${share * 100}%` }}
+              // Two pixels for the border of the track, so that 100% reaches its end.
+              style={{ width: `calc(${share * 100}% + 2px)` }}
               className={cn(
                 "absolute -inset-y-px -start-px min-w-1 rounded-[4px] transition-[width] duration-200 motion-reduce:transition-none",
                 error ? "bg-muted-foreground" : "bg-primary shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground))]"
@@ -52,7 +53,7 @@ export function Progress({ label, value, max = 100, detail, error, locale = "en"
             <>
               <style href="uihop-progress" precedence="default">{motion}</style>
               {/* A key that walks from end to end. It never looks like an amount. */}
-              <span className="absolute -top-1 h-4 w-[28%] animate-[progress-walk_1.1s_ease-in-out_infinite_alternate] rounded-[4px] bg-primary shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground)),0_3px_0_color-mix(in_oklab,var(--primary)_60%,var(--foreground))] motion-reduce:start-[36%] motion-reduce:animate-none" />
+              <span className="absolute start-0 -top-1 h-4 w-[28%] [--walk:257.14%] rtl:[--walk:-257.14%] animate-[progress-walk_1.1s_ease-in-out_infinite_alternate] rounded-[4px] bg-primary shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground)),0_3px_0_color-mix(in_oklab,var(--primary)_60%,var(--foreground))] motion-reduce:start-[36%] motion-reduce:animate-none" />
             </>
           )
         )}

@@ -19,7 +19,7 @@ export type AccordionItemProps = Omit<ComponentProps<"details">, "title" | "open
 export function AccordionItem({ title, detail, defaultOpen, className, children, ...props }: AccordionItemProps) {
   return (
     <details open={defaultOpen} className={cn("group/item", className)} {...props}>
-      <summary className="flex min-h-14 list-none items-center gap-3 rounded-lg py-3 text-[15px] leading-6 outline-none select-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring sm:-mx-3 sm:px-3 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-14 list-none items-center gap-3 rounded-lg py-3 text-[15px] leading-6 outline-none focus-visible:outline-hidden select-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring sm:-mx-3 sm:px-3 [&::-webkit-details-marker]:hidden">
         <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 [overflow-wrap:anywhere]">
           <span className="font-medium">{title}</span>
           {detail != null && <span className="text-sm text-muted-foreground tabular-nums">{detail}</span>}

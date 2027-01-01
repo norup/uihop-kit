@@ -46,8 +46,8 @@ export function Checkbox({ label, description, indeterminate = false, onCheckedC
           "aria-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-50"
         )}
       />
-      <Check aria-hidden className="pointer-events-none z-10 col-start-1 row-start-1 size-3.5 stroke-3 text-primary-foreground opacity-0 peer-checked:not-peer-indeterminate:opacity-100" />
-      <Minus aria-hidden className="pointer-events-none z-10 col-start-1 row-start-1 size-3.5 stroke-3 text-primary-foreground opacity-0 peer-indeterminate:opacity-100" />
+      <Check aria-hidden className="pointer-events-none z-10 col-start-1 row-start-1 size-3.5 stroke-3 text-primary-foreground forced-colors:text-[CanvasText] opacity-0 peer-checked:not-peer-indeterminate:opacity-100" />
+      <Minus aria-hidden className="pointer-events-none z-10 col-start-1 row-start-1 size-3.5 stroke-3 text-primary-foreground forced-colors:text-[CanvasText] opacity-0 peer-indeterminate:opacity-100" />
     </span>
   )
   if (label == null) return box

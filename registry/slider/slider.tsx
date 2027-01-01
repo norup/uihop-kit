@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useState, type ReactNode } from "react"
+import { useEffect, useId, useRef, useState, type ReactNode } from "react"
 import { Slider as Base } from "@base-ui/react/slider"
 
 import { Input } from "@/components/ui/input"
@@ -54,6 +54,10 @@ export function Slider({ label, value, defaultValue, onValueChange, min = 0, max
   const typed = text === null ? now : read(text)
   const problem = typeof typed === "string" && !focused ? typed : ""
   const note = problem || hint
+  // A form with a number that is not allowed must not be sent.
+  const field = useRef<HTMLInputElement>(null)
+  const refusal = typeof typed === "string" ? typed : ""
+  useEffect(() => field.current?.setCustomValidity(refusal), [refusal])
 
   return (
     <div className={cn("min-w-0 text-foreground", disabled && "opacity-60", className)}>
@@ -78,6 +82,7 @@ export function Slider({ label, value, defaultValue, onValueChange, min = 0, max
           </Base.Control>
         </Base.Root>
         <Input
+          ref={field}
           id={id}
           inputMode={min < 0 ? "text" : Number.isInteger(step) ? "numeric" : "decimal"}
           autoComplete="off"

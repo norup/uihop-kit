@@ -56,7 +56,7 @@ export function Select({ options, name, value, defaultValue, onValueChange, plac
       <BaseSelect.Trigger
         {...props}
         className={cn(
-          "flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 text-left text-base text-foreground transition-colors duration-100 outline-none select-none sm:text-sm pointer-coarse:h-11",
+          "flex h-10 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 text-start text-base text-foreground transition-colors duration-100 outline-none select-none sm:pointer-fine:text-sm pointer-coarse:h-11",
           "hover:border-foreground/60 focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring data-popup-open:border-ring data-popup-open:ring-1 data-popup-open:ring-ring",
           "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive",
           "data-disabled:pointer-events-none data-disabled:bg-muted data-disabled:opacity-60",
@@ -78,7 +78,7 @@ export function Select({ options, name, value, defaultValue, onValueChange, plac
                   value={option.value}
                   label={option.label}
                   disabled={option.disabled}
-                  className="flex min-h-9 cursor-default scroll-my-1.5 items-center gap-3 rounded-lg px-2.5 py-2 text-sm outline-none select-none data-disabled:text-muted-foreground data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11"
+                  className="flex min-h-9 cursor-default scroll-my-1.5 items-center gap-3 rounded-lg px-2.5 py-2 text-sm outline-none select-none data-disabled:text-muted-foreground data-highlighted:bg-accent data-highlighted:text-accent-foreground forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] forced-colors:data-highlighted:forced-color-adjust-none forced-colors:data-highlighted:[&_span]:text-[HighlightText] pointer-coarse:min-h-11"
                 >
                   <span className="min-w-0 flex-1">
                     <BaseSelect.ItemText className="block">{option.label}</BaseSelect.ItemText>

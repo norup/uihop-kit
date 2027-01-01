@@ -244,7 +244,7 @@ function Row({ item, t, size, onRemove, onRetry }: { item: UploadFile; t: typeof
     status === "waiting" ? t.waiting :
     progress === undefined ? t.uploading : progress === 1 ? t.finishing : t.progress(percent, size)
   return (
-    <li id={item.id} tabIndex={-1} className="flex min-h-14 items-center gap-3 py-2 outline-none focus-visible:outline-2 focus-visible:outline-ring">
+    <li id={item.id} tabIndex={-1} className="flex min-h-14 items-center gap-3 py-2 focus-visible:outline-2 focus-visible:outline-ring">
       {/* The key fills with the file, and goes down when the file is safe. */}
       <span
         {...(status === "uploading" && { role: "progressbar", "aria-label": file.name, "aria-valuenow": progress === undefined ? undefined : percent })}
@@ -258,7 +258,7 @@ function Row({ item, t, size, onRemove, onRetry }: { item: UploadFile; t: typeof
         )}
       >
         {status === "uploading" && <span className="absolute inset-0 origin-bottom bg-primary transition-transform duration-200 motion-reduce:transition-none" style={{ transform: `scaleY(${progress ?? 0})` }} />}
-        {status === "done" && <Check className="size-4 stroke-[2.5]" />}
+        {status === "done" && <Check className="size-4 stroke-[2.5] forced-colors:text-[CanvasText]" />}
         {status === "failed" && "!"}
       </span>
       {/* On a narrow screen the second try goes below, so the name keeps its room. */}

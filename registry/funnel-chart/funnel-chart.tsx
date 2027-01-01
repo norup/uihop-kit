@@ -56,12 +56,12 @@ export function FunnelChart({ label, steps, messages, locale = "en", className }
                 <th role="rowheader" scope="row" className={cn("py-2 text-start font-normal [overflow-wrap:anywhere] @max-lg:pb-0.5 @max-[15rem]:col-span-full", i === worst && "font-medium")}>{name}</th>
                 <td role="cell" className="contents">
                   <span aria-hidden className="flex h-7 @max-lg:order-last @max-lg:col-span-full">
-                    {value > 0 && <span style={{ width: width(value) }} className="min-w-0.5 shrink-0 bg-foreground/35" />}
+                    {value > 0 && <span style={{ width: width(value) }} className="min-w-0.5 shrink-0 bg-foreground/35 forced-colors:bg-[CanvasText]" />}
                     {/* The people who left since the step before: the rest of the bar above. */}
                     {losses[i]! > 0 && (
                       <span
                         style={{ width: width(losses[i]!) }}
-                        className={cn("min-w-0.5 rounded-e-[4px] border", i === worst ? "border-[color-mix(in_oklab,var(--primary)_60%,var(--foreground))] bg-primary" : "border-dashed border-input")}
+                        className={cn("min-w-0.5 rounded-e-[4px] border", i === worst ? "border-[color-mix(in_oklab,var(--primary)_60%,var(--foreground))] bg-primary forced-colors:bg-[Highlight]" : "border-dashed border-input")}
                       />
                     )}
                   </span>

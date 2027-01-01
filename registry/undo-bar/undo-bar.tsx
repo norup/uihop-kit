@@ -91,7 +91,9 @@ export function UndoBar<T extends UndoEntry>({ entries, onUndo, onKeep, seconds 
   useEffect(() => {
     if (!shortcut) return
     const press = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() !== "z" || !(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey || event.defaultPrevented) return
+      // `code` finds the same key when the keyboard is set to another alphabet.
+      const z = event.key.toLowerCase() === "z" || (event.key > "\u024f" && event.code === "KeyZ")
+      if (!z || !(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey || event.defaultPrevented) return
       if ((event.target as Element).closest?.("input, textarea, select, [contenteditable]")) return
       if (latest.current.entries.length === 0) return
       event.preventDefault()
@@ -186,7 +188,7 @@ export function UndoBar<T extends UndoEntry>({ entries, onUndo, onKeep, seconds 
               aria-label={t.close}
               aria-disabled={!!pending}
               onClick={() => { if (busy.current) return; setUndone(null); setError(null); if (entries.length) onKeep(entries) }}
-              className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-10"
+              className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:size-10"
             >
               <X aria-hidden className="size-4 stroke-[1.75]" />
             </button>

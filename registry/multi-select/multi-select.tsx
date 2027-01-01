@@ -80,7 +80,7 @@ export function MultiSelect({ label, options, value, onValueChange, name, placeh
             placeholder={value.length ? undefined : placeholder}
             aria-invalid={error ? true : undefined}
             aria-describedby={hint || error ? `${id}-note` : undefined}
-            className="h-7 min-w-10 flex-1 bg-transparent px-1.5 text-base outline-none placeholder:text-muted-foreground sm:text-sm pointer-coarse:h-9"
+            className="h-7 min-w-10 flex-1 bg-transparent px-1.5 text-base outline-none placeholder:text-muted-foreground sm:pointer-fine:text-sm pointer-coarse:h-9"
           />
         </Base.Chips>
         <Base.Portal>
@@ -93,10 +93,10 @@ export function MultiSelect({ label, options, value, onValueChange, name, placeh
                     key={choice.value}
                     value={choice}
                     disabled={choice.disabled}
-                    className="group/item flex min-h-11 cursor-default items-center gap-3 rounded-lg px-2.5 py-1.5 text-sm outline-none select-none data-disabled:opacity-50 data-highlighted:bg-accent"
+                    className="group/item flex min-h-11 cursor-default items-center gap-3 rounded-lg px-2.5 py-1.5 text-sm outline-none select-none data-disabled:opacity-50 data-highlighted:bg-accent forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] forced-colors:data-highlighted:forced-color-adjust-none forced-colors:data-highlighted:[&_span]:text-[HighlightText]"
                   >
-                    <span aria-hidden className="grid size-[18px] shrink-0 place-items-center rounded-[5px] border border-input bg-background group-data-selected/item:border-[color-mix(in_oklab,var(--primary)_72%,black)] group-data-selected/item:bg-primary group-data-selected/item:text-primary-foreground">
-                      <Base.ItemIndicator><Check className="size-3.5 stroke-[2.5]" /></Base.ItemIndicator>
+                    <span aria-hidden className="grid size-[18px] shrink-0 place-items-center rounded-[5px] border border-input bg-background group-data-selected/item:border-[color-mix(in_oklab,var(--primary)_72%,black)] group-data-selected/item:bg-primary group-data-selected/item:text-primary-foreground forced-colors:bg-[Canvas]!">
+                      <Base.ItemIndicator><Check className="size-3.5 stroke-[2.5] forced-colors:text-[CanvasText]" /></Base.ItemIndicator>
                     </span>
                     <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                       {choice.label}

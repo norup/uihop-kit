@@ -76,7 +76,7 @@ export function TagInput({
         {tags.map((tag, i) => (
           <span key={tag} className={cn("inline-flex max-w-full items-stretch rounded-md bg-muted shadow-[0_2px_0_var(--border)]", problems[i] && "bg-destructive/10 text-destructive")}>
             <button type="button" disabled={disabled} aria-label={`Edit ${tag}${problems[i] ? ". " + problems[i] : ""}`} onClick={() => take(i, true)}
-              className="flex min-h-8 min-w-0 items-center gap-1.5 rounded-md pl-2.5 text-left text-sm font-medium [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-ring">
+              className="flex min-h-8 min-w-0 items-center gap-1.5 rounded-md ps-2.5 text-start text-sm font-medium [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-ring">
               {problems[i] && <CircleAlert aria-hidden className="size-4 shrink-0" />}<bdi>{tag}</bdi>
             </button>
             <button type="button" aria-label={`Remove ${tag}`} disabled={disabled} onClick={() => take(i, false)}
@@ -87,8 +87,13 @@ export function TagInput({
         ))}
         <input id={id} ref={input} value={text} placeholder={tags.length ? undefined : placeholder} disabled={disabled}
           autoComplete="off" spellCheck={false} autoCapitalize="none" aria-invalid={!!issue} aria-describedby={id + "-note"}
-          className="h-9 min-w-[6rem] flex-1 bg-transparent px-1 text-base outline-none placeholder:text-muted-foreground sm:text-sm"
-          onChange={e => change({ tags, text: e.target.value })}
+          className="h-9 min-w-[6rem] flex-1 bg-transparent px-1 text-base outline-none placeholder:text-muted-foreground sm:pointer-fine:text-sm"
+          onChange={e => {
+            const next = e.target.value
+            // Phone keyboards do not name the key, so a typed comma is seen only here.
+            if (/[,;]$/.test((e.nativeEvent as InputEvent).data ?? "")) commit(split(next))
+            else change({ tags, text: next })
+          }}
           onPaste={e => {
             const field = e.currentTarget
             const paste = e.clipboardData.getData("text")
@@ -99,7 +104,8 @@ export function TagInput({
             }
           }}
           onKeyDown={e => {
-            if (e.nativeEvent.isComposing) return
+            // Safari ends the composition first, and then sends the same Enter with code 229.
+            if (e.nativeEvent.isComposing || e.keyCode === 229) return
             if (["Enter", ",", ";"].includes(e.key)) {
               e.preventDefault()
               if (text.trim()) commit(split(text))

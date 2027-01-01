@@ -31,7 +31,7 @@ export function CodeBlock({ code, title, marked = [], messages, className }: Cod
       </figcaption>
       {marked.length > 0 && <p className="sr-only">{t.marked(marked.join(", "))}</p>}
       {/* Focusable, so that the arrow keys can move long lines. Code reads left to right in every language. */}
-      <pre tabIndex={0} role="region" aria-label={title} dir="ltr" className="overflow-x-auto py-3 text-left font-mono text-[0.8125rem] leading-6 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+      <pre tabIndex={0} role="region" aria-label={title} dir="ltr" className="overflow-x-auto py-3 text-left font-mono text-[0.8125rem] leading-6 outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
         <code className="block w-fit min-w-full">
           {lines.map((line, index) => {
             const Line = marked.includes(index + 1) ? "mark" : "span"

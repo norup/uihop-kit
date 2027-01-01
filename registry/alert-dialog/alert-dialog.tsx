@@ -72,6 +72,21 @@ export function AlertDialog({ trigger, open, onOpenChange, ...props }: AlertDial
   )
 }
 
+/** On phones the on-screen keyboard covers the page. The panel ends above it. */
+function aboveKeyboard(viewport: HTMLDivElement | null) {
+  const view = window.visualViewport
+  if (!viewport || !view) return
+  // `scale` keeps a page that was zoomed with two fingers from looking like a keyboard.
+  const fit = () => viewport.style.setProperty("--keyboard", `${Math.max(0, Math.round(viewport.offsetHeight - view.height * view.scale - view.offsetTop))}px`)
+  fit()
+  view.addEventListener("resize", fit)
+  view.addEventListener("scroll", fit)
+  return () => {
+    view.removeEventListener("resize", fit)
+    view.removeEventListener("scroll", fit)
+  }
+}
+
 type PanelProps = Omit<AlertDialogProps, "trigger" | "open" | "onOpenChange"> & { running: boolean; setRunning: (running: boolean) => void; close: () => void }
 
 function Panel({ title, description, loses = [], keeps = [], confirmText, action, onConfirm, finalFocus, messages, className, running, setRunning, close }: PanelProps) {
@@ -130,7 +145,7 @@ function Panel({ title, description, loses = [], keeps = [], confirmText, action
   }
 
   return (
-    <Base.Viewport className="fixed inset-0 z-50 flex items-end justify-center pt-10 sm:items-center sm:p-6">
+    <Base.Viewport ref={aboveKeyboard} className="fixed inset-0 z-50 flex items-end justify-center pt-10 pb-(--keyboard) sm:items-center sm:p-6 sm:pb-[calc(1.5rem+var(--keyboard,0px))]">
       <Base.Popup
         // Enter on a dialog that just appeared must not delete anything.
         initialFocus={(how) => (confirmText !== undefined && how !== "touch" ? input.current : cancel.current)}

@@ -30,7 +30,7 @@ export function Switch({ label, description, onCheckedChange, onChange, id, clas
       className={cn(
         "relative inline-block h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full border border-input bg-muted transition-colors duration-150 after:absolute after:-inset-2.5",
         "before:absolute before:top-[3px] before:left-[3px] before:size-4 before:rounded-full before:bg-muted-foreground before:transition before:duration-150 motion-reduce:before:transition-none",
-        "checked:border-[color-mix(in_oklab,var(--primary)_72%,black)] checked:bg-primary checked:before:translate-x-4 checked:before:bg-primary-foreground",
+        "checked:border-[color-mix(in_oklab,var(--primary)_72%,black)] checked:bg-primary checked:before:translate-x-4 checked:before:bg-primary-foreground forced-colors:before:bg-[CanvasText]!",
         "hover:border-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50",
         label == null && className
       )}

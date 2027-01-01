@@ -42,7 +42,7 @@ export function LanguagePicker({ languages, value, onValueChange, label = "Langu
           <Select.Popup className="max-h-[min(24rem,var(--available-height))] max-w-(--available-width) min-w-[max(13rem,var(--anchor-width))] overflow-y-auto overscroll-contain rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-lg outline-none">
             <Select.List>
               {languages.map(({ code, name, here }) => (
-                <Select.Item key={code} value={code} label={name} className="flex min-h-10 cursor-default items-center gap-3 rounded-lg px-2.5 py-1.5 text-sm leading-5 outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11">
+                <Select.Item key={code} value={code} label={name} className="flex min-h-10 cursor-default items-center gap-3 rounded-lg px-2.5 py-1.5 text-sm leading-5 outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] forced-colors:data-highlighted:forced-color-adjust-none forced-colors:data-highlighted:[&_span]:text-[HighlightText] pointer-coarse:min-h-11">
                   <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                     <Select.ItemText className="block font-medium"><bdi lang={code}>{name}</bdi></Select.ItemText>
                     {here && here !== name && <span className="block text-[0.8125rem] text-muted-foreground">{here}</span>}

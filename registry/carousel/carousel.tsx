@@ -85,7 +85,7 @@ export function Carousel({ label, children, slideClassName = "basis-[86%]", mess
           rest.current = setTimeout(() => { goal.current = null }, 150)
         }}
         // The space around the slides keeps their focus outline from being cut off.
-        className="-m-1.5 flex snap-x snap-mandatory scroll-px-1.5 gap-3 overflow-x-auto overscroll-x-contain rounded-xl p-1.5 [scrollbar-width:none] outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-scrollbar]:hidden"
+        className="-m-1.5 flex snap-x snap-mandatory scroll-px-1.5 gap-3 overflow-x-auto overscroll-x-contain rounded-xl p-1.5 [scrollbar-width:none] outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-scrollbar]:hidden"
       >
         {slides.map((slide, i) => (
           <li key={i} className={cn("min-w-0 shrink-0 grow-0 snap-start", slides.length === 1 ? "basis-full" : slideClassName)}>{slide}</li>

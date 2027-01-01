@@ -86,7 +86,7 @@ export function CopyButton({ value, label = "Copy", iconOnly, messages, variant,
             onFocus={(event) => event.currentTarget.select()}
             // Copying by hand counts too.
             onCopy={() => setTimeout(done)}
-            className="block w-full resize-none rounded-lg border border-input bg-background px-3 py-2 font-mono text-base leading-6 text-foreground outline-none selection:bg-primary selection:text-primary-foreground focus:border-ring focus:ring-1 focus:ring-ring sm:text-[0.8125rem] sm:leading-5"
+            className="block w-full resize-none rounded-lg border border-input bg-background px-3 py-2 font-mono text-base leading-6 text-foreground outline-none selection:bg-primary selection:text-primary-foreground focus:border-ring focus:ring-1 focus:ring-ring sm:pointer-fine:text-[0.8125rem] sm:leading-5"
           />
         </PopoverContent>
       </Popover>

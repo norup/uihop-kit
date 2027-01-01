@@ -59,7 +59,7 @@ export function ThemeSwitch({ value, onValueChange, messages, className }: Theme
       {(["light", "dark", "system"] as const).map((theme) => {
         const Icon = icons[theme]
         return (
-          <label key={theme} className="relative flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-sm font-medium text-foreground transition-colors duration-100 hover:bg-foreground/5 has-checked:bg-primary has-checked:text-primary-foreground has-checked:shadow-[0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring motion-reduce:transition-none pointer-coarse:h-11">
+          <label key={theme} className="relative flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-sm font-medium text-foreground transition-colors duration-100 hover:bg-foreground/5 has-checked:bg-primary has-checked:text-primary-foreground forced-colors:has-checked:bg-[Highlight] forced-colors:has-checked:text-[HighlightText] forced-colors:has-checked:forced-color-adjust-none has-checked:shadow-[0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring motion-reduce:transition-none pointer-coarse:h-11">
             <input
               type="radio"
               name={name}

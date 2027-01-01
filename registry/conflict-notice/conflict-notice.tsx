@@ -116,7 +116,7 @@ export function ConflictNotice({ person, when, fields, onSave, messages, classNa
   }
 
   return (
-    <section ref={root} aria-labelledby={`${id}-title`} className={cn("@container w-full min-w-0 rounded-xl bg-muted p-4 text-foreground @sm:p-5", className)}>
+    <section ref={root} aria-labelledby={`${id}-title`} className={cn("@container w-full min-w-0 rounded-xl bg-muted p-4 text-foreground sm:p-5", className)}>
       <h2 id={`${id}-title`} className="text-xl leading-7 font-semibold tracking-[-0.025em] text-balance [overflow-wrap:anywhere]">{t.title(person)}</h2>
       <p className="mt-0.5 text-[0.9375rem] leading-6 text-muted-foreground">{when && <>{when}. </>}{t.description}</p>
       {fields.length > 1 && (

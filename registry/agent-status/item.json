@@ -62,7 +62,7 @@
   "meta": {
     "version": "0.1.0",
     "kind": "component",
-    "group": "AI",
+    "group": "AI workspace",
     "keywords": [
       "agent",
       "status",

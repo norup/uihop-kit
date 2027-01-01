@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from "react"
+import { useEffect, useId, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from "react"
 import { Dialog } from "@base-ui/react/dialog"
 import { Check, ChevronDown, ChevronsUpDown, PanelLeft, X } from "lucide-react"
 
@@ -82,7 +82,7 @@ function findCurrent(sections: readonly SidebarSection[], path: string) {
 }
 
 const row =
-  "relative flex min-h-9 w-full min-w-0 items-center gap-x-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm leading-5 text-foreground outline-none select-none hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rtl:text-right pointer-coarse:min-h-11 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]"
+  "relative flex min-h-9 w-full min-w-0 items-center gap-x-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm leading-5 text-foreground select-none hover:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rtl:text-right pointer-coarse:min-h-11 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]"
 // The page you are on is a key that stays down.
 const down =
   "bg-primary font-medium text-primary-foreground shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_72%,black),0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)] hover:bg-primary"
@@ -237,7 +237,7 @@ function Workspace({ workspaces, workspace, workspaceMenu, collapsed, going, fai
 }
 
 const iconButton =
-  "relative grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground outline-none hover:bg-foreground/6 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:size-11 [&_svg]:size-4 [&_svg]:stroke-[1.75]"
+  "relative grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-foreground/6 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:size-11 [&_svg]:size-4 [&_svg]:stroke-[1.75]"
 
 /** A column from 768px up. Below that, a bar with the name of the page and a menu button. Put it before your main element. */
 export function Sidebar({
@@ -267,6 +267,15 @@ export function Sidebar({
   const current = findCurrent(sections, path)
   const parent = sections.flatMap((section) => section.items).find((item) => isBranch(item) && item.items.includes(current as SidebarLink))
   const waiting = sections.some((section) => section.items.some((item) => (isBranch(item) ? item.items : [item]).some((one) => one.waiting && one.count)))
+
+  // A turned tablet or a wider window hides the phone menu. Left open, it would still lock the page.
+  useEffect(() => {
+    if (!open) return
+    const wide = window.matchMedia("(min-width: 48rem)")
+    const close = () => { if (wide.matches) setOpen(false) }
+    wide.addEventListener("change", close)
+    return () => wide.removeEventListener("change", close)
+  }, [open])
 
   async function change(to: SidebarWorkspace) {
     if (busy.current || to.id === workspace) return

@@ -95,7 +95,8 @@ export function InlineEdit({ label, value, onSave, validate, placeholder = "Add 
     if (!saving) setDraft(null)
   }
   function keys(event: KeyboardEvent) {
-    if (event.nativeEvent.isComposing) return
+    // Safari ends the composition first, and then sends the same Enter with code 229.
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return
     if (event.key === "Escape") {
       // Leaves this field only, not the dialog around it.
       event.preventDefault()
@@ -134,13 +135,13 @@ export function InlineEdit({ label, value, onSave, validate, placeholder = "Add 
           onClick={open}
           onBlur={() => setJustSaved(false)}
           className={cn(
-            "flex w-full min-w-0 gap-2 rounded-lg border border-transparent px-3 text-left text-base leading-normal outline-none hover:border-input focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring sm:text-sm sm:leading-normal",
+            "flex w-full min-w-0 gap-2 rounded-lg border border-transparent px-3 text-start text-base leading-normal outline-none hover:border-input focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring sm:pointer-fine:text-sm sm:leading-normal",
             multiline ? "min-h-10 items-start py-2.5" : "h-10 items-center pointer-coarse:h-11"
           )}
         >
           <span id={`${id}-value`} className={cn("min-w-0 flex-1", multiline ? "whitespace-pre-wrap [overflow-wrap:anywhere]" : "truncate", !current && "text-muted-foreground")}>{current || placeholder}</span>
           <span id={`${id}-edit`} className="sr-only">{t.edit}</span>
-          {justSaved ? <Check aria-hidden className="size-4 shrink-0 stroke-2" /> : <Pencil aria-hidden className="size-4 shrink-0 stroke-[1.75] text-muted-foreground" />}
+          {justSaved ? <Check aria-hidden className="h-[1lh] w-4 shrink-0 stroke-2" /> : <Pencil aria-hidden className="h-[1lh] w-4 shrink-0 stroke-[1.75] text-muted-foreground" />}
         </button>
       ) : multiline ? (
         <>

@@ -13,6 +13,8 @@ export type DonutChartProps = {
   /** Such as { style: "currency", currency: "EUR" }. */
   format?: Intl.NumberFormatOptions
   locale?: string
+  /** The ring turns into place once. */
+  animate?: boolean
   messages?: Partial<typeof english>
   className?: string
 }
@@ -21,7 +23,7 @@ const mix = (share: number) => `color-mix(in oklab, var(--foreground) ${share}%,
 const greys = [82, 68, 57, 48].map(mix)
 
 /** Parts of a whole. The ring shows the split, and the table beside it has every number. */
-export function DonutChart({ label, parts, main, format, locale = "en", messages, className }: DonutChartProps) {
+export function DonutChart({ label, parts, main, format, locale = "en", animate, messages, className }: DonutChartProps) {
   const t = { ...english, ...messages }
   const numbers = new Intl.NumberFormat(locale, { ...(format?.style === "currency" && { trailingZeroDisplay: "stripIfInteger" }), ...format })
   // Never "100%" for a part that is not everything, and never "0%" for one that is something.
@@ -45,7 +47,7 @@ export function DonutChart({ label, parts, main, format, locale = "en", messages
     <div className={cn("@container w-full min-w-0 text-sm leading-5 text-foreground", className)}>
       <div className="grid grid-cols-1 items-center gap-x-10 gap-y-6 @lg:grid-cols-[auto_minmax(0,1fr)]">
         <div aria-hidden className="relative mx-auto aspect-square w-48 max-w-full">
-          <svg viewBox="-96 -96 192 192" fillRule="evenodd" className="size-full">
+          <svg viewBox="-96 -96 192 192" fillRule="evenodd" className={cn("size-full", animate && "transition-[rotate,opacity] duration-500 ease-out motion-reduce:transition-none starting:-rotate-90 starting:opacity-0")}>
             {!whole && <path d={slicePath({ from: 0, to: 1 }, 64, 90, 0)} className="fill-muted" />}
             {/* The part that matters is also thicker, so it stands out without colour. */}
             {looks.map(({ slice, chosen, fill, stroke }, i) => slice.to > slice.from && <path key={i} d={slicePath(slice, 64, chosen ? 95 : 88, 3)} fill={fill} stroke={stroke} />)}
@@ -77,7 +79,7 @@ export function DonutChart({ label, parts, main, format, locale = "en", messages
                   </svg>
                   {slice.inside ? (
                     <details className="min-w-0 @max-[15rem]:col-span-3">
-                      <summary className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">{t.other(slice.inside.length)}</summary>
+                      <summary className="rounded-sm outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">{t.other(slice.inside.length)}</summary>
                       <ul className="mt-1 text-[0.8125rem] text-muted-foreground">
                         {slice.inside.map((part, n) => <li key={n} className="flex flex-wrap gap-x-2 py-0.5"><span className="min-w-0 [overflow-wrap:anywhere]">{part.name}</span><span className="tabular-nums">{numbers.format(part.value)}</span></li>)}
                       </ul>

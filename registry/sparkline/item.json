@@ -65,7 +65,7 @@
   "meta": {
     "version": "0.1.0",
     "kind": "component",
-    "group": "Data display",
+    "group": "Charts",
     "keywords": [
       "sparkline",
       "trend",

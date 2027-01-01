@@ -29,6 +29,8 @@ export type LineChartProps = {
   locale?: string
   /** Turn it off for values where zero means nothing special, such as a temperature. */
   fromZero?: boolean
+  /** Uncovers the lines once, from left to right. */
+  animate?: boolean
   messages?: Partial<typeof english>
   className?: string
 }
@@ -37,7 +39,7 @@ const edge = "color-mix(in oklab, var(--primary) 60%, var(--foreground))"
 const strokes = ["var(--primary)", "var(--foreground)", "color-mix(in oklab, var(--muted-foreground) 80%, var(--background))"]
 
 /** Change over time. Slide the date key, or use the arrow keys, to read any day. */
-export function LineChart({ label, dates, lines: given, format, dateFormat = { day: "numeric", month: "short" }, locale = "en", fromZero = true, messages, className }: LineChartProps) {
+export function LineChart({ label, dates, lines: given, format, dateFormat = { day: "numeric", month: "short" }, locale = "en", fromZero = true, animate, messages, className }: LineChartProps) {
   const t = { ...english, ...messages }
   const plot = useRef<HTMLDivElement>(null)
   const [chosen, setChosen] = useState<number | null>(null)
@@ -45,6 +47,7 @@ export function LineChart({ label, dates, lines: given, format, dateFormat = { d
   const lines = given.filter((line) => line !== undefined)
   const numbers = new Intl.NumberFormat(locale, { ...(format?.style === "currency" && { trailingZeroDisplay: "stripIfInteger" }), ...format })
   const days = new Intl.DateTimeFormat(locale, { ...dateFormat, timeZone: "UTC" })
+  // Node and Safari do not always shorten a month alike (Sept, Sep), so the places that show a date allow a difference.
   const writeDate = (index: number) => days.format(Date.parse(dates[index]!))
   const places = placeDates(dates)
   const ticks = axisTicks(lines.flatMap((line) => line.values.slice(0, dates.length)), fromZero)
@@ -93,7 +96,7 @@ export function LineChart({ label, dates, lines: given, format, dateFormat = { d
       </div>
 
       {/* Time runs from left to right in every language here, as the numbers do. */}
-      <div dir="ltr" className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 pt-1 text-[0.8125rem] leading-5 text-muted-foreground tabular-nums">
+      <div dir="ltr" className={cn("mt-4 grid grid-cols-[auto_minmax(0,1fr)] pt-1 text-[0.8125rem] leading-5 text-muted-foreground tabular-nums", !empty && "gap-x-3")}>
         <div aria-hidden className="grid h-48">
           {!empty && ticks.map((tick) => <span key={tick} style={{ top: `${y(tick)}%` }} className="relative col-start-1 row-start-1 h-0 self-start text-end"><span className="relative -top-2.5">{numbers.format(tick)}</span></span>)}
         </div>
@@ -109,7 +112,7 @@ export function LineChart({ label, dates, lines: given, format, dateFormat = { d
             {ticks.map((tick) => <span key={tick} style={{ top: `${y(tick)}%` }} className={cn("absolute inset-x-0 h-px", tick === 0 ? "bg-input" : "bg-border")} />)}
             {!empty && <span style={{ left: `${place}%` }} className="absolute top-0 -bottom-2 w-px -translate-x-1/2 bg-foreground" />}
             {/* The first line is drawn last, so it lies on top. */}
-            {lines.map((line, i) => <Line key={i} index={i} line={line} places={places} y={y} last={line.unfinished ? lastOf(line) : -1} />).reverse()}
+            {lines.map((line, i) => <Line key={i} index={i} line={line} places={places} y={y} last={line.unfinished ? lastOf(line) : -1} animate={animate} />).reverse()}
             {lines.map((line, i) => {
               const last = lastOf(line)
               return [...new Set(line.unfinished && last >= 0 ? [last, at] : [at])].map((index) => {
@@ -128,9 +131,10 @@ export function LineChart({ label, dates, lines: given, format, dateFormat = { d
           {!empty && (
             <>
               <div className="relative mt-2 h-8" aria-hidden>
-                {dates.length > 1 && place > 30 && <span className="absolute top-1 left-0">{writeDate(0)}</span>}
-                {dates.length > 1 && place < 70 && <span className="absolute top-1 right-0">{writeDate(dates.length - 1)}</span>}
+                {dates.length > 1 && place > 30 && <span className="absolute top-1 left-0" suppressHydrationWarning>{writeDate(0)}</span>}
+                {dates.length > 1 && place < 70 && <span className="absolute top-1 right-0" suppressHydrationWarning>{writeDate(dates.length - 1)}</span>}
                 <span
+                  suppressHydrationWarning
                   style={{ left: `${place}%`, translate: `-${place}%` }}
                   className="absolute top-0 rounded-md border border-input bg-background px-2 py-0.5 font-medium whitespace-nowrap text-foreground shadow-[0_3px_0_color-mix(in_oklab,var(--input)_55%,var(--background))] group-active/plot:top-0.5 group-active/plot:shadow-[0_1px_0_color-mix(in_oklab,var(--input)_55%,var(--background))] group-has-focus-visible/plot:outline-2 group-has-focus-visible/plot:outline-offset-2 group-has-focus-visible/plot:outline-ring"
                 >
@@ -138,6 +142,7 @@ export function LineChart({ label, dates, lines: given, format, dateFormat = { d
                 </span>
               </div>
               <input
+                suppressHydrationWarning
                 type="range"
                 className="sr-only"
                 aria-label={label}
@@ -163,7 +168,7 @@ export function LineChart({ label, dates, lines: given, format, dateFormat = { d
           <table>
             <caption>{label}</caption>
             <thead><tr><th scope="col">{t.date}</th>{lines.map((line, i) => <th key={i} scope="col">{line.name}</th>)}</tr></thead>
-            <tbody>{dates.map((date, i) => <tr key={date}><th scope="row">{writeDate(i)}</th>{lines.map((line, n) => <td key={n}>{writeValue(line, i)}</td>)}</tr>)}</tbody>
+            <tbody>{dates.map((date, i) => <tr key={date}><th scope="row" suppressHydrationWarning>{writeDate(i)}</th>{lines.map((line, n) => <td key={n}>{writeValue(line, i)}</td>)}</tr>)}</tbody>
           </table>
         </div>
       )}
@@ -172,7 +177,7 @@ export function LineChart({ label, dates, lines: given, format, dateFormat = { d
 }
 
 /** The first line is a raised key: the brand colour on an edge that leans to the text colour, so any brand stays visible in light and dark. */
-function Line({ index, line, places, y, last }: { index: number; line: ChartLine; places: number[]; y: (value: number) => number; last: number }) {
+function Line({ index, line, places, y, last, animate }: { index: number; line: ChartLine; places: number[]; y: (value: number) => number; last: number; animate?: boolean }) {
   const spot = (i: number) => `${places[i]! * 100} ${y(line.values[i]!)}`
   let solid = "", dashed = ""
   for (const run of splitRuns(places, line.values)) {
@@ -182,7 +187,7 @@ function Line({ index, line, places, y, last }: { index: number; line: ChartLine
     if (done.length && done !== run) dashed = `M${spot(done.at(-1)!)}L${spot(last)}`
   }
   const draw = (stroke: string, width: number, className?: string) => (
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke={stroke} strokeWidth={width} strokeLinejoin="round" className={cn("absolute inset-0 size-full overflow-visible", className)}>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke={stroke} strokeWidth={width} strokeLinejoin="round" className={cn("absolute inset-0 size-full overflow-visible", animate && "transition-[clip-path] duration-700 ease-out [clip-path:inset(-4px)] motion-reduce:transition-none starting:[clip-path:inset(-4px_100%_-4px_-4px)]", className)}>
       <path d={solid} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       <path d={dashed} strokeDasharray="5 5" vectorEffect="non-scaling-stroke" />
     </svg>

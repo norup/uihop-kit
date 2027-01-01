@@ -91,7 +91,13 @@ export function ContextList({ items, onRemove, children, messages, className }: 
         </ul>
       )}
       <div className="mt-2 flex flex-wrap gap-2 empty:hidden">
-        {shown.length < items.length && <Button variant="ghost" size="sm" className="-ms-3 pointer-coarse:h-11" onClick={() => { next.current = -1; setOpen(true); requestAnimationFrame(() => root.current?.querySelectorAll<HTMLElement>("[data-remove]")[first - 1]?.focus()) }}>{t.more(items.length - shown.length)}</Button>}
+        {shown.length < items.length && <Button variant="ghost" size="sm" className="-ms-3 pointer-coarse:h-11" onClick={() => {
+          // This button goes away. Focus moves to the first entry it brought.
+          const before = root.current!.querySelectorAll("[data-remove]").length
+          next.current = -1
+          setOpen(true)
+          requestAnimationFrame(() => (root.current?.querySelectorAll<HTMLElement>("[data-remove]")[before] ?? root.current)?.focus())
+        }}>{t.more(items.length - shown.length)}</Button>}
         {children}
       </div>
       <p role="status" className="sr-only">{news}</p>

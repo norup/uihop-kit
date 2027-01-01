@@ -43,12 +43,14 @@ export function SignIn({ api, onDone, title = "Sign in", description = "New here
   const [notice, setNotice] = useState("")
   const [busy, setBusy] = useState<"send" | "verify" | null>(null)
   const [wait, setWait] = useState(0)
+  /** When a new code may be asked for. Timers sleep while the person is in the mail app, the clock does not. */
+  const free = useRef(0)
   const emailInput = useRef<HTMLInputElement>(null)
   const codeInput = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (!wait) return
-    const timer = setTimeout(() => setWait(wait - 1), 1000)
+    const timer = setTimeout(() => setWait(Math.min(wait - 1, Math.max(Math.ceil((free.current - Date.now()) / 1000), 0))), 1000)
     return () => clearTimeout(timer)
   }, [wait])
 
@@ -68,6 +70,7 @@ export function SignIn({ api, onDone, title = "Sign in", description = "New here
       setEmail(to)
       setCode("")
       setStep("code")
+      free.current = Date.now() + WAIT * 1000
       setWait(WAIT)
       if (again) setNotice("A new code is on its way. Use the latest one.")
     } catch (e) {
@@ -102,7 +105,7 @@ export function SignIn({ api, onDone, title = "Sign in", description = "New here
     if (step === "email") void send()
     else void verify(code)
   }
-  const link = "rounded-sm font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:font-normal aria-disabled:text-muted-foreground aria-disabled:no-underline"
+  const link = "rounded-sm font-medium text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring aria-disabled:font-normal aria-disabled:text-muted-foreground aria-disabled:no-underline"
 
   return (
     <section className={cn("w-full max-w-sm text-foreground", className)}>
@@ -128,7 +131,7 @@ export function SignIn({ api, onDone, title = "Sign in", description = "New here
           <h1 className="text-3xl font-semibold tracking-[-0.035em]">{step === "done" ? "You are in" : "Check your email"}</h1>
           <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
             We sent a six-digit code to <span className="font-medium break-all text-foreground">{email}</span>.{" "}
-            {step === "code" && <button type="button" disabled={busy === "verify"} onClick={() => { setStep("email"); setError(""); setNotice(""); requestAnimationFrame(() => emailInput.current?.focus()) }} className={link}>Change</button>}
+            {step === "code" && <button type="button" disabled={!!busy} onClick={() => { setStep("email"); setError(""); setNotice(""); requestAnimationFrame(() => emailInput.current?.focus()) }} className={link}>Change</button>}
           </p>
           <form onSubmit={submit} className="mt-7">
             <CodeInput ref={codeInput} name="code" value={code} onValueChange={(v) => { setCode(v); if (v) setError("") }} onComplete={verify} disabled={busy === "verify" || step === "done"} aria-invalid={error ? true : undefined} aria-describedby="sign-in-status" />

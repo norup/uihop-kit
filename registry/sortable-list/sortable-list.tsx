@@ -239,7 +239,7 @@ export function SortableList<T extends SortableItem>({ label, items, onReorder, 
                     if (mine) putDown(true)
                     else lift(item.id, false)
                   }}
-                  className={cn("grid size-11 shrink-0 touch-none place-items-center rounded-lg text-muted-foreground outline-none select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", mine ? "cursor-grabbing text-foreground" : "cursor-grab")}
+                  className={cn("grid size-11 shrink-0 touch-none place-items-center rounded-lg text-muted-foreground outline-none focus-visible:outline-hidden select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", mine ? "cursor-grabbing text-foreground" : "cursor-grab")}
                 >
                   <GripVertical aria-hidden className="size-5 stroke-[1.75]" />
                 </button>

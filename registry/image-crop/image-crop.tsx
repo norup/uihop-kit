@@ -83,6 +83,8 @@ export function ImageCrop({ onSave, size = 512, messages, className }: ImageCrop
 
   const url = photo?.url
   useEffect(() => () => { if (url) URL.revokeObjectURL(url) }, [url])
+  // A photo that is still opening when this goes away is released too.
+  useEffect(() => () => { newest.current++ }, [])
 
   async function open(file?: File) {
     if (!file) return
@@ -146,7 +148,7 @@ export function ImageCrop({ onSave, size = 512, messages, className }: ImageCrop
           event.currentTarget.setPointerCapture(event.pointerId)
           fingers.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
         }}
-        className={cn("overflow-hidden rounded-xl bg-muted p-[9%] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background", photo && "cursor-grab touch-none select-none active:cursor-grabbing")}
+        className={cn("overflow-hidden rounded-xl bg-muted p-[9%] outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background", photo && "cursor-grab touch-none select-none active:cursor-grabbing")}
       >
         <div ref={frame} className="relative aspect-square">
           {photo && (

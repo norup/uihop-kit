@@ -53,7 +53,7 @@ const looks = {
   flat: "translate-y-[5px] border-dashed border-input text-muted-foreground",
 }
 const press =
-  "outline-none hover:border-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:translate-y-[3px] active:shadow-[0_2px_0_color-mix(in_oklab,var(--input)_55%,var(--background))]"
+  "hover:border-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:translate-y-[3px] active:shadow-[0_2px_0_color-mix(in_oklab,var(--input)_55%,var(--background))]"
 
 // More steps need more room before they fit in one row.
 const fits = {
@@ -134,7 +134,7 @@ export function Stepper({ steps, current, onStepChange, renderLink = (props) => 
           aria-expanded={open}
           aria-controls={open ? id : undefined}
           onClick={() => setOpen(!open)}
-          className="-mx-2 mt-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-lg px-2 py-1.5 text-left outline-none hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring rtl:text-right"
+          className="-mx-2 mt-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-lg px-2 py-1.5 text-left hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring rtl:text-right"
         >
           <span className="min-w-0 flex-1">
             <span className="block text-base leading-6 font-semibold tracking-[-0.015em] text-foreground [overflow-wrap:anywhere]">{step?.label}</span>

@@ -65,7 +65,7 @@ export function RadioCards({ label, hint, error, options, name, value, defaultVa
               aria-describedby={option.description != null ? `${id}-${index}-description` : undefined}
               {...(value === undefined ? { defaultChecked: option.value === defaultValue } : { checked: option.value === value })}
               onChange={() => onValueChange?.(option.value)}
-              className="relative mt-px size-[18px] shrink-0 cursor-pointer appearance-none rounded-full border border-input bg-background outline-none before:absolute before:inset-1 before:rounded-full before:bg-primary-foreground before:opacity-0 checked:border-[color-mix(in_oklab,var(--primary)_72%,black)] checked:bg-primary checked:before:opacity-100 disabled:cursor-not-allowed disabled:bg-muted"
+              className="relative mt-px size-[18px] shrink-0 cursor-pointer appearance-none rounded-full border border-input bg-background outline-none before:absolute before:inset-1 before:rounded-full before:bg-primary-foreground forced-colors:before:bg-[CanvasText] before:opacity-0 checked:border-[color-mix(in_oklab,var(--primary)_72%,black)] checked:bg-primary checked:before:opacity-100 disabled:cursor-not-allowed disabled:bg-muted"
             />
             <span className="min-w-0 flex-1 text-sm leading-5">
               <span className="flex flex-wrap items-baseline justify-between gap-x-4">

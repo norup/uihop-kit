@@ -24,7 +24,7 @@ export function Breadcrumbs({ items, link: Link = "a", label = "Breadcrumbs", sh
   const list = useRef<HTMLOListElement>(null)
   // Hiding a single level would only replace one word with a button.
   const hidden = !all && items.length > 3 ? items.length - 2 : 0
-  const target = "-mx-1 rounded-md px-1 py-1 outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:py-2.5"
+  const target = "-mx-1 rounded-md px-1 py-1 hover:text-foreground hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:py-2.5"
   const arrow = <ChevronRight aria-hidden className="mx-1 size-3.5 shrink-0 stroke-[1.75] rtl:rotate-180" />
 
   function showAll() {

@@ -26,7 +26,7 @@ export type TagProps = Shared &
       }
   )
 
-const focus = "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 
 /** A word that people gave to a thing. Plain, removable, or a key that filters. */
 export function Tag({ label, className, pressed, onPressedChange, onRemove, removeLabel = (name) => `Remove ${name}` }: TagProps) {
@@ -37,7 +37,7 @@ export function Tag({ label, className, pressed, onPressedChange, onRemove, remo
         aria-pressed={pressed}
         onClick={() => onPressedChange(!pressed)}
         className={cn(
-          "mb-[3px] inline-flex min-h-8 max-w-full items-center rounded-md border px-2.5 py-1 text-left text-sm leading-5 font-medium select-none [overflow-wrap:anywhere] pointer-coarse:min-h-10",
+          "mb-[3px] inline-flex min-h-8 max-w-full items-center rounded-md border px-2.5 py-1 text-start text-sm leading-5 font-medium select-none [overflow-wrap:anywhere] pointer-coarse:min-h-10",
           "transition-[translate,box-shadow] duration-100 motion-reduce:transition-none",
           pressed
             ? "translate-y-[2px] border-transparent bg-primary text-primary-foreground shadow-[0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)]"

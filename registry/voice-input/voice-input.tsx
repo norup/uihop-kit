@@ -168,7 +168,7 @@ export function VoiceInput({ label, hint, error, name, value, defaultValue = "",
             type="button"
             onClick={() => (phase === "off" ? start() : stop())}
             className={cn(
-              "inline-flex h-11 touch-manipulation items-center gap-2 rounded-lg border px-4 text-sm font-medium outline-none select-none transition-[translate,box-shadow] duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none [&_svg]:size-4 [&_svg]:stroke-[1.75]",
+              "inline-flex h-11 touch-manipulation items-center gap-2 rounded-lg border px-4 text-sm font-medium select-none transition-[translate,box-shadow] duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none [&_svg]:size-4 [&_svg]:stroke-[1.75]",
               phase === "off"
                 ? "border-input bg-background shadow-[0_4px_0_color-mix(in_oklab,var(--input)_55%,var(--background))] hover:border-foreground/60 active:translate-y-[3px] active:shadow-[0_1px_0_color-mix(in_oklab,var(--input)_55%,var(--background))]"
                 : "translate-y-[3px] border-[color-mix(in_oklab,var(--primary)_72%,black)] bg-primary text-primary-foreground shadow-[0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)]"
