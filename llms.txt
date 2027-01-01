@@ -1,0 +1,161 @@
+# UIHop
+
+> Free, open source React components (MIT). 119 components for forms, charts, motion, overlays, navigation, feedback and AI products. React 19, Tailwind CSS 4, shadcn registry format. The source is copied into the app, and the app's own shadcn colours apply.
+
+How to use this file: find a component by its description, read its page, show the user what will be added, then install it from the app's root folder.
+
+- Install: `npx shadcn@latest add https://raw.githubusercontent.com/norup/uihop-kit/main/r/<name>.json`
+- Page with example, props, keyboard, and when not to use it: https://raw.githubusercontent.com/norup/uihop-kit/main/registry/<name>/README.md
+- Everything as JSON: https://raw.githubusercontent.com/norup/uihop-kit/main/r/registry.json
+- Needs: components.json from shadcn, React 19, Tailwind CSS 4. Without components.json, ask the user before `npx shadcn@latest init`.
+- Never replace a file that the user has changed without asking.
+- Colours come from shadcn variables such as --primary. Change those, not the component files.
+
+## Actions
+
+- [Button](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/button/README.md): Four styles, text and icon sizes, and a pending state that keeps its width. Name: `button`
+- [Copy button](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/copy-button/README.md): Copies and says so. When the browser refuses, it opens the text already selected, so nobody is stuck. Name: `copy-button`
+- [Split button](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/split-button/README.md): One usual action, and a menu with other ways to do the same thing. Name: `split-button`
+- [Theme switch](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/theme-switch/README.md): Light, dark, or the same as the computer. No extra package, and the page never starts in the wrong theme. Name: `theme-switch`
+- [Toolbar](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/toolbar/README.md): Tools in groups. One Tab stop, then the arrow keys. A tool that is on stays down. Name: `toolbar`
+
+## Forms
+
+- [Autocomplete](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/autocomplete/README.md): A text field that suggests while people type and accepts anything they write. Old answers never replace newer ones, and a failed search never blocks the form. Name: `autocomplete`
+- [Checkbox](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/checkbox/README.md): A native checkbox with a label, a description and a dash for partly selected lists. Name: `checkbox`
+- [Code input](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/code-input/README.md): A one-time code typed on keys that stay down. Paste and phone autofill work, because there is one real input. Name: `code-input`
+- [Colour input](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/color-input/README.md): Pick a swatch, use the device picker or paste a hex value. See which text colour reads best and its contrast ratio. Name: `color-input`
+- [Combobox](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/combobox/README.md): Search a list and choose one result. Closing the list keeps the previous choice. Name: `combobox`
+- [Date picker](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/date-picker/README.md): Type a date in your own way or pick it. A calendar page shows the day that was understood, and it asks when 03/04 is unclear. Name: `date-picker`
+- [Date range](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/date-range/README.md): A start and an end joined by the number of days between them. Type both, press them in one calendar, or take a ready-made range. Name: `date-range`
+- [Field](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/field/README.md): Connects a label, a hint and an error to one control. Name: `field`
+- [File upload](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/file-upload/README.md): Drop or choose files. Each one has its own progress, failure and second try, and limits are explained before and after. Name: `file-upload`
+- [Image crop](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/image-crop/README.md): Choose the part of a photo for a profile picture: move, zoom and rotate. Gives you a square JPEG. Name: `image-crop`
+- [Inline edit](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/inline-edit/README.md): Edit text in its place. A save that fails keeps what people typed. Name: `inline-edit`
+- [Input](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/input/README.md): A text input with room for an icon, a currency or a unit. Name: `input`
+- [Language picker](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/language-picker/README.md): A list of languages, each with its own name, so everyone finds theirs even when they cannot read the page. Name: `language-picker`
+- [Money input](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/money-input/README.md): An amount with its currency always in view. Reads both decimal styles, and asks when an amount is unclear. Name: `money-input`
+- [Month picker](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/month-picker/README.md): Choose a month of a year, for a report, an invoice or a card. Months outside the limits cannot be chosen. Name: `month-picker`
+- [Multi-select](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/multi-select/README.md): Choose several from a list. Every choice stays in view and can be removed on its own. Name: `multi-select`
+- [Number input](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/number-input/README.md): A quantity between two keys, with steps, limits and a unit. Typed numbers are never changed in silence. Name: `number-input`
+- [Password input](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/password-input/README.md): Reveal a password briefly and show a local strength estimate for new passwords. Name: `password-input`
+- [Phone input](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/phone-input/README.md): A phone number with its country. Paste it in any style, and it finds the country and the spaces. Name: `phone-input`
+- [Radio cards](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/radio-cards/README.md): One choice from a few options that need a title and an explanation. Name: `radio-cards`
+- [Radio group](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/radio-group/README.md): One choice from a few short options. The chosen key stays down. Name: `radio-group`
+- [Search input](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/search-input/README.md): A search field that empties with one press, takes a shortcut and shows quietly that a search is running. Name: `search-input`
+- [Select](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/select/README.md): One choice from a list, with descriptions and full keyboard support. Name: `select`
+- [Slider](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/slider/README.md): Drag for about the right value, or type the exact one in the field beside it. Name: `slider`
+- [Switch](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/switch/README.md): Turns a setting on or off at once. Name: `switch`
+- [Tag input](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/tag-input/README.md): Turn a pasted list into editable tags. Correct one value without starting over. Name: `tag-input`
+- [Textarea](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/textarea/README.md): Longer text, with an option to grow while typing. Name: `textarea`
+- [Time input](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/time-input/README.md): A typed time that reads 9, 930 and 9:30 pm, and shows what it understood. Name: `time-input`
+- [Voice input](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/voice-input/README.md): A text field that can also listen. While the key is down, the microphone is on. Name: `voice-input`
+
+## Charts
+
+- [Activity heatmap](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/activity-heatmap/README.md): Activity by day over weeks. Squares grow with the number, a day without data is not zero, and on a phone the weeks go down instead of off the screen. Name: `activity-heatmap`
+- [Area chart](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/area-chart/README.md): How a total is made up over time. Read the total and each part for any date, by pointer, touch or keyboard. Name: `area-chart`
+- [Bar chart](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/bar-chart/README.md): Compares values with bars and numbers. Long names stay complete, values can go below zero, and it is a real table. Name: `bar-chart`
+- [Column chart](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/column-chart/README.md): Compares up to three things in each group, side by side or stacked. Values below zero go down. Name: `column-chart`
+- [Donut chart](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/donut-chart/README.md): How a whole splits into parts. One part has the colour and the centre, small parts are grouped and can be opened, and a table has every number. Name: `donut-chart`
+- [Funnel chart](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/funnel-chart/README.md): Steps people go through and where they leave. The largest loss is said in words and is the only thing in colour. Name: `funnel-chart`
+- [Line chart](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/line-chart/README.md): Change over time for one to three lines. Missing days are gaps, an unfinished day looks unfinished, and a key on the time axis reads any day by touch or keyboard. Name: `line-chart`
+- [Radar chart](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/radar-chart/README.md): A profile of three to eight qualities on one scale, alone or against another. A table below has every number. Name: `radar-chart`
+- [Sankey chart](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/sankey-chart/README.md): Where something comes from and where it goes. Press a name on either side to follow it. Name: `sankey-chart`
+- [Scatter chart](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/scatter-chart/README.md): Two numbers for each thing. Shows if they go together and who stands apart. Every point can be read by name. Name: `scatter-chart`
+- [Sparkline](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/sparkline/README.md): The shape of a trend in one table cell. A missing value leaves a gap, and screen readers get a sentence. Name: `sparkline`
+- [Treemap](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/treemap/README.md): Many parts of a whole, by area. Press any box to read its name, value and share. Name: `treemap`
+
+## Motion
+
+- [Gauge chart](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/gauge-chart/README.md): One value on a dial. The needle turns to each new value, and words say if it is as it should be. Name: `gauge-chart`
+- [Live chart](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/live-chart/README.md): Values as they arrive. The line glides to the left, and a button stops it for reading. Name: `live-chart`
+- [Motion list](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/motion-list/README.md): A list that shows what happened to it. New items appear, removed ones fade, and the others move to their new place. Name: `motion-list`
+- [Ranking chart](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/ranking-chart/README.md): Who is ahead. Rows move to their new place when the numbers change, so people see who passed whom. Name: `ranking-chart`
+- [Ranking player](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/ranking-player/README.md): A ranking over time. Play it to watch who passes whom, or slide to one period. Name: `ranking-player`
+- [Reveal](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/reveal/README.md): Its content rises into place the first time it is scrolled into view. Always visible without JavaScript and in print. Name: `reveal`
+- [Rolling number](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/rolling-number/README.md): A number that rolls to its new value like a counter. Works with currencies, units and other digits. Name: `rolling-number`
+- [Step slide](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/step-slide/README.md): Steps that come from the side they belong to, so people feel if they go on or back. Name: `step-slide`
+- [Success mark](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/success-mark/README.md): A check that draws itself once, for the end of something that mattered. Name: `success-mark`
+- [Swap](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/swap/README.md): One text or icon takes the place of another, such as Copy and Copied. Nothing around it moves. Name: `swap`
+
+## Data display
+
+- [Accordion](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/accordion/README.md): Rows that open for more detail. A closed row can already show the short answer. Name: `accordion`
+- [Avatar](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/avatar/README.md): One person or one company. Initials stand in for a picture that is loading, missing or broken. Name: `avatar`
+- [Avatar group](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/avatar-group/README.md): Overlapping people with initials, a dashed ring for invited ones and a count for the rest. Name: `avatar-group`
+- [Badge](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/badge/README.md): A short status in words. Each tone has its own shape as well as its colour. Name: `badge`
+- [Calendar](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/calendar/README.md): Events by month or week, and a list of days on phones. Events can last for days, overlap or end after midnight. Name: `calendar`
+- [Card](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/card/README.md): One thing that people can recognise, open or act on. The whole card opens it, and its buttons still work. Name: `card`
+- [Carousel](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/carousel/README.md): A row of slides that people swipe. The next slide looks in, so everybody sees that there is more. Name: `carousel`
+- [Code block](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/code-block/README.md): Code to read and take, with a copy button and marked lines. No highlighting library. Name: `code-block`
+- [Data table](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/data-table/README.md): Find, sort, tick and change thousands of rows. It says exactly what is selected, and what did not work. Name: `data-table`
+- [Details list](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/details-list/README.md): Names and values of one thing, with a copy button where people need it. Missing values say so. Name: `details-list`
+- [List](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/list/README.md): Rows with a title, a detail and actions. The whole row opens, and the other actions wait in one menu that a thumb can hit. Name: `list`
+- [Meter](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/meter/README.md): How much of a limit is used. It says what happens at the end before the end is reached. Name: `meter`
+- [Picture](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/picture/README.md): A picture in a frame that has its final size from the start. A missing one says what it shows and can be tried again. Name: `picture`
+- [Private text](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/private-text/README.md): Text in which personal data is covered. Each bar says what kind of thing is under it, so the sentence still makes sense. Name: `private-text`
+- [Resizable panels](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/resizable-panels/README.md): Two panels with a handle between them. Remembers the size, works with the keyboard, and stacks where space is narrow. Name: `resizable-panels`
+- [Shortcut key](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/shortcut-key/README.md): Shows a keyboard shortcut as it is printed on this computer: ⌘ on a Mac, Ctrl elsewhere. Name: `shortcut-key`
+- [Sortable list](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/sortable-list/README.md): Put rows in order by dragging, tapping or with the keyboard. An order that was not saved goes back and says so. Name: `sortable-list`
+- [Stat](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/stat/README.md): One number, its change and what the change means in words. Two bars show then and now at their true size. Name: `stat`
+- [Table](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/table/README.md): Plain table parts with 52px rows and sortable headers. In a narrow space it scrolls or becomes a labelled list. Name: `table`
+- [Tag](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/tag/README.md): A word that people gave to a thing. Plain, removable, or a key that filters. Name: `tag`
+- [Timeline](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/timeline/README.md): What happened, when and by whom, grouped by day. Quiet times show as a break in the line, and a mark shows where you stopped reading. Name: `timeline`
+- [Tree](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/tree/README.md): Items inside items. What is inside loads when it is opened, and a failed load can be tried again in its place. Name: `tree`
+
+## Navigation
+
+- [Breadcrumbs](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/breadcrumbs/README.md): The way back up from this page. On a phone the nearest two levels stay and a button brings back the rest. Name: `breadcrumbs`
+- [Pagination](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/pagination/README.md): Goes to any page of a long list, or shows more of it below. Slow and failed pages are handled. Name: `pagination`
+- [Segmented control](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/segmented-control/README.md): Switches between two to four views of the same thing. The chosen key stays down. Name: `segmented-control`
+- [Sidebar](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/sidebar/README.md): Main navigation: a column that collapses to icons, a menu on phones, counts, nested pages and several workspaces. Name: `sidebar`
+- [Stepper](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/stepper/README.md): Shows where a person is in a task with several steps, what needs a fix and the way back. Becomes one compact line where there is little room. Name: `stepper`
+- [Tabs](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/tabs/README.md): Tabs with an indicator that slides to the selected one. The row scrolls sideways on narrow screens. Name: `tabs`
+- [Top bar](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/top-bar/README.md): The top of a page: its title, where it belongs and one main action. Includes a link that skips to the content. Name: `top-bar`
+
+## Overlays
+
+- [Alert dialog](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/alert-dialog/README.md): For something that cannot be undone. Says exactly what is lost, can ask to type a name, and stays open until the action has worked or failed. Name: `alert-dialog`
+- [Command menu](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/command-menu/README.md): Find and do anything from the keyboard: groups, recent commands, search results from your server and commands that ask for a target. Name: `command-menu`
+- [Context menu](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/context-menu/README.md): The actions of a row or card where the person right clicks or holds a finger. Name: `context-menu`
+- [Dialog](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/dialog/README.md): A dialog with a fixed header and footer around a scrolling body. On phones it becomes a bottom sheet. Name: `dialog`
+- [Drawer](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/drawer/README.md): Details beside the page on wide screens and a bottom sheet on phones. Asks before it closes with unsaved changes. Name: `drawer`
+- [Hover card](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/hover-card/README.md): A preview of the person or thing behind a link. Opens on hover and on keyboard focus. Name: `hover-card`
+- [Menu](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/menu/README.md): A list of actions behind a button, with icons, a destructive style and disabled items that say why. Name: `menu`
+- [Popover](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/popover/README.md): A few extra controls next to the button they belong to. Fits near every screen edge and does not lose a half-filled form. Name: `popover`
+- [Product tour](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/product-tour/README.md): A short tour that points at the real page, one sentence at a time. People can go on working or leave at any moment. Name: `product-tour`
+- [Toast](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/toast/README.md): Short messages in the corner, with an optional action. Errors stay until they are dismissed. Name: `toast`
+- [Tooltip](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/tooltip/README.md): A short extra note for a control, shown on hover and on keyboard focus. Name: `tooltip`
+
+## Feedback
+
+- [Banner](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/banner/README.md): One important message about the whole page: a note, a problem, or maintenance with what is down, until when and where to look. Name: `banner`
+- [Conflict notice](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/conflict-notice/README.md): Someone else saved a change first. Compares both versions word by word and lets the person choose for each field, or keep both texts. Name: `conflict-notice`
+- [Empty state](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/empty-state/README.md): A list before its first item, with the first step in the place of that item. Also a search that found nothing, with the conditions to release. Name: `empty-state`
+- [Limit notice](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/limit-notice/README.md): A limit is reached. Shows what stopped, what still works, and the ways on with their cost. Name: `limit-notice`
+- [Load error](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/load-error/README.md): Stands where content would be when it did not load. Retries on request, and by itself when the connection returns. Name: `load-error`
+- [No results](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/no-results/README.md): A search that found nothing. Offers the likely spelling first, then shows which filter to release. Name: `no-results`
+- [Offline bar](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/offline-bar/README.md): Says what still works without a connection, shows each change that waits, and lets them go one by one when the connection returns. Name: `offline-bar`
+- [Permission notice](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/permission-notice/README.md): Why a page is closed for this person, who can open it, and a bell to ask each of them. A bell that was rung stays down. Name: `permission-notice`
+- [Progress](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/progress/README.md): How far one task is, with words for what is happening. For a known and an unknown length, and it keeps its place when the task stops. Name: `progress`
+- [Save status](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/save-status/README.md): Tells if the text is safe: a key that is up while something is not saved and down when it is. Comes with a hook that saves while people type. Name: `save-status`
+- [Session ended](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/session-ended/README.md): Sign in again on top of the page, without losing what was typed. Shows the person their own last words. Name: `session-ended`
+- [Skeleton](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/skeleton/README.md): The shape of what is coming. Text lines take exactly the height of the real text, so nothing jumps. Name: `skeleton`
+- [Spinner](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/spinner/README.md): For a short wait. Shows nothing at first, so a fast answer does not flicker. Name: `spinner`
+- [Undo bar](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/undo-bar/README.md): Time to change your mind. The Undo key sinks as the time runs out and waits while someone is near it. Undoes several changes in a row. Name: `undo-bar`
+
+## AI workspace
+
+- [Agent status](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/agent-status/README.md): What an agent is doing now: working, waiting for you, stuck, done or stopped. The small key stands up when the agent waits for a person. Name: `agent-status`
+- [Answer feedback](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/answer-feedback/README.md): Helpful or not, in one press. Only a bad answer asks why, right under it and without a dialog. Name: `answer-feedback`
+- [Context list](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/context-list/README.md): What the agent can see with the next message. Each entry can be removed, and an entry it cannot read says so. Name: `context-list`
+- [Diff view](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/diff-view/README.md): Accept a proposed text part by part. Both versions of each change stand in the text as keys, and the one you press becomes the text. Name: `diff-view`
+- [Message](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/message/README.md): One question or answer. A small key at the end is down when the answer is complete, and a cut shows where a stopped one ends. Name: `message`
+- [Sources](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/sources/README.md): Shows which source supports each sentence of an answer. The line under a sentence breaks when its source no longer says it. Name: `sources`
+- [Suggestions](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/suggestions/README.md): Good first questions for someone in front of an empty message field. Name: `suggestions`
+- [Usage meter](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/usage-meter/README.md): What is left of a budget, and if the next step fits. The cost of the next step stands on the bar and sticks out over the end when it is too much. Name: `usage-meter`
+
+## Account
+
+- [Sign in](https://raw.githubusercontent.com/norup/uihop-kit/main/registry/sign-in/README.md): One form for new and returning people. They enter an email address, then a six-digit code. No password. Name: `sign-in`

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "Toast",
+  "description": "Short messages in the corner, with an optional action. Errors stay until they are dismissed.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "overlays"
+  ],
+  "files": [
+    {
+      "path": "toast.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport type { ReactNode } from \"react\"\nimport { Toast as Base } from \"@base-ui/react/toast\"\nimport { CircleCheck, OctagonAlert, X } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst actionStyle =\n  \"h-7 rounded-md border border-border px-2.5 text-[13px] font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:h-9\"\n\nconst manager = Base.createToastManager()\n\nexport type ToastOptions = {\n  title: string\n  description?: ReactNode\n  /** An `error` stays until the person dismisses it. */\n  tone?: \"neutral\" | \"positive\" | \"error\"\n  /** One way to respond, such as Undo. The message closes when it is used. */\n  action?: { label: string; onClick: () => void }\n  /** Milliseconds on screen. `0` keeps it. Default: 5 seconds, 10 with an action, and no limit for errors. */\n  duration?: number\n}\n\n/** Shows a message and returns its id. Call it from events, not while rendering. */\nexport function toast({ title, description, tone = \"neutral\", action, duration }: ToastOptions) {\n  const id: string = manager.add({\n    title,\n    description,\n    type: tone,\n    timeout: duration ?? (tone === \"error\" ? 0 : action ? 10_000 : 5_000),\n    actionProps: action && {\n      children: action.label,\n      onClick: () => {\n        manager.close(id)\n        action.onClick()\n      },\n    },\n  })\n  return id\n}\n\n/** Removes a message early, for example when an error has been solved. */\nexport function dismissToast(id: string) {\n  manager.close(id)\n}\n\nexport type ToastProviderProps = {\n  children?: ReactNode\n  /** How many messages are visible at once. Older ones wait and come back. */\n  limit?: number\n  /** Accessible name of the corner button. */\n  dismissLabel?: string\n}\n\n/** Put this once around the app. */\nexport function ToastProvider({ children, limit = 3, dismissLabel = \"Dismiss\" }: ToastProviderProps) {\n  return (\n    <Base.Provider toastManager={manager} limit={limit}>\n      {children}\n      <Base.Portal>\n        <Base.Viewport className=\"fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[60] mx-auto flex max-w-sm flex-col-reverse outline-none sm:right-6 sm:bottom-6 sm:left-auto sm:w-96\">\n          <ToastList dismissLabel={dismissLabel} />\n        </Base.Viewport>\n      </Base.Portal>\n    </Base.Provider>\n  )\n}\n\nfunction ToastList({ dismissLabel }: { dismissLabel: string }) {\n  const { toasts } = Base.useToastManager()\n  return toasts.map((item) => (\n    <Base.Root\n      key={item.id}\n      toast={item}\n      className=\"mt-2 h-(--toast-height) translate-x-(--toast-swipe-movement-x) translate-y-(--toast-swipe-movement-y) rounded-xl transition-[height,margin,opacity,translate] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-ring data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-limited:hidden data-starting-style:translate-y-3 data-starting-style:opacity-0 data-swiping:transition-none motion-reduce:transition-none\"\n    >\n      <Base.Content className=\"flex items-start gap-3 rounded-xl border border-border bg-popover py-2.5 pr-2 pl-4 text-sm leading-5 text-popover-foreground shadow-lg\">\n        {item.type === \"positive\" && <CircleCheck aria-hidden className=\"mt-1.5 size-4 shrink-0\" strokeWidth={1.75} />}\n        {item.type === \"error\" && (\n          <OctagonAlert aria-hidden className=\"mt-1.5 size-4 shrink-0 text-destructive\" strokeWidth={1.75} />\n        )}\n        <div className=\"min-w-0 flex-1 py-1 break-words\">\n          <Base.Title className=\"font-medium\" />\n          <Base.Description className=\"mt-0.5 text-pretty text-muted-foreground\" />\n          {item.description && <Base.Action className={cn(actionStyle, \"mt-2.5\")} />}\n        </div>\n        {!item.description && <Base.Action className={cn(actionStyle, \"shrink-0\")} />}\n        <Base.Close\n          aria-label={dismissLabel}\n          // Every message is fully visible here, so its button is never hidden from screen readers.\n          aria-hidden={false}\n          className=\"-ml-1.5 grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:size-9\"\n        >\n          <X aria-hidden className=\"size-4\" strokeWidth={1.75} />\n        </Base.Close>\n      </Base.Content>\n    </Base.Root>\n  ))\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

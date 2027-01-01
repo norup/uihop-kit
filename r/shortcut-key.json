@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "shortcut-key",
+  "type": "registry:ui",
+  "title": "Shortcut key",
+  "description": "Shows a keyboard shortcut as it is printed on this computer: ⌘ on a Mac, Ctrl elsewhere.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "data-display"
+  ],
+  "files": [
+    {
+      "path": "shortcut-key.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useSyncExternalStore } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype Key = { show: string; say: string }\nconst mac: Record<string, Key> = {\n  ctrl: { show: \"⌃\", say: \"Control\" },\n  alt: { show: \"⌥\", say: \"Option\" },\n  shift: { show: \"⇧\", say: \"Shift\" },\n  mod: { show: \"⌘\", say: \"Command\" },\n  enter: { show: \"↵\", say: \"Return\" },\n  backspace: { show: \"⌫\", say: \"Delete\" },\n}\nconst windows: Record<string, Key> = {\n  mod: { show: \"Ctrl\", say: \"Control\" },\n  ctrl: { show: \"Ctrl\", say: \"Control\" },\n  alt: { show: \"Alt\", say: \"Alt\" },\n  shift: { show: \"Shift\", say: \"Shift\" },\n  enter: { show: \"Enter\", say: \"Enter\" },\n  backspace: { show: \"Backspace\", say: \"Backspace\" },\n}\nconst both: Record<string, Key> = {\n  esc: { show: \"Esc\", say: \"Escape\" },\n  tab: { show: \"Tab\", say: \"Tab\" },\n  space: { show: \"Space\", say: \"Space\" },\n  up: { show: \"↑\", say: \"Up\" },\n  down: { show: \"↓\", say: \"Down\" },\n  left: { show: \"←\", say: \"Left\" },\n  right: { show: \"→\", say: \"Right\" },\n}\n\nconst never = () => () => {}\nconst isMac = () => /mac|iphone|ipad/i.test(navigator.platform)\n// Each system writes the helper keys in its own order.\nconst order = { mac: [\"ctrl\", \"alt\", \"shift\", \"mod\"], windows: [\"mod\", \"ctrl\", \"alt\", \"shift\"] }\n\nexport type ShortcutKeyProps = {\n  /** Keys with a plus: \"mod+k\", \"mod+shift+p\", \"esc\". `mod` is Command on a Mac and Ctrl elsewhere. */\n  keys: string\n  className?: string\n}\n\n/** The keys as they are printed on this computer. The server cannot know them, so they become visible in the browser. */\nexport function ShortcutKey({ keys, className }: ShortcutKeyProps) {\n  const onMac = useSyncExternalStore<boolean | null>(never, isMac, () => null)\n  const system = onMac ? \"mac\" : \"windows\"\n  const names = { ...both, ...(onMac ? mac : windows) }\n  const rank = (key: string) => (order[system].indexOf(key) + 1) || 9\n  const list = keys.toLowerCase().split(\"+\").sort((a, b) => rank(a) - rank(b)).map((key) => names[key] ?? { show: key.toUpperCase(), say: key.toUpperCase() })\n  return (\n    <span dir=\"ltr\" className={cn(\"inline-flex align-middle whitespace-nowrap\", onMac === null && \"invisible\", className)}>\n      <span className=\"sr-only\">{list.map((key) => key.say).join(\" \")}</span>\n      <span aria-hidden className=\"inline-flex gap-1 pb-0.5\">\n        {list.map((key) => (\n          <kbd key={key.say} className=\"grid h-[1.375rem] min-w-[1.375rem] place-items-center rounded-[5px] border border-border bg-background px-1.5 font-sans text-xs leading-none font-medium text-foreground shadow-[0_2px_0_var(--border)]\">{key.show}</kbd>\n        ))}\n      </span>\n    </span>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

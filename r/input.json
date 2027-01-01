@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input",
+  "description": "A text input with room for an icon, a currency or a unit.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "forms"
+  ],
+  "files": [
+    {
+      "path": "input.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport type { ComponentProps, MouseEvent, ReactNode } from \"react\"\nimport { Input as BaseInput } from \"@base-ui/react/input\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type InputProps = ComponentProps<\"input\"> & {\n  /** Shown inside the box before the text: an icon, a currency sign. */\n  start?: ReactNode\n  /** Shown inside the box after the text: a unit, a small button. */\n  end?: ReactNode\n}\n\n/** A text input. `className` goes to the box, every other prop goes to the native input. */\nexport function Input({ start, end, className, ...props }: InputProps) {\n  // Pressing a currency sign or an icon should feel like pressing the input.\n  function focusInput(event: MouseEvent<HTMLDivElement>) {\n    if ((event.target as Element).closest(\"input, button, a\")) return\n    event.preventDefault()\n    event.currentTarget.querySelector(\"input\")?.focus()\n  }\n  return (\n    <div\n      onMouseDown={focusInput}\n      className={cn(\n        \"flex h-10 w-full min-w-0 cursor-text items-center gap-2 rounded-lg border border-input bg-background px-3 text-base text-foreground transition-colors duration-100 sm:pointer-fine:text-sm pointer-coarse:h-11\",\n        \"hover:border-foreground/60 has-[input:focus]:border-ring has-[input:focus]:ring-1 has-[input:focus]:ring-ring\",\n        \"has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]:focus]:ring-destructive\",\n        \"has-[input:disabled]:pointer-events-none has-[input:disabled]:bg-muted has-[input:disabled]:opacity-60 has-[input[readonly]]:bg-muted\",\n        \"[&_svg]:shrink-0 [&_svg]:stroke-[1.75] [&_svg:not([class*='size-'])]:size-4\",\n        className\n      )}\n    >\n      {start != null && <span className=\"flex shrink-0 items-center text-muted-foreground\">{start}</span>}\n      <BaseInput {...props} className=\"h-full w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground\" />\n      {end != null && <span className=\"flex shrink-0 items-center text-muted-foreground\">{end}</span>}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

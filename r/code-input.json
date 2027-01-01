@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "code-input",
+  "type": "registry:ui",
+  "title": "Code input",
+  "description": "A one-time code typed on keys that stay down. Paste and phone autofill work, because there is one real input.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "forms"
+  ],
+  "files": [
+    {
+      "path": "code-input.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useRef, useState, type ComponentProps } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type CodeInputProps = Omit<ComponentProps<\"input\">, \"value\" | \"defaultValue\" | \"onChange\" | \"type\" | \"maxLength\" | \"size\"> & {\n  length?: number\n  /** Digits only. Leave it out to let the component keep the value. */\n  value?: string\n  onValueChange?: (code: string) => void\n  /** Called once each time the last digit is filled in. */\n  onComplete?: (code: string) => void\n}\n\n/** Arabic, Persian, Hindi, Bengali and full-width keyboards have their own digits. */\nconst latin = (text: string) => text.normalize(\"NFKC\").replace(/[٠-٩۰-۹०-९০-৯]/g, (digit) => String((digit.charCodeAt(0) & 15) - (digit < \"\\u0900\" ? 0 : 6)))\n\n/** A one-time code. One real input lies over the keys, so paste, autofill and screen readers just work. */\nexport function CodeInput({ length = 6, value, onValueChange, onComplete, className, disabled, onFocus, onBlur, onSelect, ...props }: CodeInputProps) {\n  const input = useRef<HTMLInputElement>(null)\n  const [own, setOwn] = useState(\"\")\n  const [focused, setFocused] = useState(false)\n  const code = value ?? own\n\n  function change(text: string) {\n    const next = latin(text).replace(/\\D/g, \"\").slice(0, length)\n    if (next === code) return\n    setOwn(next)\n    onValueChange?.(next)\n    if (next.length === length) onComplete?.(next)\n  }\n\n  return (\n    <div className={cn(\"group/code relative w-full\", disabled && \"opacity-60\", className)}>\n      <div aria-hidden className=\"flex gap-1.5 pb-[5px] sm:gap-2\">\n        {Array.from({ length }, (_, i) => {\n          const filled = i < code.length\n          const next = focused && (i === code.length || (i === length - 1 && code.length === length))\n          return (\n            <span\n              key={i}\n              className={cn(\n                \"grid h-14 max-w-12 min-w-0 flex-1 place-items-center rounded-lg border border-input bg-background text-2xl font-medium text-foreground tabular-nums transition-[translate,box-shadow,border-color] duration-100 motion-reduce:transition-none\",\n                \"shadow-[0_5px_0_color-mix(in_oklab,var(--input)_55%,var(--background))]\",\n                // A typed key stays down.\n                filled && \"translate-y-[3px] bg-muted shadow-[0_2px_0_color-mix(in_oklab,var(--input)_55%,var(--background))]\",\n                next && \"border-ring ring-1 ring-ring\",\n                \"group-has-[input[aria-invalid=true]]/code:border-destructive\"\n              )}\n            >\n              {code[i]}\n            </span>\n          )\n        })}\n      </div>\n      <input\n        ref={input}\n        inputMode=\"numeric\"\n        autoComplete=\"one-time-code\"\n        aria-label={`Code, ${length} digits`}\n        spellCheck={false}\n        {...props}\n        type=\"text\"\n        disabled={disabled}\n        value={code}\n        onChange={(event) => change(event.target.value)}\n        onFocus={(event) => { setFocused(true); onFocus?.(event) }}\n        onBlur={(event) => { setFocused(false); onBlur?.(event) }}\n        onSelect={(event) => {\n          // Typing always continues after the last digit. Selecting everything still works.\n          const el = event.currentTarget\n          if (el.selectionStart === el.selectionEnd && el.selectionStart !== el.value.length) el.setSelectionRange(el.value.length, el.value.length)\n          onSelect?.(event)\n        }}\n        // 16px or more keeps phones from zooming in.\n        className=\"absolute inset-0 h-full w-full cursor-text bg-transparent text-base text-transparent caret-transparent outline-none selection:bg-transparent disabled:cursor-default\"\n      />\n    </div>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

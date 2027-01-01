@@ -2,10 +2,30 @@
   "name": "uihop",
   "version": "0.1.0",
   "private": true,
-  "description": "Free React components for real products: forms, charts, motion, overlays and the moments when something goes wrong.",
+  "description": "119 free, open source React components for shadcn and Tailwind CSS: forms, charts, motion, overlays, and the moments when something goes wrong.",
   "license": "MIT",
+  "homepage": "https://github.com/norup/uihop-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/norup/uihop-kit.git"
+  },
+  "bugs": "https://github.com/norup/uihop-kit/issues",
+  "keywords": [
+    "react",
+    "react-components",
+    "shadcn",
+    "shadcn-registry",
+    "tailwindcss",
+    "ui-components",
+    "accessibility",
+    "charts",
+    "animation",
+    "ai-agents"
+  ],
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test registry/*.test.ts",

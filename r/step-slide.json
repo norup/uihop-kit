@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "step-slide",
+  "title": "Step slide",
+  "type": "registry:ui",
+  "description": "Steps that come from the side they belong to, so people feel if they go on or back.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "step-slide.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useState, type ReactNode } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type StepSlideProps = {\n  /** The number of the step. A higher number comes from the end side, a lower one from the start side. */\n  step: number\n  children: ReactNode\n  className?: string\n}\n\n/** Steps that come from the side they belong to, so people feel if they go on or back. */\nexport function StepSlide({ step, children, className }: StepSlideProps) {\n  const [last, setLast] = useState({ step, from: \"\" })\n  if (step !== last.step) setLast({ step, from: step > last.step ? \"next\" : \"back\" })\n  return (\n    <div className={cn(\"overflow-x-clip\", className)}>\n      <div\n        key={step}\n        className={cn(\n          last.from && \"transition-[translate,opacity] duration-250 ease-out motion-reduce:transition-none starting:opacity-0\",\n          last.from === \"next\" && \"starting:translate-x-8 rtl:starting:-translate-x-8\",\n          last.from === \"back\" && \"starting:-translate-x-8 rtl:starting:translate-x-8\"\n        )}\n      >\n        {children}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

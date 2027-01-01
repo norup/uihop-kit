@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "segmented-control",
+  "type": "registry:ui",
+  "title": "Segmented control",
+  "description": "Switches between two to four views of the same thing. The chosen key stays down.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "navigation"
+  ],
+  "files": [
+    {
+      "path": "segmented-control.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useId, type ComponentProps, type ReactNode } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type Segment<Value extends string> = {\n  value: Value\n  /** One or two words. */\n  label: string\n  /** A 16px icon before the label. */\n  icon?: ReactNode\n}\n\nexport type SegmentedControlProps<Value extends string> = Omit<ComponentProps<\"div\">, \"onChange\" | \"defaultValue\" | \"children\"> & {\n  /** Says what changes, such as \"View\" or \"Period\". Read by screen readers. */\n  label: string\n  /** Two to four views. */\n  options: readonly Segment<Value>[]\n  /** The current view when you control it, for example from the address. */\n  value?: Value\n  defaultValue?: Value\n  onValueChange?: (value: Value) => void\n}\n\n/** Switches between two to four views of the same thing, at once. The chosen key stays down. */\nexport function SegmentedControl<Value extends string>({ label, options, value, defaultValue = options[0]?.value, onValueChange, className, ...props }: SegmentedControlProps<Value>) {\n  const name = useId()\n  return (\n    <div\n      {...props}\n      role=\"radiogroup\"\n      aria-label={label}\n      // Large text or a narrow place breaks it into rows. The keys never shrink below their words.\n      className={cn(\"flex w-fit max-w-full flex-wrap gap-x-1 gap-y-2 rounded-xl bg-muted p-1 pb-[7px] text-sm leading-5 font-medium\", className)}\n    >\n      {options.map((option) => (\n        <label\n          key={option.value}\n          className={cn(\n            \"relative flex min-h-8 max-w-full flex-auto cursor-pointer items-center justify-center gap-2 rounded-lg border border-input bg-background px-2.5 py-1 text-center text-foreground select-none pointer-coarse:min-h-11\",\n            \"shadow-[0_3px_0_color-mix(in_oklab,var(--input)_55%,var(--background))] transition-[translate,box-shadow,background-color] duration-100 motion-reduce:transition-none\",\n            \"hover:border-foreground/60 active:translate-y-0.5 active:shadow-[0_1px_0_color-mix(in_oklab,var(--input)_55%,var(--background))]\",\n            \"has-checked:translate-y-0.5 has-checked:border-[color-mix(in_oklab,var(--primary)_72%,black)] has-checked:bg-primary has-checked:text-primary-foreground forced-colors:has-checked:border-[Highlight] has-checked:shadow-[0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)]\",\n            \"has-focus-visible:z-10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring\",\n            \"[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]\"\n          )}\n        >\n          <input\n            type=\"radio\"\n            name={name}\n            value={option.value}\n            // A view is not an answer: an empty `form` keeps it out of the form around it.\n            form=\"\"\n            {...(value === undefined ? { defaultChecked: option.value === defaultValue } : { checked: option.value === value })}\n            onChange={() => onValueChange?.(option.value)}\n            className=\"absolute inset-0 size-full cursor-[inherit] appearance-none rounded-lg outline-none\"\n          />\n          {option.icon && <span aria-hidden className=\"pointer-events-none flex\">{option.icon}</span>}\n          <span className=\"pointer-events-none min-w-0 [overflow-wrap:anywhere]\">{option.label}</span>\n        </label>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

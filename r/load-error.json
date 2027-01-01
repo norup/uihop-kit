@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "load-error",
+  "type": "registry:ui",
+  "title": "Load error",
+  "description": "Stands where content would be when it did not load. Retries on request, and by itself when the connection returns.",
+  "registryDependencies": [
+    "utils",
+    "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+  ],
+  "categories": [
+    "feedback"
+  ],
+  "files": [
+    {
+      "path": "load-error.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useEffect, useRef, useState, type ReactNode } from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nexport type LoadErrorProps = {\n  /** What did not load, such as \"Your team did not load\". */\n  title: string\n  /** Why, and what the person can do. */\n  description?: ReactNode\n  /** Loads again. Return the promise, so the plug and the button can wait for it. */\n  onRetry: () => Promise<unknown> | void\n  retryLabel?: string\n  className?: string\n}\n\n/** Stands where the content would be. Tries again on its own when the browser is back online. */\nexport function LoadError({ title, description, onRetry, retryLabel = \"Try again\", className }: LoadErrorProps) {\n  const [trying, setTrying] = useState(false)\n  const [failed, setFailed] = useState(0)\n  const busy = useRef(false)\n\n  async function retry() {\n    if (busy.current) return\n    busy.current = true\n    setTrying(true)\n    try {\n      await onRetry()\n    } finally {\n      // After a success this component is usually gone, and these do nothing.\n      busy.current = false\n      setTrying(false)\n      setFailed((n) => n + 1)\n    }\n  }\n  const latest = useRef(retry)\n  useEffect(() => { latest.current = retry })\n  useEffect(() => {\n    const online = () => void latest.current()\n    window.addEventListener(\"online\", online)\n    return () => window.removeEventListener(\"online\", online)\n  }, [])\n\n  const half = \"relative flex flex-1 items-center transition-transform duration-300 ease-[cubic-bezier(.3,1.5,.5,1)] motion-reduce:transition-none\"\n  return (\n    <div data-trying={trying || undefined} className={cn(\"group/load flex min-h-72 flex-col items-center justify-center overflow-hidden rounded-xl bg-muted/60 py-10 text-foreground\", className)}>\n      {/* The cables are longer than the panel, so their ends stay hidden while the halves move. */}\n      <div aria-hidden className=\"flex w-full items-center gap-7\">\n        <div className={cn(half, \"-ml-8 group-has-[button:hover]/load:translate-x-1.5 group-data-trying/load:translate-x-5\")}>\n          <span className=\"h-1.5 flex-1 bg-foreground\" />\n          <span className=\"h-5 w-2.5 rounded-l-sm bg-foreground\" />\n          <span className=\"h-11 w-12 rounded-lg bg-primary shadow-[inset_0_-4px_0_color-mix(in_oklab,var(--primary)_72%,black)]\" />\n          <span className=\"grid gap-2.5\"><span className=\"h-1.5 w-3.5 rounded-r-full bg-foreground\" /><span className=\"h-1.5 w-3.5 rounded-r-full bg-foreground\" /></span>\n        </div>\n        <div className={cn(half, \"z-10 -mr-8 group-has-[button:hover]/load:-translate-x-1.5 group-data-trying/load:-translate-x-5.5\")}>\n          <span className=\"grid h-14 w-12 content-center gap-2.5 rounded-lg bg-foreground pl-1.5\"><span className=\"h-1.5 w-4 rounded-full bg-background/35\" /><span className=\"h-1.5 w-4 rounded-full bg-background/35\" /></span>\n          <span className=\"h-5 w-2.5 rounded-r-sm bg-foreground\" />\n          <span className=\"h-1.5 flex-1 bg-foreground\" />\n        </div>\n      </div>\n      <div className=\"mt-8 flex flex-col items-center px-5 text-center\">\n        <div role=\"alert\">\n          <h2 className=\"text-xl leading-7 font-semibold tracking-[-0.025em] text-balance\">{title}</h2>\n          {description && <p className=\"mt-1 max-w-sm text-[15px] leading-6 text-balance text-muted-foreground\">{description}</p>}\n        </div>\n        <Button className=\"mt-5\" pending={trying} onClick={retry}>{retryLabel}</Button>\n        <p role=\"status\" className=\"mt-3 min-h-5 text-sm text-muted-foreground\">{failed > 0 && !trying && (failed === 1 ? \"Tried again. It still did not load.\" : `Tried ${failed} times. It still did not load.`)}</p>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "One person or one company. Initials stand in for a picture that is loading, missing or broken.",
+  "registryDependencies": [
+    "utils",
+    "https://raw.githubusercontent.com/norup/uihop-kit/main/r/avatar-group.json"
+  ],
+  "categories": [
+    "data-display"
+  ],
+  "files": [
+    {
+      "path": "avatar.tsx",
+      "type": "registry:ui",
+      "content": "import { Avatar as Person, type AvatarProps as PersonProps } from \"@/components/ui/avatar-group\"\nimport { cn } from \"@/lib/utils\"\n\nexport type AvatarProps = PersonProps & {\n  /** A company is square and shows its whole logo. A person is round and fills the circle. */\n  kind?: \"person\" | \"company\"\n}\n\n/** \"Morning Tide GmbH\" and \"Morning Tide\" are the same company to a reader. */\nconst legalForm = /[\\s,]+(gmbh|ag|kg|ltd|limited|llc|inc|plc|as|ab|oy|bv|sa|srl|sarl)\\.?$/i\n\n/** One person or company. Initials stand in until the picture has loaded, and stay when it is missing. */\nexport function Avatar({ kind = \"person\", name, size = \"md\", className, ...props }: AvatarProps) {\n  if (kind === \"person\") return <Person name={name} size={size} className={className} {...props} />\n  return (\n    <Person\n      name={name.trim().replace(legalForm, \"\").split(/\\s+/).slice(0, 2).join(\" \")}\n      size={size}\n      aria-label={name}\n      className={cn(size === \"sm\" ? \"rounded-[5px]\" : \"rounded-lg\", props.src && \"border border-border [&_img]:bg-white [&_img]:object-contain\", className)}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "name": "progress",
+  "title": "Progress",
+  "type": "registry:ui",
+  "description": "How far one task is, with words for what is happening. For a known and an unknown length, and it keeps its place when the task stops.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "feedback"
+  ],
+  "files": [
+    {
+      "path": "progress.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useId, type ReactNode } from \"react\"\nimport { Progress as Base } from \"@base-ui/react/progress\"\nimport { CircleAlert } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type ProgressProps = {\n  /** What is happening now, such as \"Uploading photos\". Screen readers hear it again when it changes. */\n  label: string\n  /** How much is done. `null` when nobody can tell how long it takes. */\n  value: number | null\n  max?: number\n  /** Something that changes often, such as \"3 of 8 photos\". It is not read out each time. */\n  detail?: ReactNode\n  /** Why it stopped, and what is safe. The bar stays where it was. */\n  error?: ReactNode\n  /** For the percentage. */\n  locale?: string\n  className?: string\n}\n\nconst motion = \"@keyframes progress-walk { to { translate: var(--walk) } }\"\n\n/** How far one task is, in words and as a bar. */\nexport function Progress({ label, value, max = 100, detail, error, locale = \"en\", className }: ProgressProps) {\n  const id = useId()\n  const known = value !== null\n  // 99.6% is not finished yet, so it must not say 100%.\n  const share = known && max > 0 ? Math.min(Math.max(value / max, 0), 1) : 0\n  const percent = new Intl.NumberFormat(locale, { style: \"percent\" }).format(Math.floor(share * 100 + 1e-9) / 100)\n  return (\n    <Base.Root aria-labelledby={id} value={known ? share * 100 : null} getAriaValueText={() => (known ? percent : label)} className={cn(\"w-full min-w-0 text-foreground\", className)}>\n      <div className=\"flex items-baseline justify-between gap-4\">\n        <Base.Label id={id} className=\"min-w-0 text-[15px] leading-6 font-medium [overflow-wrap:anywhere]\">{label}</Base.Label>\n        {known && <span aria-hidden className=\"text-[15px] leading-6 font-medium tabular-nums\">{percent}</span>}\n      </div>\n      <Base.Track className=\"relative mt-2 h-3 rounded-[4px] border border-input bg-muted\">\n        {known ? (\n          share > 0 && (\n            <span\n              // Two pixels for the border of the track, so that 100% reaches its end.\n              style={{ width: `calc(${share * 100}% + 2px)` }}\n              className={cn(\n                \"absolute -inset-y-px -start-px min-w-1 rounded-[4px] transition-[width] duration-200 motion-reduce:transition-none\",\n                error ? \"bg-muted-foreground\" : \"bg-primary shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground))]\"\n              )}\n            />\n          )\n        ) : (\n          !error && (\n            <>\n              <style href=\"uihop-progress\" precedence=\"default\">{motion}</style>\n              {/* A key that walks from end to end. It never looks like an amount. */}\n              <span className=\"absolute start-0 -top-1 h-4 w-[28%] [--walk:257.14%] rtl:[--walk:-257.14%] animate-[progress-walk_1.1s_ease-in-out_infinite_alternate] rounded-[4px] bg-primary shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground)),0_3px_0_color-mix(in_oklab,var(--primary)_60%,var(--foreground))] motion-reduce:start-[36%] motion-reduce:animate-none\" />\n            </>\n          )\n        )}\n      </Base.Track>\n      {detail && !error && <p className=\"mt-2 text-sm leading-5 text-muted-foreground tabular-nums\">{detail}</p>}\n      <p role=\"status\" className=\"sr-only\">{error ? \"\" : label}</p>\n      <div role=\"alert\">\n        {error && (\n          <p className=\"mt-2 flex gap-1.5 text-sm leading-5 text-destructive\">\n            <CircleAlert aria-hidden className=\"mt-0.5 size-4 shrink-0 stroke-[1.75]\" />\n            <span className=\"min-w-0\">{error}</span>\n          </p>\n        )}\n      </div>\n    </Base.Root>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

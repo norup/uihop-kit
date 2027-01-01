@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "private-text",
+  "type": "registry:ui",
+  "title": "Private text",
+  "description": "Text in which personal data is covered. Each bar says what kind of thing is under it, so the sentence still makes sense.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "data-display"
+  ],
+  "files": [
+    {
+      "path": "private-text.tsx",
+      "type": "registry:ui",
+      "content": "import type { ComponentProps } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst english = {\n  name: \"name\",\n  email: \"email\",\n  phone: \"phone\",\n  address: \"address\",\n  account: \"account\",\n  other: \"private\",\n  /** Screen readers hear this in place of the bar. */\n  hidden: (kind: string) => `${kind} hidden`,\n}\n\nexport type PrivateKind = Exclude<keyof typeof english, \"hidden\">\n/** Leave the value out on your server and send only its kind. What reaches the browser is not private any more. */\nexport type PrivatePart = { hidden: PrivateKind }\n\nexport type PrivateTextProps = Omit<ComponentProps<\"span\">, \"children\"> & {\n  /** Plain text, or pieces of text with hidden parts between them. */\n  text: string | readonly (string | PrivatePart)[]\n  /** Replace any text, for example to translate it. */\n  messages?: Partial<typeof english>\n}\n\n/** Text in which personal data is covered. Each bar says what kind of thing is under it, so the sentence still makes sense. */\nexport function PrivateText({ text, messages, className, ...props }: PrivateTextProps) {\n  const words = { ...english, ...messages }\n  return (\n    <span dir=\"auto\" className={cn(\"[overflow-wrap:anywhere]\", className)} {...props}>\n      {typeof text === \"string\" ? text : text.map((part, index) =>\n        typeof part === \"string\" ? part : (\n          <span key={index} data-hidden={part.hidden} className=\"mx-px inline-block max-w-full rounded-[3px] bg-foreground px-1.5 align-baseline text-[0.8em] leading-[1.45] font-medium text-background\">\n            <span aria-hidden>{words[part.hidden]}</span>\n            <span className=\"sr-only\">{words.hidden(words[part.hidden])}</span>\n          </span>\n        )\n      )}\n    </span>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

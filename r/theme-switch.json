@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "name": "theme-switch",
+  "type": "registry:ui",
+  "title": "Theme switch",
+  "description": "Light, dark, or the same as the computer. No extra package, and the page never starts in the wrong theme.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "actions"
+  ],
+  "files": [
+    {
+      "path": "theme-switch.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useId, useSyncExternalStore } from \"react\"\nimport { Monitor, Moon, Sun } from \"lucide-react\"\n\nimport { themeKey } from \"@/components/ui/theme-script\"\nimport { cn } from \"@/lib/utils\"\n\nexport type Theme = \"light\" | \"dark\" | \"system\"\n\nfunction read(): Theme {\n  try {\n    const saved = localStorage.getItem(themeKey)\n    return saved === \"light\" || saved === \"dark\" ? saved : \"system\"\n  } catch {\n    return \"system\"\n  }\n}\nfunction save(theme: Theme) {\n  try {\n    if (theme === \"system\") localStorage.removeItem(themeKey)\n    else localStorage.setItem(themeKey, theme)\n  } catch {\n    // Storage is blocked. The page then stays with the computer.\n  }\n  window.dispatchEvent(new Event(\"themechange\"))\n}\nfunction subscribe(changed: () => void) {\n  window.addEventListener(\"storage\", changed)\n  window.addEventListener(\"themechange\", changed)\n  return () => {\n    window.removeEventListener(\"storage\", changed)\n    window.removeEventListener(\"themechange\", changed)\n  }\n}\n\nconst english = { label: \"Theme\", light: \"Light\", dark: \"Dark\", system: \"System\" }\nconst icons = { light: Sun, dark: Moon, system: Monitor }\n\nexport type ThemeSwitchProps = {\n  /** Only when you keep the choice yourself. Then the switch does not touch the page. */\n  value?: Theme\n  onValueChange?: (theme: Theme) => void\n  /** Replace any text, for example to translate it. */\n  messages?: Partial<typeof english>\n  className?: string\n}\n\n/** Light, dark, or the same as the computer. Needs `ThemeScript` in the root layout. */\nexport function ThemeSwitch({ value, onValueChange, messages, className }: ThemeSwitchProps) {\n  const t = { ...english, ...messages }\n  const name = useId()\n  // The server does not know the choice, so nothing is down until the browser has read it.\n  const saved = useSyncExternalStore<Theme | null>(subscribe, read, () => null)\n  const chosen = value ?? saved\n  return (\n    <fieldset className={cn(\"inline-flex max-w-full min-w-0 flex-wrap gap-1 rounded-lg bg-muted p-1 pb-[5px]\", className)}>\n      <legend className=\"sr-only\">{t.label}</legend>\n      {([\"light\", \"dark\", \"system\"] as const).map((theme) => {\n        const Icon = icons[theme]\n        return (\n          <label key={theme} className=\"relative flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-sm font-medium text-foreground transition-colors duration-100 hover:bg-foreground/5 has-checked:bg-primary has-checked:text-primary-foreground forced-colors:has-checked:bg-[Highlight] forced-colors:has-checked:text-[HighlightText] forced-colors:has-checked:forced-color-adjust-none has-checked:shadow-[0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring motion-reduce:transition-none pointer-coarse:h-11\">\n            <input\n              type=\"radio\"\n              name={name}\n              checked={chosen === theme}\n              onChange={() => { if (value === undefined) save(theme); onValueChange?.(theme) }}\n              className=\"absolute inset-0 size-full cursor-pointer appearance-none rounded-md outline-none\"\n            />\n            <Icon aria-hidden className=\"size-4 shrink-0 stroke-[1.75]\" />\n            {t[theme]}\n          </label>\n        )\n      })}\n    </fieldset>\n  )\n}\n"
+    },
+    {
+      "path": "theme-script.tsx",
+      "type": "registry:ui",
+      "content": "/** The choice is stored under this name. Without an entry the page follows the computer. */\nexport const themeKey = \"theme\"\n\n// Runs before the first paint and keeps running: it follows the computer, other tabs and the switch.\nconst code = `(function(){var d=document.documentElement,m=matchMedia(\"(prefers-color-scheme: dark)\");function a(){var t;try{t=localStorage.getItem(\"${themeKey}\")}catch(e){}var k=t===\"dark\"||(t!==\"light\"&&m.matches);d.classList.toggle(\"dark\",k);d.style.colorScheme=k?\"dark\":\"light\"}a();m.addEventListener(\"change\",a);addEventListener(\"storage\",a);addEventListener(\"themechange\",a)})()`\n\n/** Put it first in <body> of the root layout, and suppressHydrationWarning on <html>. Then the page never starts in the wrong theme. */\nexport function ThemeScript({ nonce }: { nonce?: string }) {\n  return <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: code }} />\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

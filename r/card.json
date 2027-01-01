@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "card",
+  "type": "registry:ui",
+  "title": "Card",
+  "description": "One thing that people can recognise, open or act on. The whole card opens it, and its buttons still work.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "data-display"
+  ],
+  "files": [
+    {
+      "path": "card.tsx",
+      "type": "registry:ui",
+      "content": "import { useId, type ReactNode } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type CardProps = {\n  /** The name of the thing. A link or button in here opens it from anywhere on the card. */\n  title: ReactNode\n  /** One line that tells it apart from the others. */\n  detail?: ReactNode\n  /** A status or a number at the end of the title row. */\n  end?: ReactNode\n  /** What a person needs to decide if this is the one. */\n  children?: ReactNode\n  /** Buttons for this thing. They work on their own when the whole card opens it. */\n  actions?: ReactNode\n  /** Level of the heading, so that it fits under yours. */\n  level?: 2 | 3 | 4\n  className?: string\n}\n\n/** One thing that people can recognise, open or act on. */\nexport function Card({ title, detail, end, children, actions, level = 3, className }: CardProps) {\n  const id = useId()\n  const Heading = `h${level}` as const\n  return (\n    <article\n      aria-labelledby={id}\n      className={cn(\n        \"relative flex w-full min-w-0 flex-col rounded-xl border border-border bg-card p-4 text-[0.9375rem] leading-6 text-card-foreground\",\n        \"has-[[data-card-title]_:is(a,button):hover]:border-foreground/40 has-[[data-card-title]_:focus-visible]:outline-2 has-[[data-card-title]_:focus-visible]:outline-offset-2 has-[[data-card-title]_:focus-visible]:outline-ring\",\n        className\n      )}\n    >\n      <div className=\"flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5\">\n        <div className=\"min-w-0 flex-[1_1_9rem] [overflow-wrap:anywhere]\">\n          <Heading\n            id={id}\n            data-card-title\n            className=\"font-semibold tracking-[-0.015em] [&_:is(a,button)]:text-start [&_:is(a,button)]:outline-none [&_:is(a,button)]:after:absolute [&_:is(a,button)]:after:inset-0 [&_:is(a,button)]:after:rounded-xl\"\n          >\n            {title}\n          </Heading>\n          {detail && <p className=\"text-sm leading-5 text-muted-foreground\">{detail}</p>}\n        </div>\n        {end}\n      </div>\n      {children && <div className=\"mt-3 min-w-0 [overflow-wrap:anywhere]\">{children}</div>}\n      {/* At the bottom, so buttons line up when cards stand side by side. */}\n      {actions && <div className=\"mt-auto flex flex-wrap gap-2 pt-4 [&>*]:relative\">{actions}</div>}\n    </article>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

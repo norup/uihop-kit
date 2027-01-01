@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "swap",
+  "title": "Swap",
+  "type": "registry:ui",
+  "description": "One text or icon takes the place of another, such as Copy and Copied. Nothing around it moves.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "swap.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type SwapProps<Name extends string> = {\n  /** Everything that can stand here, by name. */\n  options: Record<Name, ReactNode>\n  /** The name of the one to show. */\n  show: NoInfer<Name>\n  className?: string\n}\n\n/** One text or icon takes the place of another. The room is as large as the largest, so nothing around it moves. */\nexport function Swap<Name extends string>({ options, show, className }: SwapProps<Name>) {\n  const names = Object.keys(options) as Name[]\n  const now = names.indexOf(show)\n  return (\n    <span className={cn(\"inline-grid items-center justify-items-center align-bottom\", className)}>\n      {names.map((name, i) => (\n        <span\n          key={name}\n          aria-hidden={i !== now || undefined}\n          inert={i !== now}\n          className={cn(\n            \"col-start-1 row-start-1 inline-flex items-center gap-2 transition-[opacity,translate,visibility] duration-150 ease-out motion-reduce:transition-none\",\n            // Earlier ones wait above, later ones below. So going back also looks like going back.\n            i !== now && [\"invisible opacity-0\", i < now ? \"-translate-y-1.5\" : \"translate-y-1.5\"]\n          )}\n        >\n          {options[name]}\n        </span>\n      ))}\n    </span>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

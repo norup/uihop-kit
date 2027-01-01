@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "name": "context-list",
+  "type": "registry:ui",
+  "title": "Context list",
+  "description": "What the agent can see with the next message. Each entry can be removed, and an entry it cannot read says so.",
+  "registryDependencies": [
+    "utils",
+    "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+  ],
+  "categories": [
+    "ai-workspace"
+  ],
+  "files": [
+    {
+      "path": "context-list.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useEffect, useId, useRef, useState, type ReactNode } from \"react\"\nimport { X } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nconst english = {\n  title: \"The agent can see\",\n  empty: \"Only your message.\",\n  remove: (label: string) => `Remove ${label}`,\n  removed: (label: string) => `${label} removed. The agent cannot see it.`,\n  always: \"Always included\",\n  more: (count: number) => `Show ${count} more`,\n}\n\nexport type ContextItem = {\n  id: string\n  /** As the person knows it: \"Kestrel, work list\". */\n  label: string\n  /** Which part: \"Pages 1 to 3\", \"Today, 09:40\". */\n  detail?: string\n  /** The agent cannot read it. Say why: \"Needs a password\". */\n  problem?: string\n  /** Rules that always go with a message. They have no remove button. */\n  always?: boolean\n}\n\nexport type ContextListProps = {\n  /** Everything that goes to the agent with the next message. Leave nothing out. */\n  items: readonly ContextItem[]\n  onRemove: (id: string) => void\n  /** For example a button that adds a file. */\n  children?: ReactNode\n  /** Replace any text, for example to translate it. */\n  messages?: Partial<typeof english>\n  className?: string\n}\n\nconst first = 5\n\n/** What the agent gets with the next message. Each entry can be taken away. */\nexport function ContextList({ items, onRemove, children, messages, className }: ContextListProps) {\n  const t = { ...english, ...messages }\n  const id = useId()\n  const [open, setOpen] = useState(false)\n  const [news, setNews] = useState(\"\")\n  const root = useRef<HTMLElement>(null)\n  const next = useRef(-1)\n  // One hidden entry is not worth a button.\n  const shown = open || items.length <= first + 1 ? items : items.slice(0, first)\n\n  // The pressed button is gone. Focus goes to the next one, or to the list when none is left.\n  useEffect(() => {\n    if (next.current < 0) return\n    const left = root.current?.querySelectorAll<HTMLElement>(\"[data-remove]\")\n    const target = left?.[Math.min(next.current, left.length - 1)] ?? root.current\n    target?.focus()\n    next.current = -1\n  }, [items])\n\n  return (\n    <section ref={root} tabIndex={-1} aria-labelledby={id} className={cn(\"w-full min-w-0 text-foreground outline-none\", className)}>\n      <h3 id={id} className=\"text-sm leading-5 font-semibold\">{t.title}</h3>\n      {items.length === 0 ? <p className=\"mt-1.5 text-[0.9375rem] leading-6 text-muted-foreground\">{t.empty}</p> : (\n        <ul className=\"mt-1.5 divide-y divide-border border-y border-border\">\n          {shown.map((item) => (\n            <li key={item.id} className=\"flex min-h-11 items-center gap-3 py-1.5\">\n              <span className=\"flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 text-[0.9375rem] leading-6 [overflow-wrap:anywhere]\">\n                <bdi className={cn(\"font-medium\", item.problem && \"line-through decoration-destructive\")}>{item.label}</bdi>\n                {(item.problem || item.detail || item.always) && <span className={cn(\"text-sm\", item.problem ? \"text-destructive\" : \"text-muted-foreground\")}>{item.problem ?? item.detail ?? t.always}</span>}\n              </span>\n              {!item.always && (\n                <button\n                  type=\"button\"\n                  data-remove\n                  aria-label={t.remove(item.label)}\n                  onClick={(event) => {\n                    next.current = [...root.current!.querySelectorAll(\"[data-remove]\")].indexOf(event.currentTarget)\n                    setNews(t.removed(item.label))\n                    onRemove(item.id)\n                  }}\n                  className=\"grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:size-11\"\n                >\n                  <X aria-hidden className=\"size-4 stroke-[1.75]\" />\n                </button>\n              )}\n            </li>\n          ))}\n        </ul>\n      )}\n      <div className=\"mt-2 flex flex-wrap gap-2 empty:hidden\">\n        {shown.length < items.length && <Button variant=\"ghost\" size=\"sm\" className=\"-ms-3 pointer-coarse:h-11\" onClick={() => {\n          // This button goes away. Focus moves to the first entry it brought.\n          const before = root.current!.querySelectorAll(\"[data-remove]\").length\n          next.current = -1\n          setOpen(true)\n          requestAnimationFrame(() => (root.current?.querySelectorAll<HTMLElement>(\"[data-remove]\")[before] ?? root.current)?.focus())\n        }}>{t.more(items.length - shown.length)}</Button>}\n        {children}\n      </div>\n      <p role=\"status\" className=\"sr-only\">{news}</p>\n    </section>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

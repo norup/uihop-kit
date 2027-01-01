@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "code-block",
+  "type": "registry:ui",
+  "title": "Code block",
+  "description": "Code to read and take, with a copy button and marked lines. No highlighting library.",
+  "registryDependencies": [
+    "utils",
+    "https://raw.githubusercontent.com/norup/uihop-kit/main/r/copy-button.json"
+  ],
+  "categories": [
+    "data-display"
+  ],
+  "files": [
+    {
+      "path": "code-block.tsx",
+      "type": "registry:ui",
+      "content": "import { CopyButton } from \"@/components/ui/copy-button\"\nimport { cn } from \"@/lib/utils\"\n\nconst english = {\n  copy: \"Copy\",\n  /** Read aloud before the code, because a coloured line says nothing to a screen reader. */\n  marked: (lines: string) => `Marked lines: ${lines}`,\n}\n\nexport type CodeBlockProps = {\n  /** Plain text. It is shown and copied exactly as it is. */\n  code: string\n  /** The file name, or where to run it, such as \"Terminal\". */\n  title: string\n  /** The lines to look at, counted from 1. */\n  marked?: readonly number[]\n  /** Replace any text, for example to translate it. */\n  messages?: Partial<typeof english>\n  className?: string\n}\n\n/** Code to read and take. Marked lines stand out like lines under a marker pen. */\nexport function CodeBlock({ code, title, marked = [], messages, className }: CodeBlockProps) {\n  const t = { ...english, ...messages }\n  const lines = code.replace(/\\r?\\n$/, \"\").split(/\\r?\\n/)\n  return (\n    <figure className={cn(\"w-full min-w-0 overflow-hidden rounded-xl border border-border bg-card text-card-foreground\", className)}>\n      <figcaption className=\"flex items-center gap-3 border-b border-border py-1.5 ps-4 pe-1.5\">\n        <span className=\"min-w-0 flex-1 text-[0.8125rem] leading-5 font-medium [overflow-wrap:anywhere]\">{title}</span>\n        <CopyButton value={code} label={t.copy} variant=\"ghost\" />\n      </figcaption>\n      {marked.length > 0 && <p className=\"sr-only\">{t.marked(marked.join(\", \"))}</p>}\n      {/* Focusable, so that the arrow keys can move long lines. Code reads left to right in every language. */}\n      <pre tabIndex={0} role=\"region\" aria-label={title} dir=\"ltr\" className=\"overflow-x-auto py-3 text-left font-mono text-[0.8125rem] leading-6 outline-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset\">\n        <code className=\"block w-fit min-w-full\">\n          {lines.map((line, index) => {\n            const Line = marked.includes(index + 1) ? \"mark\" : \"span\"\n            return (\n              <Line key={index} className={cn(\"block border-l-4 border-transparent bg-transparent pr-4 pl-3 text-inherit\", Line === \"mark\" && \"border-primary bg-primary/15\")}>\n                {line + \"\\n\"}\n              </Line>\n            )\n          })}\n        </code>\n      </pre>\n    </figure>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "name": "copy-button",
+  "type": "registry:ui",
+  "title": "Copy button",
+  "description": "Copies and says so. When the browser refuses, it opens the text already selected, so nobody is stuck.",
+  "registryDependencies": [
+    "utils",
+    "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+    "https://raw.githubusercontent.com/norup/uihop-kit/main/r/popover.json"
+  ],
+  "categories": [
+    "actions"
+  ],
+  "files": [
+    {
+      "path": "copy-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useEffect, useRef, useState } from \"react\"\nimport { Check, Copy } from \"lucide-react\"\n\nimport { Button, type ButtonProps } from \"@/components/ui/button\"\nimport { Popover, PopoverContent, PopoverTrigger } from \"@/components/ui/popover\"\nimport { cn } from \"@/lib/utils\"\n\nconst english = {\n  copied: \"Copied\",\n  refused: \"Your browser did not allow copying\",\n  /** Under the title, above the selected text. */\n  byHand: \"The text is selected. Copy it from here.\",\n}\n\nexport type CopyButtonProps = Omit<ButtonProps, \"value\" | \"children\" | \"onClick\" | \"pending\"> & {\n  /** The exact text that is copied. */\n  value: string\n  /** Say what is copied when several of these are near each other: \"Copy IBAN\". */\n  label?: string\n  /** Shows only the icon. The label is still read aloud. */\n  iconOnly?: boolean\n  /** Replace any text, for example to translate it. */\n  messages?: Partial<typeof english>\n}\n\n/** Copies, and says so on the button. When the browser refuses, it opens the text, already selected. */\nexport function CopyButton({ value, label = \"Copy\", iconOnly, messages, variant, size, className, ...props }: CopyButtonProps) {\n  const t = { ...english, ...messages }\n  const [copied, setCopied] = useState(false)\n  const [refused, setRefused] = useState(false)\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)\n  const text = useRef<HTMLTextAreaElement>(null)\n  useEffect(() => () => clearTimeout(timer.current), [])\n\n  function done() {\n    setCopied(true)\n    setRefused(false)\n    clearTimeout(timer.current)\n    timer.current = setTimeout(() => setCopied(false), 2000)\n  }\n  async function copy() {\n    try {\n      // Missing on pages without https, and refused in some frames and company browsers.\n      await navigator.clipboard.writeText(value)\n      done()\n    } catch {\n      setCopied(false)\n      setRefused(true)\n    }\n  }\n\n  // Both faces lie on each other, so the button does not change its width.\n  const face = (shown: boolean) => cn(\"col-start-1 row-start-1 inline-flex items-center justify-center gap-2\", !shown && \"invisible\")\n  const word = iconOnly ? \"sr-only\" : undefined\n  return (\n    <>\n      <Popover open={refused} onOpenChange={(open) => { if (!open) setRefused(false) }}>\n        <PopoverTrigger\n          render={\n            <Button\n              {...props}\n              variant={variant ?? (iconOnly ? \"ghost\" : \"secondary\")}\n              size={size ?? (iconOnly ? \"icon-sm\" : \"sm\")}\n              className={cn(iconOnly && \"pointer-coarse:size-10\", className)}\n            />\n          }\n          onClick={copy}\n          aria-haspopup={undefined}\n          aria-expanded={undefined}\n        >\n          <span className=\"grid\">\n            <span className={face(!copied)}><Copy aria-hidden /><span className={word}>{label}</span></span>\n            <span className={face(copied)}><Check aria-hidden /><span className={word}>{t.copied}</span></span>\n          </span>\n        </PopoverTrigger>\n        <PopoverContent title={t.refused} description={t.byHand} initialFocus={text}>\n          <textarea\n            ref={text}\n            readOnly\n            value={value}\n            dir=\"auto\"\n            rows={Math.min(6, Math.max(2, value.split(\"\\n\").length))}\n            aria-label={label}\n            onFocus={(event) => event.currentTarget.select()}\n            // Copying by hand counts too.\n            onCopy={() => setTimeout(done)}\n            className=\"block w-full resize-none rounded-lg border border-input bg-background px-3 py-2 font-mono text-base leading-6 text-foreground outline-none selection:bg-primary selection:text-primary-foreground focus:border-ring focus:ring-1 focus:ring-ring sm:pointer-fine:text-[0.8125rem] sm:leading-5\"\n          />\n        </PopoverContent>\n      </Popover>\n      <span role=\"status\" className=\"sr-only\">{copied ? t.copied : \"\"}</span>\n    </>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

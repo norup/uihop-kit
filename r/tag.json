@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "name": "tag",
+  "type": "registry:ui",
+  "title": "Tag",
+  "description": "A word that people gave to a thing. Plain, removable, or a key that filters.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "data-display"
+  ],
+  "files": [
+    {
+      "path": "tag.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport type { MouseEvent } from \"react\"\nimport { X } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype Shared = { label: string; className?: string }\n\nexport type TagProps = Shared &\n  (\n    | {\n        /** Shows a remove button after the label. */\n        onRemove?: () => void\n        /** The name of that button. */\n        removeLabel?: (label: string) => string\n        pressed?: never\n        onPressedChange?: never\n      }\n    | {\n        /** Makes the tag a filter. A pressed one stays down. */\n        pressed: boolean\n        onPressedChange: (pressed: boolean) => void\n        onRemove?: never\n        removeLabel?: never\n      }\n  )\n\nconst focus = \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\"\n\n/** A word that people gave to a thing. Plain, removable, or a key that filters. */\nexport function Tag({ label, className, pressed, onPressedChange, onRemove, removeLabel = (name) => `Remove ${name}` }: TagProps) {\n  if (onPressedChange)\n    return (\n      <button\n        type=\"button\"\n        aria-pressed={pressed}\n        onClick={() => onPressedChange(!pressed)}\n        className={cn(\n          \"mb-[3px] inline-flex min-h-8 max-w-full items-center rounded-md border px-2.5 py-1 text-start text-sm leading-5 font-medium select-none [overflow-wrap:anywhere] pointer-coarse:min-h-10\",\n          \"transition-[translate,box-shadow] duration-100 motion-reduce:transition-none\",\n          pressed\n            ? \"translate-y-[2px] border-transparent bg-primary text-primary-foreground shadow-[0_1px_0_color-mix(in_oklab,var(--primary)_72%,black)]\"\n            : \"border-input bg-background text-foreground shadow-[0_3px_0_color-mix(in_oklab,var(--input)_55%,var(--background))] hover:border-foreground/60 active:translate-y-[2px] active:shadow-[0_1px_0_color-mix(in_oklab,var(--input)_55%,var(--background))]\",\n          focus,\n          className\n        )}\n      >\n        <bdi>{label}</bdi>\n      </button>\n    )\n\n  function remove(event: MouseEvent<HTMLButtonElement>) {\n    // This button is about to go. The focus moves to a neighbour, so a keyboard user can continue.\n    const all = [...(event.currentTarget.closest(\"ul, ol, [role=group]\")?.querySelectorAll<HTMLElement>(\"[data-tag-remove]\") ?? [])]\n    const at = all.indexOf(event.currentTarget)\n    ;(all[at + 1] ?? all[at - 1])?.focus()\n    onRemove?.()\n  }\n  return (\n    <span className={cn(\"inline-flex max-w-full items-stretch rounded-md bg-muted text-sm leading-5 font-medium text-foreground\", className)}>\n      <bdi className={cn(\"min-w-0 py-1 ps-2.5 [overflow-wrap:anywhere]\", onRemove ? \"pe-0.5 pointer-coarse:py-2\" : \"pe-2.5\")}>{label}</bdi>\n      {onRemove && (\n        <button\n          type=\"button\"\n          data-tag-remove\n          aria-label={removeLabel(label)}\n          onClick={remove}\n          className={cn(\"grid w-7 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-foreground/10 hover:text-foreground pointer-coarse:w-10\", focus)}\n        >\n          <X aria-hidden className=\"size-3.5\" />\n        </button>\n      )}\n    </span>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

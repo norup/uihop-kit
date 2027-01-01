@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "name": "radio-cards",
+  "type": "registry:ui",
+  "title": "Radio cards",
+  "description": "One choice from a few options that need a title and an explanation.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "forms"
+  ],
+  "files": [
+    {
+      "path": "radio-cards.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useId, type ComponentProps, type ReactNode } from \"react\"\nimport { CircleAlert } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type RadioCardOption = {\n  value: string\n  title: ReactNode\n  description?: ReactNode\n  /** A short fact on the right, such as a price. */\n  detail?: ReactNode\n  /** Say why in `description`. */\n  disabled?: boolean\n}\n\nexport type RadioCardsProps = Omit<ComponentProps<\"fieldset\">, \"onChange\" | \"defaultValue\" | \"children\" | \"name\"> & {\n  label: ReactNode\n  hint?: ReactNode\n  /** What to do next, for example \"Choose a place to continue.\" */\n  error?: ReactNode\n  options: readonly RadioCardOption[]\n  /** Sends the chosen value with a form. */\n  name?: string\n  /** The chosen value when you control it. `null` means nothing is chosen. */\n  value?: string | null\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  required?: boolean\n}\n\n/** One choice from two to five options that need an explanation. Uses native radio buttons. */\nexport function RadioCards({ label, hint, error, options, name, value, defaultValue, onValueChange, required, className, ...props }: RadioCardsProps) {\n  const id = useId()\n  return (\n    <fieldset\n      {...props}\n      role=\"radiogroup\"\n      aria-invalid={error ? true : undefined}\n      aria-required={required || undefined}\n      aria-describedby={error || hint ? `${id}-message` : undefined}\n      className={cn(\"min-w-0 disabled:opacity-60\", className)}\n    >\n      <legend className=\"text-sm leading-5 font-medium text-foreground\">{label}</legend>\n      {hint && !error && <p id={`${id}-message`} className=\"mt-1 text-sm leading-5 text-muted-foreground\">{hint}</p>}\n      <div className=\"mt-2 grid gap-2\">\n        {options.map((option, index) => (\n          <label\n            key={option.value}\n            className={cn(\n              \"flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-background px-4 py-3 transition-colors duration-100\",\n              \"hover:border-input has-checked:border-[color-mix(in_oklab,var(--primary)_72%,black)] has-checked:bg-primary/10\",\n              \"has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring\",\n              \"has-disabled:cursor-not-allowed has-disabled:border-dashed has-disabled:hover:border-border\"\n            )}\n          >\n            <input\n              type=\"radio\"\n              name={name ?? id}\n              value={option.value}\n              required={required}\n              disabled={option.disabled}\n              aria-labelledby={`${id}-${index}-title${option.detail != null ? ` ${id}-${index}-detail` : \"\"}`}\n              aria-describedby={option.description != null ? `${id}-${index}-description` : undefined}\n              {...(value === undefined ? { defaultChecked: option.value === defaultValue } : { checked: option.value === value })}\n              onChange={() => onValueChange?.(option.value)}\n              className=\"relative mt-px size-[18px] shrink-0 cursor-pointer appearance-none rounded-full border border-input bg-background outline-none before:absolute before:inset-1 before:rounded-full before:bg-primary-foreground forced-colors:before:bg-[CanvasText] before:opacity-0 checked:border-[color-mix(in_oklab,var(--primary)_72%,black)] checked:bg-primary checked:before:opacity-100 disabled:cursor-not-allowed disabled:bg-muted\"\n            />\n            <span className=\"min-w-0 flex-1 text-sm leading-5\">\n              <span className=\"flex flex-wrap items-baseline justify-between gap-x-4\">\n                <span id={`${id}-${index}-title`} className={cn(\"font-medium\", option.disabled ? \"text-muted-foreground\" : \"text-foreground\")}>{option.title}</span>\n                {option.detail != null && <span id={`${id}-${index}-detail`} className={cn(\"tabular-nums\", option.disabled ? \"text-muted-foreground\" : \"text-foreground\")}>{option.detail}</span>}\n              </span>\n              {option.description != null && <span id={`${id}-${index}-description`} className=\"mt-0.5 block text-[13px] text-muted-foreground\">{option.description}</span>}\n            </span>\n          </label>\n        ))}\n      </div>\n      <div aria-live=\"polite\">\n        {error && (\n          <p id={`${id}-message`} className=\"mt-2 flex gap-1.5 text-sm leading-5 text-destructive\">\n            <CircleAlert aria-hidden className=\"mt-0.5 size-4 shrink-0 stroke-[1.75]\" />\n            <span className=\"min-w-0\">{error}</span>\n          </p>\n        )}\n      </div>\n    </fieldset>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

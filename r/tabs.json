@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Tabs with an indicator that slides to the selected one. The row scrolls sideways on narrow screens.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "navigation"
+  ],
+  "files": [
+    {
+      "path": "tabs.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport type { ComponentProps } from \"react\"\nimport { Tabs as Base } from \"@base-ui/react/tabs\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** Marks the sides where more tabs are hidden, so that the edge can fade. */\nfunction watchEdges(scroller: HTMLDivElement | null) {\n  if (!scroller) return\n  const update = () => {\n    const left = Math.abs(scroller.scrollLeft)\n    const rest = scroller.scrollWidth - scroller.clientWidth - left\n    const rtl = getComputedStyle(scroller).direction === \"rtl\"\n    scroller.toggleAttribute(\"data-more-left\", (rtl ? rest : left) > 1)\n    scroller.toggleAttribute(\"data-more-right\", (rtl ? left : rest) > 1)\n  }\n  const observer = new ResizeObserver(update)\n  observer.observe(scroller)\n  if (scroller.firstElementChild) observer.observe(scroller.firstElementChild)\n  scroller.addEventListener(\"scroll\", update, { passive: true })\n  return () => {\n    observer.disconnect()\n    scroller.removeEventListener(\"scroll\", update)\n  }\n}\n\ntype Styled<T> = Omit<T, \"className\"> & { className?: string }\n\n/** Holds the selected tab. Use `defaultValue`, or `value` with `onValueChange`. */\nexport function Tabs({ className, ...props }: Styled<Omit<ComponentProps<typeof Base.Root>, \"orientation\">>) {\n  return <Base.Root className={cn(\"w-full min-w-0\", className)} {...props} />\n}\n\n/** The row of tabs. It scrolls sideways when it does not fit. Give it an `aria-label`. */\nexport function TabsList({ className, children, ...props }: Styled<ComponentProps<typeof Base.List>>) {\n  return (\n    <div\n      ref={watchEdges}\n      className=\"overflow-x-auto overscroll-x-contain [mask-image:linear-gradient(to_right,transparent,black_var(--fade-left,0px),black_calc(100%_-_var(--fade-right,0px)),transparent)] [scrollbar-width:none] data-more-left:[--fade-left:2.5rem] data-more-right:[--fade-right:2.5rem]\"\n    >\n      <Base.List\n        activateOnFocus\n        className={cn(\"relative flex w-max min-w-full gap-1 border-b border-border\", className)}\n        {...props}\n      >\n        {children}\n        <Base.Indicator className=\"absolute bottom-0 left-0 h-[3px] w-(--active-tab-width) translate-x-(--active-tab-left) rounded-t-full bg-primary transition-[translate,width] duration-150 ease-out motion-reduce:transition-none\" />\n      </Base.List>\n    </div>\n  )\n}\n\nexport function TabsTab({ className, ...props }: Styled<ComponentProps<typeof Base.Tab>>) {\n  return (\n    <Base.Tab\n      className={cn(\n        \"flex h-11 shrink-0 scroll-mx-10 items-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap text-muted-foreground select-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 data-active:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function TabsPanel({ className, ...props }: Styled<ComponentProps<typeof Base.Panel>>) {\n  return (\n    <Base.Panel\n      className={cn(\"rounded-lg pt-5 text-sm focus-visible:outline-2 focus-visible:outline-ring\", className)}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

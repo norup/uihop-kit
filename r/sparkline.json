@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "sparkline",
+  "title": "Sparkline",
+  "type": "registry:ui",
+  "description": "The shape of a trend in one table cell. A missing value leaves a gap, and screen readers get a sentence.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "charts"
+  ],
+  "files": [
+    {
+      "path": "sparkline.tsx",
+      "type": "registry:ui",
+      "content": "import { cn } from \"@/lib/utils\"\n\nexport type SparklineProps = {\n  /** What is counted, such as \"Lifts per week\". Only screen readers get it, so the column needs a heading too. */\n  label: string\n  /** Oldest first, at equal steps. `null` is a missing value and leaves a gap. */\n  values: readonly (number | null)[]\n  format?: Intl.NumberFormatOptions\n  locale?: string\n  /** Replaces the whole text for screen readers, for example to translate it. */\n  text?: string\n  className?: string\n}\n\n/** The shape of a trend in one table cell. Put the newest number next to it as text. */\nexport function Sparkline({ label, values, format, locale = \"en\", text, className }: SparklineProps) {\n  const known = values.filter((value) => value !== null)\n  const low = Math.min(...known), high = Math.max(...known)\n  const write = (value: number | undefined) => (value === undefined ? \"\" : new Intl.NumberFormat(locale, format).format(value))\n  const words = text ?? (known.length ? `${label}: from ${write(known[0])} to ${write(known.at(-1))}, lowest ${write(low)}, highest ${write(high)}` : `${label}: no data`)\n\n  const x = (index: number) => (values.length > 1 ? (index / (values.length - 1)) * 100 : 100)\n  const y = (value: number) => (high > low ? 100 - ((value - low) / (high - low)) * 100 : 50)\n  // A value alone between two gaps gets a line of no length, which the round ends turn into a dot.\n  const path = values.map((value, i) => (value === null ? \"\" : `${values[i - 1] == null ? \"M\" : \"L\"}${x(i)} ${y(value)}${values[i - 1] == null ? \"h0.01\" : \"\"}`)).join(\"\")\n  const last = values.findLastIndex((value) => value !== null)\n  const end = values[last]\n\n  return (\n    <span role=\"img\" aria-label={words} dir=\"ltr\" className={cn(\"inline-block h-6 w-24 px-1 py-1 align-middle text-foreground\", className)}>\n      <span className=\"relative block size-full\">\n        <svg aria-hidden viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" className=\"absolute inset-0 size-full overflow-visible\">\n          <path d={path} fill=\"none\" stroke=\"currentColor\" strokeWidth={1.75} strokeLinecap=\"round\" strokeLinejoin=\"round\" vectorEffect=\"non-scaling-stroke\" className=\"opacity-60\" />\n        </svg>\n        {end != null && <span style={{ left: `${x(last)}%`, top: `${y(end)}%` }} className=\"absolute size-2 -translate-1/2 rounded-full bg-primary shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground)),0_0_0_1.5px_var(--background)]\" />}\n      </span>\n    </span>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

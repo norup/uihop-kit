@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "details-list",
+  "type": "registry:ui",
+  "title": "Details list",
+  "description": "Names and values of one thing, with a copy button where people need it. Missing values say so.",
+  "registryDependencies": [
+    "utils",
+    "https://raw.githubusercontent.com/norup/uihop-kit/main/r/copy-button.json"
+  ],
+  "categories": [
+    "data-display"
+  ],
+  "files": [
+    {
+      "path": "details-list.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from \"react\"\n\nimport { CopyButton } from \"@/components/ui/copy-button\"\nimport { cn } from \"@/lib/utils\"\n\nexport type Detail = {\n  name: string\n  /** Leave it empty when nobody has filled it in. Zero and \"No\" are values. */\n  value?: ReactNode\n  /** The exact text to copy, such as an IBAN without its spaces. Adds a copy button. */\n  copy?: string\n}\n\nexport type DetailsListProps = {\n  items: readonly Detail[]\n  /** Stands where a value is missing. */\n  empty?: string\n  copyLabel?: (name: string) => string\n  className?: string\n}\n\n/** Names and values of one thing. Side by side where there is room, one above the other on a phone. */\nexport function DetailsList({ items, empty = \"Not set\", copyLabel = (name) => `Copy ${name}`, className }: DetailsListProps) {\n  return (\n    <div className={cn(\"@container w-full min-w-0 text-[0.9375rem] leading-6 text-foreground\", className)}>\n      <dl className=\"divide-y divide-border\">\n        {items.map(({ name, value, copy }) => {\n          const missing = value === undefined || value === null || value === \"\"\n          return (\n            <div key={name} className=\"relative grid gap-x-6 py-2.5 @md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]\">\n              <dt className=\"text-sm leading-6 text-muted-foreground [overflow-wrap:anywhere]\">{name}</dt>\n              <dd className={cn(\"min-w-0 whitespace-pre-line [overflow-wrap:anywhere]\", copy && \"pe-12\", missing && \"text-muted-foreground\")}>\n                {missing ? empty : value}\n                {copy && <CopyButton value={copy} label={copyLabel(name)} iconOnly className=\"absolute end-0 top-1/2 -translate-y-1/2\" />}\n              </dd>\n            </div>\n          )\n        })}\n      </dl>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

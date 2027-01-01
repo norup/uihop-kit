@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "top-bar",
+  "type": "registry:ui",
+  "title": "Top bar",
+  "description": "The top of a page: its title, where it belongs and one main action. Includes a link that skips to the content.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "navigation"
+  ],
+  "files": [
+    {
+      "path": "top-bar.tsx",
+      "type": "registry:ui",
+      "content": "import type { ComponentProps, ReactNode } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type TopBarProps = Omit<ComponentProps<\"header\">, \"title\" | \"children\"> & {\n  /** The name of the page, as its only `h1`. */\n  title: ReactNode\n  /** Where the page belongs, such as our Breadcrumbs. */\n  breadcrumbs?: ReactNode\n  /** The one main action of the page. */\n  action?: ReactNode\n  /** The `id` of the element after the bar. Adds a link for keyboard users that skips to it. */\n  contentId?: string\n  skipLabel?: string\n}\n\n/** The top of a page: its name, where it belongs and one main action. */\nexport function TopBar({ title, breadcrumbs, action, contentId, skipLabel = \"Skip to content\", className, ...props }: TopBarProps) {\n  return (\n    <header {...props} className={cn(\"flex w-full flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b border-border pb-5 text-foreground\", className)}>\n      {contentId && (\n        <a href={`#${contentId}`} className=\"fixed start-3 top-3 z-50 -translate-y-20 rounded-lg bg-foreground px-4 py-2.5 text-sm font-medium text-background outline-none focus:translate-y-0\">\n          {skipLabel}\n        </a>\n      )}\n      {/* A long title breaks into lines. The action moves below it only when the bar is too narrow for both. */}\n      <div className=\"min-w-0 flex-1 basis-40\">\n        {breadcrumbs && <div className=\"mb-1\">{breadcrumbs}</div>}\n        <h1 className=\"text-2xl leading-8 font-semibold tracking-[-0.03em] text-balance [overflow-wrap:anywhere] sm:text-3xl sm:leading-10\">{title}</h1>\n      </div>\n      {action && <div className=\"max-w-full shrink-0 pb-1\">{action}</div>}\n    </header>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

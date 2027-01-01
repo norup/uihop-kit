@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "name": "search-input",
+  "type": "registry:ui",
+  "title": "Search input",
+  "description": "A search field that empties with one press, takes a shortcut and shows quietly that a search is running.",
+  "registryDependencies": [
+    "utils",
+    "https://raw.githubusercontent.com/norup/uihop-kit/main/r/input.json"
+  ],
+  "categories": [
+    "forms"
+  ],
+  "files": [
+    {
+      "path": "search-input.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useEffect, useRef, type KeyboardEvent } from \"react\"\nimport { X } from \"lucide-react\"\n\nimport { Input, type InputProps } from \"@/components/ui/input\"\n\nconst english = { clear: \"Clear search\", searching: \"Searching…\" }\n\nexport type SearchInputProps = Omit<InputProps, \"type\" | \"value\" | \"defaultValue\" | \"onChange\" | \"start\" | \"end\"> & {\n  value: string\n  onValueChange: (value: string) => void\n  /** A search is running. Keep the old results on screen until the new ones arrive. */\n  searching?: boolean\n  /** One character, such as \"/\", that moves focus here from anywhere on the page. */\n  shortcut?: string\n  /** Replace any text, for example to translate it. */\n  messages?: Partial<typeof english>\n}\n\n/** Text to search for. Escape or the cross empties it, and typing can go on at once. */\nexport function SearchInput({ value, onValueChange, searching = false, shortcut, messages, disabled, onKeyDown, ...props }: SearchInputProps) {\n  const t = { ...english, ...messages }\n  const root = useRef<HTMLDivElement>(null)\n  const input = () => root.current?.querySelector(\"input\")\n\n  useEffect(() => {\n    if (!shortcut) return\n    function press(event: globalThis.KeyboardEvent) {\n      const target = event.target as HTMLElement\n      if (event.key !== shortcut || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return\n      // People who are typing want the character. An open dialog keeps the focus.\n      if (target.isContentEditable || target.closest(\"input, textarea, select, [role=dialog], [role=alertdialog]\")) return\n      event.preventDefault()\n      root.current?.querySelector(\"input\")?.select()\n    }\n    document.addEventListener(\"keydown\", press)\n    return () => document.removeEventListener(\"keydown\", press)\n  }, [shortcut])\n\n  function clear() {\n    onValueChange(\"\")\n    input()?.focus()\n  }\n\n  return (\n    <div ref={root} className=\"group/search w-full min-w-0\">\n      <Input\n        autoComplete=\"off\"\n        spellCheck={false}\n        enterKeyHint=\"search\"\n        aria-keyshortcuts={shortcut}\n        {...props}\n        className={`[&_input::-webkit-search-cancel-button]:hidden ${props.className ?? \"\"}`}\n        type=\"search\"\n        disabled={disabled}\n        value={value}\n        onChange={(event) => onValueChange(event.currentTarget.value)}\n        onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {\n          onKeyDown?.(event)\n          if (event.defaultPrevented || event.key !== \"Escape\" || !value || event.nativeEvent.isComposing || event.keyCode === 229) return\n          // The first Escape empties the field. Only the next one closes a dialog around it.\n          event.preventDefault()\n          event.stopPropagation()\n          clear()\n        }}\n        start={\n          // The lens opens and turns while a search runs. The delay hides it when the answer is quick.\n          <svg aria-hidden viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeLinecap=\"round\">\n            <path d=\"m16 16 5 5\" />\n            <g className={searching ? \"origin-[11px_11px] animate-spin motion-reduce:animate-none\" : undefined}>\n              <circle cx=\"11\" cy=\"11\" r=\"7.5\" pathLength=\"100\" strokeDasharray={searching ? \"62 38\" : \"100 0\"} className={searching ? \"transition-[stroke-dasharray] delay-300 duration-200\" : undefined} />\n            </g>\n          </svg>\n        }\n        end={\n          value && !disabled ? (\n            <button\n              type=\"button\"\n              aria-label={t.clear}\n              onMouseDown={(event) => event.preventDefault()}\n              onClick={clear}\n              className=\"-me-2 grid size-9 place-items-center rounded-md outline-none focus-visible:outline-hidden hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n            >\n              <X aria-hidden />\n            </button>\n          ) : shortcut && !disabled ? (\n            <kbd aria-hidden className=\"grid h-5 min-w-5 place-items-center rounded-[5px] border border-border bg-background px-1 font-sans text-xs leading-none text-foreground shadow-[0_2px_0_var(--border)] group-focus-within/search:invisible pointer-coarse:hidden\">{shortcut}</kbd>\n          ) : null\n        }\n      />\n      <span role=\"status\" className=\"sr-only\">{searching && t.searching}</span>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

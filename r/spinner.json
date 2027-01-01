@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "For a short wait. Shows nothing at first, so a fast answer does not flicker.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "feedback"
+  ],
+  "files": [
+    {
+      "path": "spinner.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useEffect, useState } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type SpinnerProps = {\n  /** Read by screen readers when the wait is long enough to notice. Say what is happening: \"Checking the tide\". */\n  label?: string\n  /** Nothing is shown before this many milliseconds. The space is taken at once. */\n  delay?: number\n  /** Size and colour, such as \"size-6 text-muted-foreground\". */\n  className?: string\n}\n\n/** For a short wait of unknown length. A fast answer shows no spinner at all. */\nexport function Spinner({ label = \"Loading\", delay = 400, className }: SpinnerProps) {\n  const [late, setLate] = useState(false)\n  useEffect(() => {\n    const timer = setTimeout(() => setLate(true), delay)\n    return () => clearTimeout(timer)\n  }, [delay])\n  return (\n    <span role=\"status\" className={cn(\"relative inline-block size-4 shrink-0 align-middle\", className)}>\n      {late && <><span className=\"sr-only\">{label}</span><span aria-hidden className=\"absolute inset-0 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-pulse\" /></>}\n    </span>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

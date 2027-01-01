@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "name": "meter",
+  "title": "Meter",
+  "type": "registry:ui",
+  "description": "How much of a limit is used. It says what happens at the end before the end is reached.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "data-display"
+  ],
+  "files": [
+    {
+      "path": "meter.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useId, type ReactNode } from \"react\"\nimport { Meter as Base } from \"@base-ui/react/meter\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type MeterProps = {\n  /** What is limited, such as \"Storage\". */\n  label: string\n  used: number\n  limit: number\n  /** What will happen, such as \"At 50 GB, new photos are not saved.\" Shown when a fifth or less is left. */\n  near?: ReactNode\n  /** What happens now, and the way out. Shown when nothing is left. */\n  full?: ReactNode\n  /** How to write the numbers, such as { style: \"unit\", unit: \"gigabyte\" }. */\n  format?: Intl.NumberFormatOptions\n  locale?: string\n  /** Replaces \"38 of 50\", for example to translate it. */\n  text?: string\n  className?: string\n}\n\n/** How much of a limit is used. It says what happens at the end before the end is reached. */\nexport function Meter({ label, used, limit, near, full, format, locale = \"en\", text, className }: MeterProps) {\n  const id = useId()\n  const write = new Intl.NumberFormat(locale, format)\n  const words = text ?? `${write.format(used)} of ${write.format(limit)}`\n  const share = limit > 0 ? Math.min(Math.max(used / limit, 0), 1) : 1\n  const note = share >= 1 ? full : share >= 0.8 ? near : null\n  return (\n    <Base.Root aria-labelledby={id} value={share * 100} getAriaValueText={() => words} className={cn(\"w-full min-w-0 text-foreground\", className)}>\n      <div className=\"flex flex-wrap items-baseline justify-between gap-x-4 text-sm leading-6\">\n        <Base.Label id={id} className=\"min-w-0 font-medium [overflow-wrap:anywhere]\">{label}</Base.Label>\n        <span aria-hidden className={cn(\"tabular-nums\", share >= 1 ? \"font-medium\" : \"text-muted-foreground\")}>{words}</span>\n      </div>\n      <Base.Track className=\"relative mt-1 h-3 rounded-[4px] border border-input bg-muted\">\n        {share > 0 && (\n          <span\n            style={{ width: `${share * 100}%` }}\n            className={cn(\"absolute -inset-y-px -start-px max-w-[calc(100%+2px)] min-w-1 rounded-[4px]\", share >= 1 ? \"w-[calc(100%+2px)]! bg-foreground forced-colors:bg-[CanvasText]\" : \"bg-primary forced-colors:bg-[Highlight] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground))]\")}\n          />\n        )}\n      </Base.Track>\n      {note && <div className={cn(\"mt-2 text-sm leading-5\", share >= 1 && \"font-medium\")}>{note}</div>}\n    </Base.Root>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [],
+  "name": "ranking-chart",
+  "title": "Ranking chart",
+  "type": "registry:ui",
+  "description": "Who is ahead. Rows move to their new place when the numbers change, so people see who passed whom.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "ranking-chart.tsx",
+      "type": "registry:ui",
+      "content": "import { cn } from \"@/lib/utils\"\n\nexport type RankingChartProps = {\n  /** What decides the place, such as \"Hours this month\". */\n  label: string\n  /** In any order, with a different name for each. Values of zero or more. */\n  rows: readonly { name: string; value: number }[]\n  format?: Intl.NumberFormatOptions\n  locale?: string\n  empty?: string\n  className?: string\n}\n\n/** Who is ahead. When the numbers change, rows move to their new place, so people see who passed whom. */\nexport function RankingChart({ label, rows, format, locale = \"en\", empty = \"No data yet\", className }: RankingChartProps) {\n  const numbers = new Intl.NumberFormat(locale, { ...(format?.style === \"currency\" && { trailingZeroDisplay: \"stripIfInteger\" }), ...format })\n  const ranked = rows.toSorted((a, b) => b.value - a.value)\n  const most = Math.max(0, ...rows.map((row) => row.value)) || 1\n  const move = \"duration-500 ease-in-out motion-reduce:transition-none\"\n\n  return (\n    <div className={cn(\"w-full min-w-0 text-sm text-foreground\", className)}>\n      <p aria-hidden className=\"pb-3 leading-5 font-medium\">{label}</p>\n      {!rows.length && <p className=\"rounded-xl bg-muted/60 px-4 py-10 text-center text-muted-foreground\">{empty}</p>}\n      {/* The rows keep their order in the page and only move on screen. The list below is in the real order. */}\n      <div aria-hidden style={{ height: `${rows.length * 3.25}rem` }} className=\"relative\">\n        {rows.toSorted((a, b) => (a.name < b.name ? -1 : 1)).map((row) => {\n          const place = ranked.indexOf(row)\n          return (\n            <div key={row.name} style={{ translate: `0 ${place * 3.25}rem`, zIndex: place ? undefined : 1 }} className={cn(\"absolute inset-x-0 top-0 h-13 bg-background transition-[translate]\", move)}>\n              <div className=\"flex gap-4 leading-5\">\n                <span title={row.name} className={cn(\"min-w-0 flex-1 truncate\", !place && \"font-medium\")}>{row.name}</span>\n                <span className=\"font-medium tabular-nums\">{numbers.format(row.value)}</span>\n              </div>\n              <div className=\"mt-1 h-4\">\n                <div\n                  style={{ scale: `${Math.max(row.value, 0) / most} 1` }}\n                  className={cn(\"size-full origin-left rounded-[4px] transition-[scale,background-color] rtl:origin-right\", move, place ? \"bg-foreground/25 forced-colors:bg-[CanvasText]\" : \"bg-primary forced-colors:bg-[Highlight] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_60%,var(--foreground))]\")}\n                />\n              </div>\n            </div>\n          )\n        })}\n      </div>\n      <ol aria-label={label} className=\"sr-only\">{ranked.map((row) => <li key={row.name}>{row.name}: {numbers.format(row.value)}</li>)}</ol>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

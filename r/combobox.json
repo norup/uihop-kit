@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "lucide-react@1.96.0",
+    "@base-ui/react@1.10.0"
+  ],
+  "name": "combobox",
+  "title": "Combobox",
+  "description": "Search a list and choose one result. Closing the list keeps the previous choice.",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "forms"
+  ],
+  "files": [
+    {
+      "path": "combobox.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { Combobox as Base } from \"@base-ui/react/combobox\"\nimport { Check, ChevronsUpDown, Search } from \"lucide-react\"\nimport { useId } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport type Choice = { value: string; label: string; detail?: string; disabled?: boolean }\nexport type ComboboxProps = {\n  label: string\n  options: readonly Choice[]\n  value: Choice | null\n  onValueChange: (choice: Choice | null) => void\n  /** Supply filtered results yourself when using this callback. */\n  onSearch?: (query: string) => void\n  loading?: boolean\n  empty?: string\n  placeholder?: string\n  disabled?: boolean\n  name?: string\n  className?: string\n}\n\n/** Search lives in the popup. Closing it never replaces a chosen value with plain text. */\nexport function Combobox({ label, options, value, onValueChange, onSearch, loading, empty = \"No matches. Try another search.\", placeholder = \"Choose\", disabled, name, className }: ComboboxProps) {\n  const id = useId()\n  return (\n    <div className={cn(\"min-w-0 text-foreground\", className)}>\n      <span id={id} className=\"mb-2 block text-sm font-medium\">{label}</span>\n      <Base.Root<Choice> items={loading ? [] : options} value={value} name={name} disabled={disabled}\n        isItemEqualToValue={(a, b) => a.value === b.value}\n        onValueChange={onValueChange} onInputValueChange={onSearch} filter={onSearch ? null : undefined}>\n        <Base.Trigger aria-labelledby={id + \" \" + id + \"-value\"}\n          className=\"flex h-11 w-full items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 text-start text-sm outline-none focus-visible:outline-hidden hover:border-foreground/60 focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50\">\n          <span id={id + \"-value\"} className={cn(\"truncate\", !value && \"text-muted-foreground\")}>{value?.label ?? placeholder}</span>\n          <ChevronsUpDown aria-hidden className=\"size-4 shrink-0\" />\n        </Base.Trigger>\n        <Base.Portal>\n          <Base.Positioner sideOffset={6} collisionPadding={8} className=\"z-50 w-(--anchor-width) max-w-(--available-width)\">\n            <Base.Popup className=\"flex max-h-[min(21rem,var(--available-height))] flex-col rounded-xl border bg-popover text-popover-foreground shadow-lg\">\n              <div className=\"flex items-center gap-2 border-b px-3\">\n                <Search aria-hidden className=\"size-4 shrink-0 text-muted-foreground\" />\n                <Base.Input aria-label={`Search ${label}`} placeholder=\"Search\" className=\"h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground sm:pointer-fine:text-sm\" />\n              </div>\n              <Base.Empty className=\"px-3 py-4 text-sm text-muted-foreground empty:hidden\">{loading ? \"Searching…\" : empty}</Base.Empty>\n              <Base.List className=\"overflow-y-auto overscroll-contain p-1 empty:p-0\">\n                {(item: Choice) => (\n                  <Base.Item key={item.value} value={item} disabled={item.disabled}\n                    className=\"flex min-h-11 cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none data-disabled:opacity-50 data-highlighted:bg-accent forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] forced-colors:data-highlighted:forced-color-adjust-none forced-colors:data-highlighted:[&_span]:text-[HighlightText]\">\n                    <span className=\"min-w-0 flex-1 [overflow-wrap:anywhere]\">{item.label}\n                      {item.detail && <span className=\"block text-[13px] text-muted-foreground\">{item.detail}</span>}\n                    </span>\n                    <Base.ItemIndicator><Check aria-hidden className=\"size-4\" /></Base.ItemIndicator>\n                  </Base.Item>\n                )}\n              </Base.List>\n            </Base.Popup>\n          </Base.Positioner>\n        </Base.Portal>\n      </Base.Root>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

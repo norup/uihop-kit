@@ -18,3 +18,8 @@ jobs:
       - run: npm install --ignore-scripts
       - run: npm run typecheck
       - run: npm test
+      - name: The pages, lists and installable files match the source
+        run: |
+          npm run build
+          git add --all
+          git diff --cached --exit-code --stat

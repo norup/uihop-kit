@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "Checkbox",
+  "description": "A native checkbox with a label, a description and a dash for partly selected lists.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "forms"
+  ],
+  "files": [
+    {
+      "path": "checkbox.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useEffect, useId, useRef, type ComponentProps, type ReactNode } from \"react\"\nimport { Check, Minus } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type CheckboxProps = Omit<ComponentProps<\"input\">, \"type\" | \"size\" | \"ref\"> & {\n  /** Text beside the box. Without it, pass `aria-label`. */\n  label?: ReactNode\n  description?: ReactNode\n  /** Some of the rows below are ticked, but not all. Shows a dash. */\n  indeterminate?: boolean\n  onCheckedChange?: (checked: boolean) => void\n}\n\n/** A native checkbox. `className` goes to the wrapper, every other prop goes to the input. */\nexport function Checkbox({ label, description, indeterminate = false, onCheckedChange, onChange, id, className, \"aria-describedby\": describedBy, ...props }: CheckboxProps) {\n  const ownId = useId()\n  const inputId = id ?? ownId\n  const input = useRef<HTMLInputElement>(null)\n\n  // HTML has no attribute for the dash, and the browser clears it on every click. So set it after each render.\n  useEffect(() => {\n    if (input.current) input.current.indeterminate = indeterminate\n  })\n\n  const box = (\n    <span className={cn(\"relative inline-grid size-[18px] shrink-0 place-items-center\", label == null && className)}>\n      <input\n        {...props}\n        ref={input}\n        id={inputId}\n        type=\"checkbox\"\n        aria-describedby={cn(describedBy, description != null && `${inputId}-description`) || undefined}\n        onChange={(event) => {\n          onChange?.(event)\n          onCheckedChange?.(event.currentTarget.checked)\n        }}\n        className={cn(\n          \"peer col-start-1 row-start-1 size-full cursor-pointer appearance-none rounded-[5px] border border-input bg-background transition-colors duration-100\",\n          // A larger area to press than the box itself.\n          \"after:absolute after:-inset-2\",\n          \"hover:border-foreground/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n          \"checked:border-[color-mix(in_oklab,var(--primary)_72%,black)] checked:bg-primary indeterminate:border-[color-mix(in_oklab,var(--primary)_72%,black)] indeterminate:bg-primary\",\n          \"aria-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-50\"\n        )}\n      />\n      <Check aria-hidden className=\"pointer-events-none z-10 col-start-1 row-start-1 size-3.5 stroke-3 text-primary-foreground forced-colors:text-[CanvasText] opacity-0 peer-checked:not-peer-indeterminate:opacity-100\" />\n      <Minus aria-hidden className=\"pointer-events-none z-10 col-start-1 row-start-1 size-3.5 stroke-3 text-primary-foreground forced-colors:text-[CanvasText] opacity-0 peer-indeterminate:opacity-100\" />\n    </span>\n  )\n  if (label == null) return box\n  return (\n    <div className={cn(\"flex items-start gap-3\", className)}>\n      <span className=\"flex h-5 items-center\">{box}</span>\n      <div className=\"min-w-0 text-sm leading-5\">\n        <label htmlFor={inputId} className={cn(\"text-foreground\", props.disabled ? \"opacity-60\" : \"cursor-pointer\")}>{label}</label>\n        {description != null && <p id={`${inputId}-description`} className=\"mt-0.5 text-[13px] font-normal text-muted-foreground\">{description}</p>}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "@base-ui/react@1.10.0",
+    "lucide-react@1.96.0"
+  ],
+  "name": "dialog",
+  "type": "registry:ui",
+  "title": "Dialog",
+  "description": "A dialog with a fixed header and footer around a scrolling body. On phones it becomes a bottom sheet.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "overlays"
+  ],
+  "files": [
+    {
+      "path": "dialog.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport type { ComponentProps, ReactNode } from \"react\"\nimport { Dialog as Base } from \"@base-ui/react/dialog\"\nimport { X } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst sizes = { sm: \"sm:max-w-sm\", md: \"sm:max-w-lg\", lg: \"sm:max-w-2xl\" }\n\n/** Holds the open state. Use `open` and `onOpenChange` to control it yourself. */\nexport const Dialog = Base.Root\n\n/** Opens the dialog. Pass your own button with `render`. */\nexport const DialogTrigger = Base.Trigger\n\n/** Closes the dialog. Pass your own button with `render`. */\nexport const DialogClose = Base.Close\n\nexport type DialogContentProps = Omit<ComponentProps<typeof Base.Popup>, \"title\" | \"className\"> & {\n  /** Names the dialog for everyone, including screen readers. */\n  title: ReactNode\n  description?: ReactNode\n  size?: keyof typeof sizes\n  /** Accessible name of the corner button. */\n  closeLabel?: string\n  className?: string\n}\n\n/** On phones the on-screen keyboard covers the page. The panel ends above it. */\nfunction aboveKeyboard(viewport: HTMLDivElement | null) {\n  const view = window.visualViewport\n  if (!viewport || !view) return\n  // `scale` keeps a page that was zoomed with two fingers from looking like a keyboard.\n  const fit = () => viewport.style.setProperty(\"--keyboard\", `${Math.max(0, Math.round(viewport.offsetHeight - view.height * view.scale - view.offsetTop))}px`)\n  fit()\n  view.addEventListener(\"resize\", fit)\n  view.addEventListener(\"scroll\", fit)\n  return () => {\n    view.removeEventListener(\"resize\", fit)\n    view.removeEventListener(\"scroll\", fit)\n  }\n}\n\n/** The panel: centred on wide screens, a bottom sheet on phones. */\nexport function DialogContent({\n  title,\n  description,\n  size = \"md\",\n  closeLabel = \"Close\",\n  className,\n  children,\n  ...props\n}: DialogContentProps) {\n  return (\n    <Base.Portal>\n      <Base.Backdrop className=\"fixed inset-0 z-50 bg-black/40 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none dark:bg-black/60\" />\n      <Base.Viewport ref={aboveKeyboard} className=\"fixed inset-0 z-50 flex items-end justify-center pt-10 pb-(--keyboard) sm:items-center sm:p-6 sm:pb-[calc(1.5rem+var(--keyboard,0px))]\">\n        <Base.Popup\n          className={cn(\n            \"relative flex max-h-full min-h-0 w-full flex-col rounded-t-2xl border border-b-0 border-border bg-background pb-[env(safe-area-inset-bottom)] text-foreground shadow-xl outline-none sm:rounded-2xl sm:border-b sm:pb-0\",\n            \"transition-[translate,scale,opacity] duration-150 ease-out motion-reduce:transition-none\",\n            \"data-ending-style:translate-y-full data-starting-style:translate-y-full\",\n            \"sm:data-ending-style:translate-y-0 sm:data-ending-style:scale-98 sm:data-ending-style:opacity-0 sm:data-starting-style:translate-y-0 sm:data-starting-style:scale-98 sm:data-starting-style:opacity-0\",\n            sizes[size],\n            className\n          )}\n          {...props}\n        >\n          <header className=\"shrink-0 px-5 pt-5 pr-14 pb-4 sm:px-6 sm:pt-6 sm:pr-16\">\n            <Base.Title className=\"text-lg leading-6 font-semibold tracking-tight text-balance\">{title}</Base.Title>\n            {description && (\n              <Base.Description className=\"mt-1.5 text-sm leading-5 text-pretty text-muted-foreground\">\n                {description}\n              </Base.Description>\n            )}\n          </header>\n          {children}\n          {/* Last in the page order, so focus starts on the content and not on this button. */}\n          <Base.Close\n            aria-label={closeLabel}\n            className=\"absolute top-3.5 right-3.5 grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring sm:top-4.5 sm:right-4.5\"\n          >\n            <X aria-hidden className=\"size-4\" strokeWidth={1.75} />\n          </Base.Close>\n        </Base.Popup>\n      </Base.Viewport>\n    </Base.Portal>\n  )\n}\n\n/** The part that scrolls when the content is long. */\nexport function DialogBody({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      className={cn(\"min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1 pb-5 text-sm sm:px-6 sm:pb-6\", className)}\n      {...props}\n    />\n  )\n}\n\n/** Stays visible below the scrolling body. Put the main action last. */\nexport function DialogFooter({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      className={cn(\n        \"flex shrink-0 flex-wrap justify-end gap-2 border-t border-border px-5 py-4 *:grow sm:px-6 sm:*:grow-0\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

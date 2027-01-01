@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "dependencies": [
+    "@base-ui/react@1.10.0"
+  ],
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "A short extra note for a control, shown on hover and on keyboard focus.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "categories": [
+    "overlays"
+  ],
+  "files": [
+    {
+      "path": "tooltip.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport { useId, type ComponentProps, type ReactElement, type ReactNode } from \"react\"\nimport { Tooltip as Base } from \"@base-ui/react/tooltip\"\n\nimport { cn } from \"@/lib/utils\"\n\n/** Optional. Put it around a toolbar so that the next tooltip opens without a wait. */\nexport const TooltipProvider = Base.Provider\n\nexport type TooltipProps = Omit<ComponentProps<typeof Base.Root>, \"children\"> &\n  Pick<ComponentProps<typeof Base.Positioner>, \"side\" | \"align\"> & {\n    /** Extra information in a few words. Never the only place where something important is said. */\n    content: ReactNode\n    /** One element that can take focus, such as a button or a link. */\n    children: ReactElement\n    /** Wait before it opens on hover, in milliseconds. Keyboard focus opens it at once. */\n    delay?: number\n    className?: string\n  }\n\nexport function Tooltip({ content, children, side = \"top\", align = \"center\", delay = 400, className, ...props }: TooltipProps) {\n  const id = useId()\n  return (\n    <Base.Root {...props}>\n      <Base.Trigger render={children} delay={delay} aria-describedby={id} />\n      <Base.Portal>\n        <Base.Positioner side={side} align={align} sideOffset={8} collisionPadding={8} className=\"z-[70]\">\n          <Base.Popup\n            id={id}\n            role=\"tooltip\"\n            className={cn(\n              \"max-w-64 origin-(--transform-origin) rounded-lg bg-foreground px-2.5 py-1.5 text-[13px] leading-[18px] text-pretty text-background shadow-md\",\n              \"transition-[scale,opacity] duration-100 ease-out data-ending-style:opacity-0 data-instant:transition-none data-starting-style:scale-97 data-starting-style:opacity-0 motion-reduce:transition-none\",\n              className\n            )}\n          >\n            {content}\n          </Base.Popup>\n        </Base.Positioner>\n      </Base.Portal>\n    </Base.Root>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component"
+  }
+}

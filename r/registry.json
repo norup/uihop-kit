@@ -1,0 +1,3086 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "uihop",
+  "homepage": "https://github.com/norup/uihop-kit",
+  "items": [
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Rows that open for more detail. A closed row can already show the short answer.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "accordion.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "activity-heatmap",
+      "title": "Activity heatmap",
+      "type": "registry:ui",
+      "description": "Activity by day over weeks. Squares grow with the number, a day without data is not zero, and on a phone the weeks go down instead of off the screen.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "activity-heatmap.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "heatmap-days.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "agent-status",
+      "type": "registry:ui",
+      "title": "Agent status",
+      "description": "What an agent is doing now: working, waiting for you, stuck, done or stopped. The small key stands up when the agent waits for a person.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "ai-workspace"
+      ],
+      "files": [
+        {
+          "path": "agent-status.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react@1.96.0"
+      ],
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "For something that cannot be undone. Says exactly what is lost, can ask to type a name, and stays open until the action has worked or failed.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "answer-feedback",
+      "type": "registry:ui",
+      "title": "Answer feedback",
+      "description": "Helpful or not, in one press. Only a bad answer asks why, right under it and without a dialog.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/field.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/textarea.json"
+      ],
+      "categories": [
+        "ai-workspace"
+      ],
+      "files": [
+        {
+          "path": "answer-feedback.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "area-chart",
+      "title": "Area chart",
+      "type": "registry:ui",
+      "description": "How a total is made up over time. Read the total and each part for any date, by pointer, touch or keyboard.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/line-chart.json"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "area-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "autocomplete",
+      "title": "Autocomplete",
+      "type": "registry:ui",
+      "description": "A text field that suggests while people type and accepts anything they write. Old answers never replace newer ones, and a failed search never blocks the form.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/input.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "autocomplete.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "text-match.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "One person or one company. Initials stand in for a picture that is loading, missing or broken.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/avatar-group.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "avatar-group",
+      "type": "registry:ui",
+      "title": "Avatar group",
+      "description": "Overlapping people with initials, a dashed ring for invited ones and a count for the rest.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "avatar-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A short status in words. Each tone has its own shape as well as its colour.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "One important message about the whole page: a note, a problem, or maintenance with what is down, until when and where to look.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "banner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "bar-chart",
+      "title": "Bar chart",
+      "type": "registry:ui",
+      "description": "Compares values with bars and numbers. Long names stay complete, values can go below zero, and it is a real table.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "description": "The way back up from this page. On a phone the nearest two levels stay and a button brings back the rest.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "breadcrumbs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Four styles, text and icon sizes, and a pending state that keeps its width.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.2.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "calendar",
+      "title": "Calendar",
+      "type": "registry:ui",
+      "description": "Events by month or week, and a list of days on phones. Events can last for days, overlap or end after midnight.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/date-picker.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "calendar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "calendar-views.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "calendar-rules.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "One thing that people can recognise, open or act on. The whole card opens it, and its buttons still work.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "carousel",
+      "title": "Carousel",
+      "type": "registry:ui",
+      "description": "A row of slides that people swipe. The next slide looks in, so everybody sees that there is more.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "carousel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A native checkbox with a label, a description and a dash for partly selected lists.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Code to read and take, with a copy button and marked lines. No highlighting library.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/copy-button.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "code-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "code-input",
+      "type": "registry:ui",
+      "title": "Code input",
+      "description": "A one-time code typed on keys that stay down. Paste and phone autofill work, because there is one real input.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "code-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "color-input",
+      "type": "registry:ui",
+      "title": "Colour input",
+      "description": "Pick a swatch, use the device picker or paste a hex value. See which text colour reads best and its contrast ratio.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "color-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "column-chart",
+      "title": "Column chart",
+      "type": "registry:ui",
+      "description": "Compares up to three things in each group, side by side or stacked. Values below zero go down.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/line-chart.json"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "column-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0",
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "combobox",
+      "title": "Combobox",
+      "description": "Search a list and choose one result. Closing the list keeps the previous choice.",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "combobox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react@1.96.0"
+      ],
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "Command menu",
+      "description": "Find and do anything from the keyboard: groups, recent commands, search results from your server and commands that ask for a target.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "command-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "command-search.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "conflict-notice",
+      "type": "registry:ui",
+      "title": "Conflict notice",
+      "description": "Someone else saved a change first. Compares both versions word by word and lets the person choose for each field, or keep both texts.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "conflict-notice.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "compare-words.ts",
+          "type": "registry:lib",
+          "target": "lib/compare-words.ts"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "context-list",
+      "type": "registry:ui",
+      "title": "Context list",
+      "description": "What the agent can see with the next message. Each entry can be removed, and an entry it cannot read says so.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "ai-workspace"
+      ],
+      "files": [
+        {
+          "path": "context-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "The actions of a row or card where the person right clicks or holds a finger.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/menu.json"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies and says so. When the browser refuses, it opens the text already selected, so nobody is stuck.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/popover.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "Find, sort, tick and change thousands of rows. It says exactly what is selected, and what did not work.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/checkbox.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/empty-state.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/input.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/load-error.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/menu.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/popover.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/table.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "data-table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "table-rules.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react@1.96.0"
+      ],
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "Type a date in your own way or pick it. A calendar page shows the day that was understood, and it asks when 03/04 is unclear.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/popover.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/drawer.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "date-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "date-box.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "calendar-grid.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "date-reading.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "date-range",
+      "type": "registry:ui",
+      "title": "Date range",
+      "description": "A start and an end joined by the number of days between them. Type both, press them in one calendar, or take a ready-made range.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/date-picker.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "date-range.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "range-rules.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "details-list",
+      "type": "registry:ui",
+      "title": "Details list",
+      "description": "Names and values of one thing, with a copy button where people need it. Missing values say so.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/copy-button.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "details-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react@1.96.0"
+      ],
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A dialog with a fixed header and footer around a scrolling body. On phones it becomes a bottom sheet.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "diff-view",
+      "type": "registry:ui",
+      "title": "Diff view",
+      "description": "Accept a proposed text part by part. Both versions of each change stand in the text as keys, and the one you press becomes the text.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "ai-workspace"
+      ],
+      "files": [
+        {
+          "path": "diff-view.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "diff-rules.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "donut-chart",
+      "title": "Donut chart",
+      "type": "registry:ui",
+      "description": "How a whole splits into parts. One part has the colour and the centre, small parts are grouped and can be opened, and a table has every number.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "donut-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "donut-parts.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react@1.96.0"
+      ],
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Details beside the page on wide screens and a bottom sheet on phones. Asks before it closes with unsaved changes.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "drawer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "A list before its first item, with the first step in the place of that item. Also a search that found nothing, with the conditions to release.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react@1.96.0"
+      ],
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Connects a label, a hint and an error to one control.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File upload",
+      "description": "Drop or choose files. Each one has its own progress, failure and second try, and limits are explained before and after.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "funnel-chart",
+      "title": "Funnel chart",
+      "type": "registry:ui",
+      "description": "Steps people go through and where they leave. The largest loss is said in words and is the only thing in colour.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "funnel-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "gauge-chart",
+      "title": "Gauge chart",
+      "type": "registry:ui",
+      "description": "One value on a dial. The needle turns to each new value, and words say if it is as it should be.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "gauge-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover card",
+      "description": "A preview of the person or thing behind a link. Opens on hover and on keyboard focus.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react@1.96.0"
+      ],
+      "name": "image-crop",
+      "title": "Image crop",
+      "type": "registry:ui",
+      "description": "Choose the part of a photo for a profile picture: move, zoom and rotate. Gives you a square JPEG.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "image-crop.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "description": "Edit text in its place. A save that fails keeps what people typed.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/input.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/textarea.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "inline-edit.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A text input with room for an icon, a currency or a unit.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react@1.96.0"
+      ],
+      "name": "language-picker",
+      "type": "registry:ui",
+      "title": "Language picker",
+      "description": "A list of languages, each with its own name, so everyone finds theirs even when they cannot read the page.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "language-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "limit-notice",
+      "type": "registry:ui",
+      "title": "Limit notice",
+      "description": "A limit is reached. Shows what stopped, what still works, and the ways on with their cost.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "limit-notice.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "line-chart",
+      "title": "Line chart",
+      "type": "registry:ui",
+      "description": "Change over time for one to three lines. Missing days are gaps, an unfinished day looks unfinished, and a key on the time axis reads any day by touch or keyboard.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "line-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "chart-scale.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "Rows with a title, a detail and actions. The whole row opens, and the other actions wait in one menu that a thumb can hit.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/menu.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "live-chart",
+      "title": "Live chart",
+      "type": "registry:ui",
+      "description": "Values as they arrive. The line glides to the left, and a button stops it for reading.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/line-chart.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "live-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "load-error",
+      "type": "registry:ui",
+      "title": "Load error",
+      "description": "Stands where content would be when it did not load. Retries on request, and by itself when the connection returns.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "load-error.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "A list of actions behind a button, with icons, a destructive style and disabled items that say why.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "One question or answer. A small key at the end is down when the answer is complete, and a cut shows where a stopped one ends.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/textarea.json"
+      ],
+      "categories": [
+        "ai-workspace"
+      ],
+      "files": [
+        {
+          "path": "message.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "meter",
+      "title": "Meter",
+      "type": "registry:ui",
+      "description": "How much of a limit is used. It says what happens at the end before the end is reached.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "meter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "money-input",
+      "type": "registry:ui",
+      "title": "Money input",
+      "description": "An amount with its currency always in view. Reads both decimal styles, and asks when an amount is unclear.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "money-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "month-picker",
+      "title": "Month picker",
+      "type": "registry:ui",
+      "description": "Choose a month of a year, for a report, an invoice or a card. Months outside the limits cannot be chosen.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "month-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "motion-list",
+      "title": "Motion list",
+      "type": "registry:ui",
+      "description": "A list that shows what happened to it. New items appear, removed ones fade, and the others move to their new place.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "motion-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react@1.96.0"
+      ],
+      "name": "multi-select",
+      "type": "registry:ui",
+      "title": "Multi-select",
+      "description": "Choose several from a list. Every choice stays in view and can be removed on its own.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "multi-select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "no-results",
+      "type": "registry:ui",
+      "title": "No results",
+      "description": "A search that found nothing. Offers the likely spelling first, then shows which filter to release.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/empty-state.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "no-results.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "close-words.ts",
+          "type": "registry:lib",
+          "target": "lib/close-words.ts"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react@1.96.0"
+      ],
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number input",
+      "description": "A quantity between two keys, with steps, limits and a unit. Typed numbers are never changed in silence.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "number-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "offline-bar",
+      "type": "registry:ui",
+      "title": "Offline bar",
+      "description": "Says what still works without a connection, shows each change that waits, and lets them go one by one when the connection returns.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "offline-bar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "use-online.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Goes to any page of a long list, or shows more of it below. Slow and failed pages are handled.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "pagination.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "password-input",
+      "title": "Password input",
+      "description": "Reveal a password briefly and show a local strength estimate for new passwords.",
+      "type": "registry:ui",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/input.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "password-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "permission-notice",
+      "type": "registry:ui",
+      "title": "Permission notice",
+      "description": "Why a page is closed for this person, who can open it, and a bell to ask each of them. A bell that was rung stays down.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/field.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/textarea.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "permission-notice.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone input",
+      "description": "A phone number with its country. Paste it in any style, and it finds the country and the spaces.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/input.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/select.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "phone-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "picture",
+      "type": "registry:ui",
+      "title": "Picture",
+      "description": "A picture in a frame that has its final size from the start. A missing one says what it shows and can be tried again.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "picture.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A few extra controls next to the button they belong to. Fits near every screen edge and does not lose a half-filled form.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "private-text",
+      "type": "registry:ui",
+      "title": "Private text",
+      "description": "Text in which personal data is covered. Each bar says what kind of thing is under it, so the sentence still makes sense.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "private-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "product-tour",
+      "title": "Product tour",
+      "type": "registry:ui",
+      "description": "A short tour that points at the real page, one sentence at a time. People can go on working or leave at any moment.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "product-tour.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react@1.96.0"
+      ],
+      "name": "progress",
+      "title": "Progress",
+      "type": "registry:ui",
+      "description": "How far one task is, with words for what is happening. For a known and an unknown length, and it keeps its place when the task stops.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "radar-chart",
+      "title": "Radar chart",
+      "type": "registry:ui",
+      "description": "A profile of three to eight qualities on one scale, alone or against another. A table below has every number.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "radar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "radio-cards",
+      "type": "registry:ui",
+      "title": "Radio cards",
+      "description": "One choice from a few options that need a title and an explanation.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "radio-cards.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "One choice from a few short options. The chosen key stays down.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "ranking-chart",
+      "title": "Ranking chart",
+      "type": "registry:ui",
+      "description": "Who is ahead. Rows move to their new place when the numbers change, so people see who passed whom.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "ranking-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "ranking-player",
+      "title": "Ranking player",
+      "type": "registry:ui",
+      "description": "A ranking over time. Play it to watch who passes whom, or slide to one period.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/ranking-chart.json"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "ranking-player.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "resizable-panels",
+      "type": "registry:ui",
+      "title": "Resizable panels",
+      "description": "Two panels with a handle between them. Remembers the size, works with the keyboard, and stacks where space is narrow.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "resizable-panels.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "reveal",
+      "title": "Reveal",
+      "type": "registry:ui",
+      "description": "Its content rises into place the first time it is scrolled into view. Always visible without JavaScript and in print.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "reveal.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "rolling-number",
+      "title": "Rolling number",
+      "type": "registry:ui",
+      "description": "A number that rolls to its new value like a counter. Works with currencies, units and other digits.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "rolling-number.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "sankey-chart",
+      "title": "Sankey chart",
+      "type": "registry:ui",
+      "description": "Where something comes from and where it goes. Press a name on either side to follow it.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "sankey-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "sankey-layout.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "save-status",
+      "type": "registry:ui",
+      "title": "Save status",
+      "description": "Tells if the text is safe: a key that is up while something is not saved and down when it is. Comes with a hook that saves while people type.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "save-status.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "use-autosave.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-autosave.ts"
+        },
+        {
+          "path": "autosave.ts",
+          "type": "registry:lib",
+          "target": "lib/autosave.ts"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "scatter-chart",
+      "title": "Scatter chart",
+      "type": "registry:ui",
+      "description": "Two numbers for each thing. Shows if they go together and who stands apart. Every point can be read by name.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/line-chart.json"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "scatter-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "search-input",
+      "type": "registry:ui",
+      "title": "Search input",
+      "description": "A search field that empties with one press, takes a shortcut and shows quietly that a search is running.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/input.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "search-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented control",
+      "description": "Switches between two to four views of the same thing. The chosen key stays down.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react@1.96.0"
+      ],
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "One choice from a list, with descriptions and full keyboard support.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "session-ended",
+      "type": "registry:ui",
+      "title": "Session ended",
+      "description": "Sign in again on top of the page, without losing what was typed. Shows the person their own last words.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/dialog.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/field.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/password-input.json"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "session-ended.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "shortcut-key",
+      "type": "registry:ui",
+      "title": "Shortcut key",
+      "description": "Shows a keyboard shortcut as it is printed on this computer: ⌘ on a Mac, Ctrl elsewhere.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "shortcut-key.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react@1.96.0"
+      ],
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Main navigation: a column that collapses to icons, a menu on phones, counts, nested pages and several workspaces.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/menu.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/tooltip.json"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "sign-in",
+      "type": "registry:block",
+      "title": "Sign in",
+      "description": "One form for new and returning people. They enter an email address, then a six-digit code. No password.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/code-input.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/field.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/input.json"
+      ],
+      "categories": [
+        "account"
+      ],
+      "files": [
+        {
+          "path": "sign-in.tsx",
+          "type": "registry:component",
+          "target": "components/sign-in/sign-in.tsx"
+        },
+        {
+          "path": "demo-sign-in-api.ts",
+          "type": "registry:component",
+          "target": "components/sign-in/demo-sign-in-api.ts"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "screen"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "The shape of what is coming. Text lines take exactly the height of the real text, so nothing jumps.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Drag for about the right value, or type the exact one in the field beside it.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/input.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "sortable-list",
+      "title": "Sortable list",
+      "type": "registry:ui",
+      "description": "Put rows in order by dragging, tapping or with the keyboard. An order that was not saved goes back and says so.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "sortable-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "sources",
+      "type": "registry:ui",
+      "title": "Sources",
+      "description": "Shows which source supports each sentence of an answer. The line under a sentence breaks when its source no longer says it.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/popover.json"
+      ],
+      "categories": [
+        "ai-workspace"
+      ],
+      "files": [
+        {
+          "path": "sources.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "source-rules.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "sparkline",
+      "title": "Sparkline",
+      "type": "registry:ui",
+      "description": "The shape of a trend in one table cell. A missing value leaves a gap, and screen readers get a sentence.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "sparkline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "For a short wait. Shows nothing at first, so a fast answer does not flicker.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "spinner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "split-button",
+      "title": "Split button",
+      "type": "registry:ui",
+      "description": "One usual action, and a menu with other ways to do the same thing.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/button.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/menu.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "split-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "One number, its change and what the change means in words. Two bars show then and now at their true size.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "stat.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "step-slide",
+      "title": "Step slide",
+      "type": "registry:ui",
+      "description": "Steps that come from the side they belong to, so people feel if they go on or back.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "step-slide.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Shows where a person is in a task with several steps, what needs a fix and the way back. Becomes one compact line where there is little room.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "stepper.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "success-mark",
+      "title": "Success mark",
+      "type": "registry:ui",
+      "description": "A check that draws itself once, for the end of something that mattered.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "success-mark.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "suggestions",
+      "type": "registry:ui",
+      "title": "Suggestions",
+      "description": "Good first questions for someone in front of an empty message field.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "ai-workspace"
+      ],
+      "files": [
+        {
+          "path": "suggestions.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "swap",
+      "title": "Swap",
+      "type": "registry:ui",
+      "description": "One text or icon takes the place of another, such as Copy and Copied. Nothing around it moves.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "swap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Turns a setting on or off at once.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Plain table parts with 52px rows and sortable headers. In a narrow space it scrolls or becomes a labelled list.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabs with an indicator that slides to the selected one. The row scrolls sideways on narrow screens.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "A word that people gave to a thing. Plain, removable, or a key that filters.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "tag.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "tag-input",
+      "title": "Tag input",
+      "type": "registry:ui",
+      "description": "Turn a pasted list into editable tags. Correct one value without starting over.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "tag-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Longer text, with an option to grow while typing.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "textarea.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "theme-switch",
+      "type": "registry:ui",
+      "title": "Theme switch",
+      "description": "Light, dark, or the same as the computer. No extra package, and the page never starts in the wrong theme.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "theme-switch.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "theme-script.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "time-input",
+      "type": "registry:ui",
+      "title": "Time input",
+      "description": "A typed time that reads 9, 930 and 9:30 pm, and shows what it understood.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/input.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "time-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "What happened, when and by whom, grouped by day. Quiet times show as a break in the line, and a mark shows where you stopped reading.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/avatar-group.json"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "timeline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react@1.96.0"
+      ],
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Short messages in the corner, with an optional action. Errors stay until they are dismissed.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "toast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "Tools in groups. One Tab stop, then the arrow keys. A tool that is on stays down.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/tooltip.json"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "files": [
+        {
+          "path": "toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short extra note for a control, shown on hover and on keyboard focus.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "overlays"
+      ],
+      "files": [
+        {
+          "path": "tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "top-bar",
+      "type": "registry:ui",
+      "title": "Top bar",
+      "description": "The top of a page: its title, where it belongs and one main action. Includes a link that skips to the content.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "navigation"
+      ],
+      "files": [
+        {
+          "path": "top-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "Items inside items. What is inside loads when it is opened, and a failed load can be tried again in its place.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "data-display"
+      ],
+      "files": [
+        {
+          "path": "tree.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "treemap",
+      "title": "Treemap",
+      "type": "registry:ui",
+      "description": "Many parts of a whole, by area. Press any box to read its name, value and share.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "charts"
+      ],
+      "files": [
+        {
+          "path": "treemap.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "treemap-layout.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "undo-bar",
+      "type": "registry:ui",
+      "title": "Undo bar",
+      "description": "Time to change your mind. The Undo key sinks as the time runs out and waits while someone is near it. Undoes several changes in a row.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "feedback"
+      ],
+      "files": [
+        {
+          "path": "undo-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [],
+      "name": "usage-meter",
+      "type": "registry:ui",
+      "title": "Usage meter",
+      "description": "What is left of a budget, and if the next step fits. The cost of the next step stands on the bar and sticks out over the end when it is too much.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "categories": [
+        "ai-workspace"
+      ],
+      "files": [
+        {
+          "path": "usage-meter.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "usage-rules.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    },
+    {
+      "dependencies": [
+        "lucide-react@1.96.0"
+      ],
+      "name": "voice-input",
+      "title": "Voice input",
+      "type": "registry:ui",
+      "description": "A text field that can also listen. While the key is down, the microphone is on.",
+      "registryDependencies": [
+        "utils",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/field.json",
+        "https://raw.githubusercontent.com/norup/uihop-kit/main/r/textarea.json"
+      ],
+      "categories": [
+        "forms"
+      ],
+      "files": [
+        {
+          "path": "voice-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.1.0",
+        "kind": "component"
+      }
+    }
+  ]
+}
