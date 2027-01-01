@@ -1,0 +1,109 @@
+{
+  "name": "scatter-chart",
+  "title": "Scatter chart",
+  "type": "registry:ui",
+  "description": "Two numbers for each thing. Shows if they go together and who stands apart. Every point can be read by name.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@uihop/line-chart"
+  ],
+  "files": [
+    {
+      "path": "scatter-chart.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { ScatterChart } from \"@/components/ui/scatter-chart\"\n\nexport function Example() {\n  return <ScatterChart label=\"Do longer boats take longer?\" x={{ label: \"Length, metres\" }} y={{ label: \"Hours\" }} points={[{ name: \"Kestrel\", x: 11.2, y: 38 }, { name: \"Cora\", x: 7.4, y: 12 }]} />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "The question. It is the visible caption."
+      },
+      {
+        "name": "points",
+        "type": "{ name: string; x: number; y: number }[]",
+        "description": "One for each thing."
+      },
+      {
+        "name": "x, y",
+        "type": "{ label: string; format?: Intl.NumberFormatOptions; fromZero?: boolean }",
+        "description": "The two axes."
+      },
+      {
+        "name": "main",
+        "type": "string",
+        "description": "The name of the point to show first. Default: the highest."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers and dates."
+      },
+      {
+        "name": "animate",
+        "type": "boolean",
+        "default": "false",
+        "description": "The points appear once. Off with reduced motion."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ empty, name }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow keys",
+        "action": "Read the one before or after."
+      },
+      {
+        "keys": "Home and End",
+        "action": "Go to the first or the last one."
+      }
+    ],
+    "whenToUse": [
+      "People ask if two numbers go together, or look for the unusual one."
+    ],
+    "whenNotToUse": [
+      "Change over time. Use line-chart.",
+      "More than a few hundred points. Group them first."
+    ],
+    "notes": [
+      "Points that go together do not prove that one causes the other. Do not write that in the label.",
+      "The axes do not start at zero unless you set fromZero."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Charts",
+    "keywords": [
+      "chart",
+      "scatter",
+      "correlation",
+      "outlier",
+      "points",
+      "graph",
+      "animated"
+    ],
+    "states": [
+      "points",
+      "one point",
+      "empty"
+    ],
+    "checks": [
+      "Move the pointer and confirm that the nearest point is named.",
+      "Use the arrow keys. They go through the points from left to right.",
+      "Turn on reduced motion in the system. Everything is in place at once."
+    ]
+  }
+}

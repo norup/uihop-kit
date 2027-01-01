@@ -1,0 +1,121 @@
+{
+  "name": "month-picker",
+  "title": "Month picker",
+  "type": "registry:ui",
+  "description": "Choose a month of a year, for a report, an invoice or a card. Months outside the limits cannot be chosen.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button"
+  ],
+  "files": [
+    {
+      "path": "month-picker.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { MonthPicker } from \"@/components/ui/month-picker\"\n\nexport function Example() {\n  return <MonthPicker label=\"Report for\" name=\"month\" defaultYear={2027} max=\"2027-01\" />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What the month is for."
+      },
+      {
+        "name": "value",
+        "type": "string | null",
+        "description": "The chosen month, such as \"2027-01\". Use it with onValueChange."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string | null",
+        "default": "null",
+        "description": "The month at the start, when the component keeps the value."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(month: string) => void",
+        "description": "A month was chosen."
+      },
+      {
+        "name": "defaultYear",
+        "type": "number",
+        "description": "The year to open when no month is chosen."
+      },
+      {
+        "name": "min, max",
+        "type": "string",
+        "description": "The first and last month that can be chosen."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Sends the month with a form."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For the names of the months."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ previous, next }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Goes from the year buttons to the months."
+      },
+      {
+        "keys": "Arrow keys",
+        "action": "Choose the month before or after."
+      }
+    ],
+    "whenToUse": [
+      "The day does not matter: reports, invoices, statements."
+    ],
+    "whenNotToUse": [
+      "A single day. Use date-picker.",
+      "A start and an end. Use date-range."
+    ],
+    "notes": [
+      "Turning the year does not change the chosen month.",
+      "Check the limits on the server too.",
+      "defaultYear is required, because the server and the browser may be in different years."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Forms",
+    "keywords": [
+      "month",
+      "date",
+      "calendar",
+      "picker",
+      "year",
+      "period"
+    ],
+    "states": [
+      "chosen",
+      "nothing chosen",
+      "with limits"
+    ],
+    "checks": [
+      "Choose a month, turn the year and turn back. The month is still chosen.",
+      "Confirm that a month after max cannot be chosen.",
+      "Use only Tab and the arrow keys to choose a month."
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "name": "sankey-chart",
+  "title": "Sankey chart",
+  "type": "registry:ui",
+  "description": "Where something comes from and where it goes. Press a name on either side to follow it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "sankey-chart.tsx",
+      "type": "registry:ui"
+    },
+    {
+      "path": "sankey-layout.ts",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { SankeyChart } from \"@/components/ui/sankey-chart\"\n\nexport function Example() {\n  return <SankeyChart label=\"Where the income goes\" links={[{ from: \"Storage\", to: \"Wages\", value: 5200 }, { from: \"Storage\", to: \"Rent\", value: 2100 }, { from: \"Rigging\", to: \"Wages\", value: 3900 }]} />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What moves."
+      },
+      {
+        "name": "links",
+        "type": "{ from: string; to: string; value: number }[]",
+        "description": "How much goes from one name to another. Zero and less are left out."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "How to write the numbers, such as { style: \"currency\", currency: \"EUR\" }."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers and dates."
+      },
+      {
+        "name": "animate",
+        "type": "boolean",
+        "default": "false",
+        "description": "Uncovers the ribbons once, from start to end. Off with reduced motion."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ from, to, amount, empty }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Goes to the next one."
+      },
+      {
+        "keys": "Enter or Space",
+        "action": "Chooses it."
+      }
+    ],
+    "whenToUse": [
+      "Show how amounts split and join between two sides, such as income and costs."
+    ],
+    "whenNotToUse": [
+      "Steps that people leave. Use funnel-chart.",
+      "More than two stages. This chart has two sides only."
+    ],
+    "notes": [
+      "Keep each side to about six names. Group the rest.",
+      "The same name on both sides counts as two different things."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Charts",
+    "keywords": [
+      "chart",
+      "sankey",
+      "flow",
+      "money",
+      "sources",
+      "animated",
+      "graph"
+    ],
+    "states": [
+      "several names",
+      "one source",
+      "empty"
+    ],
+    "checks": [
+      "Press a name on the right and confirm that only its ribbons are in colour.",
+      "Confirm that the amounts on both sides have the same sum.",
+      "Turn on reduced motion in the system. Everything is in place at once."
+    ]
+  }
+}

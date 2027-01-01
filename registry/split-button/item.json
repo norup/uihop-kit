@@ -1,0 +1,114 @@
+{
+  "name": "split-button",
+  "title": "Split button",
+  "type": "registry:ui",
+  "description": "One usual action, and a menu with other ways to do the same thing.",
+  "dependencies": [
+    "lucide-react@1.96.0"
+  ],
+  "registryDependencies": [
+    "utils",
+    "@uihop/button",
+    "@uihop/menu"
+  ],
+  "files": [
+    {
+      "path": "split-button.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "\"use client\"\nimport { MenuItem } from \"@/components/ui/menu\"\nimport { SplitButton } from \"@/components/ui/split-button\"\n\nexport function Send({ send }: { send: (when: \"now\" | \"monday\") => void }) {\n  return (\n    <SplitButton onClick={() => send(\"now\")} menuLabel=\"Other ways to send\" menu={<MenuItem onClick={() => send(\"monday\")}>Send on Monday</MenuItem>}>\n      Send invoice\n    </SplitButton>\n  )\n}\n",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "description": "The usual action."
+      },
+      {
+        "name": "menu",
+        "type": "ReactNode",
+        "description": "MenuItem elements with the other ways."
+      },
+      {
+        "name": "menuLabel",
+        "type": "string",
+        "description": "The name of the small button, such as \"Other ways to send\"."
+      },
+      {
+        "name": "variant",
+        "type": "\"primary\" | \"secondary\"",
+        "default": "\"primary\"",
+        "description": "The look of both buttons."
+      },
+      {
+        "name": "pending",
+        "type": "boolean",
+        "default": "false",
+        "description": "Shows a spinner. Both buttons wait."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "default": "false",
+        "description": "Turns both off."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the group."
+      },
+      {
+        "name": "...props",
+        "type": "ComponentProps<\"button\">",
+        "description": "Go to the main button, such as onClick and type."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Tab",
+        "action": "Goes from the action to the menu button."
+      },
+      {
+        "keys": "Enter, Space or Down",
+        "action": "On the menu button: opens the menu."
+      },
+      {
+        "keys": "Escape",
+        "action": "Closes the menu."
+      }
+    ],
+    "whenToUse": [
+      "Nine of ten people do the same thing, and the tenth needs a variation."
+    ],
+    "whenNotToUse": [
+      "Different actions. Use a button and a menu.",
+      "Two equal choices. Show two buttons."
+    ],
+    "notes": [
+      "The menu holds variations of the same action only. Never put delete there.",
+      "Do not change the main action after a menu choice. People press it without reading."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Actions",
+    "keywords": [
+      "button",
+      "split",
+      "dropdown",
+      "menu",
+      "action"
+    ],
+    "states": [
+      "primary",
+      "secondary",
+      "pending"
+    ],
+    "checks": [
+      "Press the main button while it is pending. Nothing is sent twice, and the menu does not open.",
+      "Open the menu with the keyboard and close it with Escape. The focus returns to the small button."
+    ]
+  }
+}

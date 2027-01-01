@@ -1,0 +1,116 @@
+{
+  "name": "area-chart",
+  "title": "Area chart",
+  "type": "registry:ui",
+  "description": "How a total is made up over time. Read the total and each part for any date, by pointer, touch or keyboard.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@uihop/line-chart"
+  ],
+  "files": [
+    {
+      "path": "area-chart.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { AreaChart } from \"@/components/ui/area-chart\"\n\nexport function Example() {\n  return <AreaChart label=\"Hours by job\" dates={[\"2026-10\", \"2026-11\", \"2026-12\"]} dateFormat={{ month: \"short\" }} parts={[{ name: \"Rigging\", values: [90, 110, 142] }, { name: \"Paint\", values: [60, 84, 118] }]} />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What is added up. It is the visible caption."
+      },
+      {
+        "name": "dates",
+        "type": "string[]",
+        "description": "Oldest first: \"2026-12-31\", or \"2026-12\" for months."
+      },
+      {
+        "name": "parts",
+        "type": "{ name: string; values: (number | null)[] }[]",
+        "description": "Two to four parts of one total, zero or more. The first is at the bottom and in colour."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "How to write the numbers, such as { style: \"currency\", currency: \"EUR\" }."
+      },
+      {
+        "name": "dateFormat",
+        "type": "Intl.DateTimeFormatOptions",
+        "default": "{ day: \"numeric\", month: \"short\" }",
+        "description": "How to write a date."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers and dates."
+      },
+      {
+        "name": "animate",
+        "type": "boolean",
+        "default": "false",
+        "description": "Uncovers the chart once, from left to right. Off with reduced motion."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ total, missing, empty, date }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow keys",
+        "action": "Read the one before or after."
+      },
+      {
+        "keys": "Home and End",
+        "action": "Go to the first or the last one."
+      }
+    ],
+    "whenToUse": [
+      "People ask how a total changed, and which part changed it."
+    ],
+    "whenNotToUse": [
+      "Lines that do not add up to one total. Use line-chart.",
+      "Values below zero.",
+      "One moment only. Use donut-chart."
+    ],
+    "notes": [
+      "Put the part that matters first. Only the lowest part lies on a flat line, so only its shape is easy to read.",
+      "Send null for a missing value, never 0. If one part is missing, the whole date becomes a gap, because its total is not known."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Charts",
+    "keywords": [
+      "chart",
+      "area",
+      "stacked",
+      "graph",
+      "trend",
+      "animated",
+      "report"
+    ],
+    "states": [
+      "four parts",
+      "gap",
+      "empty"
+    ],
+    "checks": [
+      "Send null in one part and confirm that the date is a gap and the total says No data.",
+      "Press Tab until the chart has a focus ring, then the left arrow, and confirm that the numbers change.",
+      "Turn on reduced motion in the system. Everything is in place at once."
+    ]
+  }
+}

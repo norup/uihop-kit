@@ -1,0 +1,97 @@
+{
+  "name": "radar-chart",
+  "title": "Radar chart",
+  "type": "registry:ui",
+  "description": "A profile of three to eight qualities on one scale, alone or against another. A table below has every number.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "radar-chart.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { RadarChart } from \"@/components/ui/radar-chart\"\n\nexport function Example() {\n  return <RadarChart label=\"Hull survey\" max={5} axes={[\"Hull\", \"Rigging\", \"Engine\", \"Sails\"]} shapes={[{ name: \"Now\", values: [4, 3, 5, 2] }]} />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What is judged."
+      },
+      {
+        "name": "axes",
+        "type": "string[]",
+        "description": "Three to eight qualities. Short names."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "description": "The end of the scale. It starts at zero."
+      },
+      {
+        "name": "shapes",
+        "type": "{ name: string; values: number[] }[]",
+        "description": "One or two. One value for each axis, from 0 to max."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "How to write the numbers, such as { style: \"currency\", currency: \"EUR\" }."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers and dates."
+      },
+      {
+        "name": "animate",
+        "type": "boolean",
+        "default": "false",
+        "description": "The shapes grow once from the centre. Off with reduced motion."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [],
+    "whenToUse": [
+      "Show a profile on one shared scale, such as a survey or a skill review."
+    ],
+    "whenNotToUse": [
+      "Different units. Use a table.",
+      "Exact comparison of values. Use column-chart."
+    ],
+    "notes": [
+      "The order of the axes changes the shape. Keep related axes together and never change the order between two charts.",
+      "Only the first two shapes are shown."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Charts",
+    "keywords": [
+      "chart",
+      "radar",
+      "spider",
+      "profile",
+      "score",
+      "animated",
+      "graph"
+    ],
+    "states": [
+      "one shape",
+      "two shapes"
+    ],
+    "checks": [
+      "Confirm that the table shows the same numbers as the shape.",
+      "Turn on reduced motion in the system. Everything is in place at once."
+    ]
+  }
+}

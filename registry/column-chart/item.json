@@ -1,0 +1,117 @@
+{
+  "name": "column-chart",
+  "title": "Column chart",
+  "type": "registry:ui",
+  "description": "Compares up to three things in each group, side by side or stacked. Values below zero go down.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "@uihop/line-chart"
+  ],
+  "files": [
+    {
+      "path": "column-chart.tsx",
+      "type": "registry:ui"
+    }
+  ],
+  "docs": {
+    "usage": "import { ColumnChart } from \"@/components/ui/column-chart\"\n\nexport function Example() {\n  return <ColumnChart label=\"Lifts per quarter\" groups={[\"Q1\", \"Q2\", \"Q3\", \"Q4\"]} series={[{ name: \"2026\", values: [48, 131, 96, 72] }, { name: \"2025\", values: [41, 118, 102, 60] }]} />\n}\n",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "description": "What is compared. It is the visible caption."
+      },
+      {
+        "name": "groups",
+        "type": "string[]",
+        "description": "Short names, in the order they are shown."
+      },
+      {
+        "name": "series",
+        "type": "{ name: string; values: (number | null)[] }[]",
+        "description": "One to three. The first is the one that matters and is in colour."
+      },
+      {
+        "name": "stacked",
+        "type": "boolean",
+        "default": "false",
+        "description": "Puts the series on top of each other. Only for parts of one total."
+      },
+      {
+        "name": "format",
+        "type": "Intl.NumberFormatOptions",
+        "description": "How to write the numbers, such as { style: \"currency\", currency: \"EUR\" }."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "default": "\"en\"",
+        "description": "For numbers and dates."
+      },
+      {
+        "name": "animate",
+        "type": "boolean",
+        "default": "false",
+        "description": "The columns grow once from the zero line. Off with reduced motion."
+      },
+      {
+        "name": "messages",
+        "type": "Partial<{ missing, empty, group }>",
+        "description": "Replaces any text, for example to translate it."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Added to the outer element."
+      }
+    ],
+    "keyboard": [
+      {
+        "keys": "Arrow keys",
+        "action": "Read the one before or after."
+      },
+      {
+        "keys": "Home and End",
+        "action": "Go to the first or the last one."
+      }
+    ],
+    "whenToUse": [
+      "Compare the same few things across groups, such as this year and last year by quarter."
+    ],
+    "whenNotToUse": [
+      "Long names or one series. Use bar-chart.",
+      "Many dates. Use line-chart."
+    ],
+    "notes": [
+      "Send null for an unknown value, never 0.",
+      "More than about twelve groups do not fit on a phone."
+    ]
+  },
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "group": "Charts",
+    "keywords": [
+      "chart",
+      "column",
+      "bar",
+      "grouped",
+      "stacked",
+      "graph",
+      "animated",
+      "compare"
+    ],
+    "states": [
+      "side by side",
+      "stacked",
+      "below zero",
+      "empty"
+    ],
+    "checks": [
+      "Point at each group and confirm that the numbers above change.",
+      "Send a negative value and confirm that its column goes down from the zero line.",
+      "Turn on reduced motion in the system. Everything is in place at once."
+    ]
+  }
+}
